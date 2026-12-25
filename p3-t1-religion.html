@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة أَثَر للتعليم التفاعلي | التربية الدينية الإسلامية - الصف الثالث الابتدائي (ترم أول)</title>
+<style>
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-light: #ccfbf1;
+  --secondary: #d97706;
+  --secondary-light: #fef3c7;
+  --accent: #2563eb;
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --bg-page: #f0fdf4;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --shadow: 0 4px 14px rgba(15, 118, 110, 0.12);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(#99f6e4 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  line-height: 1.7;
+  padding-bottom: 50px;
+}
+
+/* الهيدر وشريط أثر الموحد */
+.athar-header {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 60%, #0d9488 100%);
+  color: #ffffff;
+  padding: 16px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 4px solid #f59e0b;
+}
+
+.header-top {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-title h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fef08a;
+  margin-bottom: 2px;
+}
+
+.brand-title p {
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.portal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid #fbbf24;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.stat-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-sound {
+  background: #f59e0b;
+  color: #1e293b;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.btn-sound:active {
+  transform: scale(0.95);
+}
+
+/* شريط التقدم والأوسمة */
+.progress-strip {
+  max-width: 1200px;
+  margin: 12px auto 0;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #fde047, #4ade80);
+  transition: width 0.4s ease;
+}
+
+/* شريط التبويبات الرئيسية */
+.nav-tabs {
+  max-width: 1200px;
+  margin: 18px auto;
+  padding: 0 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.tab-btn {
+  background: #ffffff;
+  border: 2px solid #99f6e4;
+  color: var(--primary-dark);
+  padding: 12px 10px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--secondary);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+}
+
+/* الحاوية الرئيسية والأقسام */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+.section-panel {
+  display: none;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 2px solid #e2e8f0;
+  animation: fadeIn 0.3s ease;
+}
+
+.section-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sec-header {
+  border-bottom: 3px solid var(--primary-light);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.sec-header h2 {
+  color: var(--primary-dark);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* شريط الأوسمة التحفيزية */
+.badges-bar {
+  max-width: 1200px;
+  margin: 0 auto 14px;
+  padding: 10px 16px;
+  background: #fffbeb;
+  border: 2px dashed #f59e0b;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge-item {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+.badge-item.unlocked {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border-color: #f59e0b;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+}
+
+/* البطاقات والشبكات */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.info-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-right: 6px solid var(--primary);
+  border-radius: 14px;
+  padding: 16px;
+  transition: transform 0.2s;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.info-card h3 {
+  color: var(--primary-dark);
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.week-tag {
+  background: var(--secondary-light);
+  color: #92400e;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.golden-rule {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: #065f46;
+}
+
+/* القاموس الناطق */
+.dict-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.search-input, .filter-select {
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+.dict-card {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dict-word {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.speak-btn {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speak-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* المحاكيات التفاعلية */
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 18px;
+}
+
+.sim-box {
+  background: #f8fafc;
+  border: 2px solid #99f6e4;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.sim-box h3 {
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.sim-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sim-pill-btn {
+  background: #ffffff;
+  border: 2px solid var(--primary);
+  color: var(--primary-dark);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.sim-pill-btn.selected, .sim-pill-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.sim-display {
+  background: #ffffff;
+  border: 2px dashed var(--secondary);
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 95px;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+/* الألعاب التفاعلية */
+.game-container {
+  background: #f0fdfa;
+  border: 2px solid #5eead4;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.baskets-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.basket-card {
+  background: #ffffff;
+  border: 3px solid var(--primary);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.basket-card:hover {
+  background: var(--primary-light);
+  transform: scale(1.02);
+}
+
+.items-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+.chip-item {
+  background: #ffffff;
+  border: 2px solid var(--secondary);
+  color: #1e293b;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.chip-item.active-chip {
+  background: var(--secondary);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.order-slot-area {
+  min-height: 64px;
+  background: #ffffff;
+  border: 2px dashed var(--primary);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.blank-slot {
+  display: inline-block;
+  min-width: 90px;
+  padding: 2px 10px;
+  margin: 0 4px;
+  border-bottom: 3px dashed #d97706;
+  background: #fef3c7;
+  color: #b45309;
+  border-radius: 8px;
+  font-weight: 900;
+  cursor: pointer;
+  text-align: center;
+}
+
+.blank-slot.active-blank {
+  background: #fde047;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25);
+}
+
+.moral-card-box {
+  background: #ffffff;
+  border: 3px solid #2563eb;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 12px 0;
+  color: #1e3a8a;
+}
+
+/* القرآن الكريم والآيات */
+.quran-box {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.quran-text {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 2.1;
+  text-align: center;
+  margin: 12px 0;
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #fde68a;
+}
+
+/* بنك الأسئلة والتقييمات */
+.quiz-toolbar {
+  background: #f1f5f9;
+  padding: 14px;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.q-card {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--primary-dark);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.q-text {
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+.options-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.opt-btn {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.opt-btn.correct {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: #14532d;
+}
+
+.opt-btn.wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: #7f1d1d;
+}
+
+.q-feedback {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  display: none;
+}
+
+/* لوحة متابعة ولي الأمر */
+.parent-panel {
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.domain-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.domain-stat {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+/* شهادة التفوق */
+.cert-frame {
+  border: 8px double #d97706;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  max-width: 850px;
+  margin: 16px auto;
+  box-shadow: 0 8px 25px rgba(217, 119, 6, 0.2);
+}
+
+.cert-frame h2 {
+  font-size: 1.8rem;
+  color: #064e3b;
+  margin: 10px 0;
+}
+
+.cert-student-name {
+  font-size: 1.7rem;
+  color: #b45309;
+  font-weight: 900;
+  border-bottom: 3px solid #f59e0b;
+  display: inline-block;
+  padding: 4px 24px;
+  margin: 12px 0;
+}
+
+/* أزرار التنقل السفلية والأزرار العامة */
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 2px solid #e2e8f0;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #certPrintArea, #certPrintArea * { visibility: visible; }
+  #certPrintArea {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-top { flex-direction: column; align-items: stretch; }
+  .portal-controls { justify-content: space-between; }
+  .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ترويسة مؤسسة أثر وشريط التنقل الموحد -->
+<header class="athar-header">
+  <div class="header-top">
+    <div class="brand-box">
+      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M32 12 L37 25 L51 25 L40 34 L44 48 L32 39 L20 48 L24 34 L13 25 L27 25 Z" fill="#0f766e"/>
+        <circle cx="32" cy="31" r="6" fill="#fbbf24"/>
+      </svg>
+      <div class="brand-title">
+        <h1>مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</h1>
+        <p>زكاةُ العِلمِ نَشرُهُ • رسالة علمية مجانية 100% بدون إنترنت</p>
+      </div>
+    </div>
+
+    <div class="portal-controls">
+      <select id="portalSwitcher" class="portal-select" onchange="switchPortal(this.value)" title="الانتقال السريع بين المواد">
+        <option value="p3-t1-religion.html" selected>🕌 الصف الثالث - التربية الدينية (ترم 1)</option>
+        <option value="index.html">🏠 البوابة الرئيسية للمنصة (index.html)</option>
+        <option value="p3-t1-arabic.html">📖 الصف الثالث - اللغة العربية (ترم 1)</option>
+        <option value="p3-t1-math.html">🔢 الصف الثالث - الرياضيات (ترم 1)</option>
+        <option value="p3-t1-english.html">🔤 الصف الثالث - اللغة الإنجليزية (ترم 1)</option>
+        <option value="p3-t1-discover.html">🌍 الصف الثالث - اكتشف (ترم 1)</option>
+      </select>
+
+      <div class="stat-pill">⭐ النقاط: <span id="scoreDisplay">0</span></div>
+      <button id="soundToggleBtn" class="btn-sound" onclick="toggleSound()">🔊 الصوت: مفعّل</button>
+    </div>
+  </div>
+
+  <div class="progress-strip">
+    <div class="progress-info">
+      <span>📊 التقدم العام في التقييمات والأنشطة</span>
+      <span id="progressText">0% (0 / 45 سؤال)</span>
+    </div>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </div>
+</header>
+
+<!-- شريط التبويبات الرئيسية -->
+<nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+  <button class="tab-btn active" id="tabBtn0" onclick="showSection(0)">1️⃣ خريطة الدروس والأسابيع</button>
+  <button class="tab-btn" id="tabBtn1" onclick="showSection(1)">2️⃣ القاموس الديني الناطق</button>
+  <button class="tab-btn" id="tabBtn2" onclick="showSection(2)">3️⃣ معمل المحاكيات (6)</button>
+  <button class="tab-btn" id="tabBtn3" onclick="showSection(3)">4️⃣ الألعاب التفاعلية (4)</button>
+  <button class="tab-btn" id="tabBtn4" onclick="showSection(4)">5️⃣ السور القرآنية والآيات</button>
+  <button class="tab-btn" id="tabBtn5" onclick="showSection(5)">6️⃣ بنك التقييمات (1-15)</button>
+  <button class="tab-btn" id="tabBtn6" onclick="showSection(6)">7️⃣ المتابعة والشهادة</button>
+</nav>
+
+<!-- شريط الأوسمة التحفيزية -->
+<div class="badges-bar">
+  <strong>🏅 أوسمة الإنجاز:</strong>
+  <div class="badge-list" id="badgesContainer">
+    <span class="badge-item" id="badge1">🌱 بداية الموفّق (10 نقاط)</span>
+    <span class="badge-item" id="badge2">📖 حافظ القرآن (50 نقطة)</span>
+    <span class="badge-item" id="badge3">🕌 نجم السيرة والعبادات (120 نقطة)</span>
+    <span class="badge-item" id="badge4">👑 بطل أَثَر المتفوق (250 نقطة)</span>
+  </div>
+</div>
+
+<main class="main-container">
+
+  <!-- القسم 1: خريطة الوحدات والدروس -->
+  <section id="sec0" class="section-panel active">
+    <div class="sec-header">
+      <h2>🗺️ خريطة المنهج والتقييمات الأسبوعية (الأسبوع 1 إلى 15)</h2>
+      <button class="btn-secondary" onclick="speakText('مرحبا بك في خريطة منهج التربية الدينية الإسلامية للصف الثالث الابتدائي الفصل الدراسي الأول')">🔊 استمع للمقدمة</button>
+    </div>
+    <p style="margin-bottom:16px; color:var(--text-muted);">ملخص شامل ومرتب لجميع دروس العقيدة، القرآن الكريم، السيرة النبوية، العبادات، والأخلاق الواردة في التقييمات الصفية:</p>
+    <div id="lessonsGrid" class="grid-cards"></div>
+    <div class="bottom-nav">
+      <span></span>
+      <button class="btn-primary" onclick="showSection(1)">التالي: القاموس الديني الناطق ⬅️</button>
+    </div>
+  </section>
+
+  <!-- القسم 2: القاموس الناطق الشامل -->
+  <section id="sec1" class="section-panel">
+    <div class="sec-header">
+      <h2>🗣️ القاموس الديني الناطق (المعاني والمفاهيم)</h2>
+      <span class="week-tag">اضغط على زر النطق للاستماع</span>
+    </div>
+    <div class="dict-toolbar">
+      <input type="text" id="dictSearch" class="search-input" placeholder="🔍 ابحث عن كلمة أو مفهوم ديني (مثال: الغاشية، الضريع، الثاقب...)" oninput="renderDictionary()">
+      <select id="dictCategory" class="filter-select" onchange="renderDictionary()">
+        <option value="all">جميع المجالات (القرآن - العقيدة - السيرة - العبادات - الأخلاق)</option>
+        <option value="القرآن الكريم">📖 مفردات القرآن الكريم</option>
+        <option value="العقيدة">✨ العقيدة وأركان الإيمان</option>
+        <option value="السيرة النبوية">🕌 السيرة النبوية</option>
+        <option value="العبادات">🕋 العبادات والصلوات</option>
+        <option value="الأخلاق">🤝 القيم والأخلاق</option>
+      </select>
+    </div>
+    <div id="dictGrid" class="grid-cards"></div>
+    <div class="bottom-nav">
+      <button class="btn-secondary" onclick="showSection(0)">➡️ السابق: خريطة الدروس</button>
+      <button class="btn-primary" onclick="showSection(2)">التالي: معمل المحاكيات (6) ⬅️</button>
+    </div>
+  </section>
+
+  <!-- القسم 3: معمل المحاكيات التفاعلية (6 معامل) -->
+  <section id="sec2" class="section-panel">
+    <div class="sec-header">
+      <h2>🔬 معمل المحاكيات البصرية التفاعلية (6 معامل)</h2>
+      <span class="week-tag">المس الأزرار لاستكشاف المفاهيم</span>
+    </div>
+    <div class="sim-grid" id="simulatorsContainer"></div>
+    <div class="bottom-nav">
+      <button class="btn-secondary" onclick="showSection(1)">➡️ السابق: القاموس الناطق</button>
+      <button class="btn-primary" onclick="showSection(3)">التالي: الألعاب التفاعلية (4) ⬅️</button>
+    </div>
+  </section>
+
+  <!-- القسم 4: الألعاب التفاعلية باللمس (4 ألعاب) -->
+  <section id="sec3" class="section-panel">
+    <div class="sec-header">
+      <h2>🎮 الألعاب التعليمية التفاعلية باللمس (4 ألعاب)</h2>
+      <span class="week-tag">+10 نقاط لكل إجابة صحيحة</span>
+    </div>
+
+    <!-- اللعبة 1: أكمل الكلمة المحذوفة في الآية (Tap-to-Fill) -->
+    <div class="game-container" style="background:#fefce8; border-color:#eab308;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3>✍️ أولاً: لعبة أكمل الكلمة المحذوفة في الآية (<span id="fillIdxLabel">1 / 6</span>)</h3>
+        <button class="btn-secondary" onclick="nextFillTask()">آية أخرى ⏭️</button>
+      </div>
+      <p style="margin:6px 0; font-size:0.95rem;">اضغط على الفراغ الأصفر داخل الآية ثم اضغط على الكلمة القرآنية المناسبة:</p>
+      <div id="fillVerseBox" class="quran-text" style="font-size:1.25rem;"></div>
+      <div id="fillChoicesPool" class="items-pool"></div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:8px;">
+        <button class="btn-primary" onclick="checkFillTask()">✔️ تحقق من الإكمال</button>
+        <button class="sim-pill-btn" onclick="resetFillTask()">🔄 مسح الفراغات</button>
+      </div>
+      <div id="fillFeedback" style="font-weight:800; text-align:center; margin-top:8px;"></div>
+    </div>
+
+    <!-- اللعبة 2: سلال التصنيف الذكية -->
+    <div class="game-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3>🧺 ثانياً: لعبة سلال التصنيف الذكية (<span id="roundLabel">الجولة 1 / 3</span>)</h3>
+        <div>
+          <button class="sim-pill-btn" onclick="setSortRound(0)">جولة 1: الإيمان والإسلام</button>
+          <button class="sim-pill-btn" onclick="setSortRound(1)">جولة 2: السيرة والأنبياء</button>
+          <button class="sim-pill-btn" onclick="setSortRound(2)">جولة 3: الصلاة والأخلاق</button>
+        </div>
+      </div>
+      <p style="margin:8px 0; font-size:0.95rem;">اضغط على البطاقة ثم اضغط على السلة المناسبة لها:</p>
+      <div id="sortBaskets" class="baskets-row"></div>
+      <div id="sortPool" class="items-pool"></div>
+      <div id="sortFeedback" style="font-weight:800; text-align:center; margin-top:8px;"></div>
+    </div>
+
+    <!-- اللعبة 3: ترتيب الآيات الكريمة والجمل -->
+    <div class="game-container" style="background:#fffbeb; border-color:#f59e0b;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3>🧩 ثالثاً: لعبة ترتيب الآيات الكريمة (<span id="orderIdxLabel">الآية 1 / 8</span>)</h3>
+        <button class="btn-secondary" onclick="nextOrderTask()">آية أخرى ⏭️</button>
+      </div>
+      <p id="orderPrompt" style="margin:8px 0; font-weight:700; color:#92400e;"></p>
+      <div id="orderAnswerBox" class="order-slot-area"></div>
+      <div id="orderWordsPool" class="items-pool"></div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:10px;">
+        <button class="btn-primary" onclick="checkOrderTask()">✔️ تحقق من الترتيب</button>
+        <button class="sim-pill-btn" onclick="resetOrderTask()">🔄 إعادة المحاولة</button>
+      </div>
+      <div id="orderFeedback" style="font-weight:800; text-align:center; margin-top:10px;"></div>
+    </div>
+
+    <!-- اللعبة 4: الميزان الأخلاقي -->
+    <div class="game-container" style="background:#eff6ff; border-color:#60a5fa;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3>⚖️ رابعاً: لعبة الميزان الأخلاقي (<span id="moralIdxLabel">موقف 1 / 8</span>)</h3>
+        <button class="sim-pill-btn" onclick="nextMoralTask()">الموقف التالي ⏭️</button>
+      </div>
+      <div id="moralPromptBox" class="moral-card-box"></div>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-primary" style="background:#16a34a;" onclick="checkMoralTask(true)">👍 سلوك صحيح يرضي الله</button>
+        <button class="btn-danger" onclick="checkMoralTask(false)">👎 سلوك خاطئ يجب تجنبه</button>
+      </div>
+      <div id="moralFeedback" style="font-weight:800; text-align:center; margin-top:10px;"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="btn-secondary" onclick="showSection(2)">➡️ السابق: معمل المحاكيات</button>
+      <button class="btn-primary" onclick="showSection(4)">التالي: السور القرآنية والآيات ⬅️</button>
+    </div>
+  </section>
+
+  <!-- القسم 5: السور القرآنية المقررة بالصوت والشرح -->
+  <section id="sec4" class="section-panel">
+    <div class="sec-header">
+      <h2>📖 السور القرآنية المقررة في التقييمات (تلاوة وشرح)</h2>
+      <span class="week-tag">الغاشية • الجمعة • الأعلى • الطارق</span>
+    </div>
+    <div id="surahsContainer"></div>
+    <div class="bottom-nav">
+      <button class="btn-secondary" onclick="showSection(3)">➡️ السابق: الألعاب التفاعلية</button>
+      <button class="btn-primary" onclick="showSection(5)">التالي: بنك التقييمات الشامل ⬅️</button>
+    </div>
+  </section>
+
+  <!-- القسم 6: بنك التقييمات والاختبارات الشامل (1-15) -->
+  <section id="sec5" class="section-panel">
+    <div class="sec-header">
+      <h2>📝 بنك التقييمات الأسبوعية الشامل (الأسبوع 1 إلى 15)</h2>
+      <span class="week-tag">تغطية 100% لجميع أسئلة الملف</span>
+    </div>
+
+    <div class="quiz-toolbar">
+      <select id="weekFilter" class="filter-select" onchange="setQuizMode('normal')">
+        <option value="all">📚 عرض جميع التقييمات (الأسبوع 1 إلى 15 - 45 سؤالاً)</option>
+        <option value="1">الأسبوع الأول (الغاشية وأركان الإيمان)</option>
+        <option value="2">الأسبوع الثاني (تأمل خلق الله والغاشية)</option>
+        <option value="3">الأسبوع الثالث (السيدة خديجة وأبو طالب وسورة الجمعة)</option>
+        <option value="4">الأسبوع الرابع (الثقة بالله وزكريا عليه السلام والغاشية)</option>
+        <option value="5">الأسبوع الخامس (الإسلام والإيمان وسورة الأعلى)</option>
+        <option value="6">الأسبوع السادس (الصبر والجهر بالدعوة وصلاة الجمعة)</option>
+        <option value="7">الأسبوع السابع (صلاة العيدين والطائف ومعجزات عيسى)</option>
+        <option value="8">الأسبوع الثامن (محبة الله والناس وسورة الأعلى)</option>
+        <option value="9">الأسبوع التاسع (سورة الطارق والملائكة الحفظة)</option>
+        <option value="10">الأسبوع العاشر (شروط الصلاة والإسراء والمعراج)</option>
+        <option value="11">الأسبوع الحادي عشر (أبو بكر الصديق وفرض الصلاة)</option>
+        <option value="12">الأسبوع الثاني عشر (وقت صلاة العيدين والتسبيح)</option>
+        <option value="13">الأسبوع الثالث عشر (الصداقة الصالحة وسورة الطارق)</option>
+        <option value="14">الأسبوع الرابع عشر (الإسراء وموضع النية وأبو بكر)</option>
+        <option value="15">الأسبوع الخامس عشر (الدعوة والجزاء يوم القيامة)</option>
+      </select>
+
+      <select id="typeFilter" class="filter-select" onchange="setQuizMode('normal')">
+        <option value="all">جميع أنواع الأسئلة</option>
+        <option value="tf">ضع علامة (✓) أو (✗)</option>
+        <option value="mcq">اختر الإجابة الصحيحة</option>
+        <option value="quran">أكمل / اختر الآية الكريمة</option>
+      </select>
+
+      <button class="btn-primary" onclick="startMiniExam()">🎯 نموذج امتحان الوزارة (10 أسئلة)</button>
+      <button class="btn-danger" onclick="showMistakesOnly()">🔍 مراجعة أخطائي فقط (<span id="mistakesCountBadge">0</span>)</button>
+      <button class="btn-secondary" onclick="shuffleQuiz()">🔀 خلط</button>
+      <button class="sim-pill-btn" onclick="resetQuizProgress()">🗑️ مسح الإجابات</button>
+    </div>
+
+    <div id="quizModeBanner" style="display:none; background:#fef3c7; border:2px solid #f59e0b; padding:10px 14px; border-radius:12px; margin-bottom:14px; font-weight:800; color:#92400e;"></div>
+    <div id="quizContainer"></div>
+
+    <div class="bottom-nav">
+      <button class="btn-secondary" onclick="showSection(4)">➡️ السابق: السور القرآنية</button>
+      <button class="btn-primary" onclick="showSection(6)">التالي: المتابعة والشهادة ⬅️</button>
+    </div>
+  </section>
+
+  <!-- القسم 7: لوحة متابعة ولي الأمر وشهادة التفوق -->
+  <section id="sec6" class="section-panel">
+    <div class="sec-header">
+      <h2>🎓 لوحة متابعة ولي الأمر وشهادة التفوق</h2>
+      <button class="btn-primary" onclick="window.print()">🖨️ طباعة الشهادة / حفظ PDF</button>
+    </div>
+
+    <!-- بطاقة تحليل الأداء لولي الأمر -->
+    <div class="parent-panel">
+      <h3 style="color:#0f172a; margin-bottom:6px;">📋 تقرير تحليل الأداء لولي الأمر (حسب محاور المنهج):</h3>
+      <p style="font-size:0.9rem; color:#475569;">يوضح هذا التقرير نسبة إتقان الطالب في كل فرع من فروع المادة بناءً على إجاباته الصحيحة:</p>
+      <div id="parentDomainsGrid" class="domain-bars"></div>
+    </div>
+
+    <div style="max-width:500px; margin:0 auto 20px; display:flex; gap:10px;">
+      <input type="text" id="studentNameInput" class="search-input" placeholder="اكتب اسم الطالب/ة هنا ليظهر في الشهادة..." oninput="updateCertificate()">
+      <button class="btn-secondary" onclick="updateCertificate()">تحديث</button>
+    </div>
+
+    <div id="certPrintArea" class="cert-frame">
+      <div style="font-size:2.5rem;">🕌 🌟 🎓</div>
+      <p style="color:#0f766e; font-weight:800; font-size:1.1rem;">مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</p>
+      <p style="color:#64748b; font-size:0.85rem;">زكاةُ العِلمِ نَشرُهُ • شهادة إتقان المنهج الدراسي</p>
+      <h2>شَهَادَةُ تَفَوُّقٍ وَتَقْدِير</h2>
+      <p style="font-size:1.1rem; margin-top:10px;">تَشْهَدُ مَنَصَّةُ أَثَر التَّعْلِيمِيَّةُ بِأَنَّ الطَّالِبَ / الطَّالِبَةَ المتميز:</p>
+      <div class="cert-student-name" id="certNameDisplay">بطل مؤسسة أَثَر</div>
+      <p style="font-size:1.05rem; margin:10px 0;">قَدْ أَتَمَّ بِنَجَاحٍ دِرَاسَةَ وَتَقْيِيمَاتِ مَادَّةِ <strong>التَّرْبِيَةِ الدِّينِيَّةِ الإِسْلَامِيَّةِ</strong></p>
+      <p style="font-size:1rem; color:#475569;">الصف الثالث الابتدائي — الفصل الدراسي الأول (التقييمات من الأسبوع 1 إلى 15)</p>
+      <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:12px; margin:20px 0; background:#fef3c7; padding:14px; border-radius:12px; border:1px solid #f59e0b;">
+        <div><strong>⭐ مجموع النقاط:</strong> <span id="certScore">0</span> نقطة</div>
+        <div><strong>📊 نسبة الإنجاز:</strong> <span id="certPercent">0%</span></div>
+        <div><strong>🏅 التقدير العام:</strong> <span id="certGrade">ممتاز باجتهاد</span></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:24px; font-size:0.92rem; color:#334155; padding:0 16px;">
+        <div>تاريخ الإصدار: <strong id="certDate"></strong></div>
+        <div>توقيع المنصة: <strong>مؤسسة أَثَر التعليمية ✨</strong></div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="btn-secondary" onclick="showSection(5)">➡️ السابق: بنك التقييمات</button>
+      <button class="btn-primary" onclick="showSection(0)">🏠 العودة للبداية</button>
+    </div>
+  </section>
+
+</main>
+<script>
+/* ==========================================================================
+   مؤسسة أثر للتعليم التفاعلي (Athar Edu) - التربية الدينية الإسلامية (3 ابتدائي - ترم 1)
+   الإصدار المطور الشامل (ES5) - يعمل 100% بدون إنترنت وعلى جميع الأجهزة (32-بت والهواتف)
+   ========================================================================== */
+
+var soundEnabled = true;
+var userScore = 0;
+var answeredQuestions = {};
+var currentSection = 0;
+var audioCtx = null;
+
+/* محرك المؤثرات الصوتية المدمجة (Web Audio API) */
+function playTone(type) {
+  if (!soundEnabled) { return; }
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { return; }
+    if (!audioCtx) { audioCtx = new Ctx(); }
+    if (audioCtx.state === "suspended") { audioCtx.resume(); }
+
+    var now = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === "win") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    } else if (type === "err") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.setValueAtTime(175, now + 0.15);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    } else {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(600, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    }
+  } catch (e) {}
+}
+
+/* 1. بيانات خريطة الدروس والأسابيع (1 إلى 15) */
+var LESSONS_DATA = [
+  {
+    week: "الأسبوع 1",
+    title: "أركان الإيمان الستة وسورة الغاشية (1-4)",
+    summary: "الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره. إيمان المسلم بأركان الإيمان يمنحه الطمأنينة والسكينة وليس القلق. الغاشية هي اسم من أسماء يوم القيامة.",
+    rule: "القاعدة الذهبية: أركان الإيمان 6 أركان، والصيام من أركان الإسلام وليس من أركان الإيمان."
+  },
+  {
+    week: "الأسبوع 2",
+    title: "عجائب قدرة الله في الكون (الغاشية 17-20)",
+    summary: "يدعونا الله تعالى للتأمل في مخلوقاته الدالة على قدرته: خلق الإبل، ورفع السماء بلا عمد، ونصب الجبال لتثبيت الأرض، وتسطيح الأرض ليعيش عليها الإنسان. طعام أهل النار هو الضريع.",
+    rule: "القاعدة الذهبية: التأمل في الكون يزيد إيمان المسلم بعظمة الخالق وقدرته."
+  },
+  {
+    week: "الأسبوع 3",
+    title: "السيدة خديجة وأبو طالب وصلاة الجمعة",
+    summary: "كانت السيدة خديجة رضي الله عنها تخفف عن النبي وتواسيه. توفي عم النبي أبو طالب في العام العاشر للبعثة (عام الحزن). صلاة الجمعة تصلى في المسجد ومن آدابها الاغتسال والتزين والتطيب.",
+    rule: "القاعدة الذهبية: عند سماع النداء لصلاة الجمعة يجب ترك البيع والشراء والسعي لذكر الله."
+  },
+  {
+    week: "الأسبوع 4",
+    title: "الثقة بالله وقصة نبي الله زكريا عليه السلام",
+    summary: "المؤمن الواثق بربه يلجأ إليه في كل الأوقات (الرخاء والشدة)، فتزداد نفسه سكينة وأماناً. دعا سيدنا زكريا ربه رغم كبر سنه أن يرزقه الولد الصالح (يحيى عليه السلام) فاستجاب الله له.",
+    rule: "القاعدة الذهبية: الثقة بالله تورث القلب الطمأنينة والأمان واليقين في استجابة الدعاء."
+  },
+  {
+    week: "الأسبوع 5",
+    title: "التكامل بين الإسلام والإيمان وسورة الأعلى (1-5)",
+    summary: "الإسلام والإيمان بينهما تكامل؛ فالإسلام هو الأعمال الظاهرة، والإيمان هو التصديق القلبي. أمر الله نبيه بتذكير المؤمنين بما ينفعهم في دينهم ودنياهم.",
+    rule: "القاعدة الذهبية: المسلم يجمع بين إسلام الجوارح وإيمان القلب."
+  },
+  {
+    week: "الأسبوع 6",
+    title: "الصبر على المصائب والجهر بالدعوة",
+    summary: "الصبر على المصائب علامة على قوة الثقة بالله، وعدم الصبر يضعف هذه الثقة. اشتد إيذاء المشركين للنبي والمسلمين بعد الجهر بالدعوة. صلاة الجمعة تكون في وقت صلاة الظهر.",
+    rule: "القاعدة الذهبية: صلاة الجمعة ركعتان وتُصلّى جماعة في وقت الظهر من يوم الجمعة."
+  },
+  {
+    week: "الأسبوع 7",
+    title: "صلاة العيدين ورحلة الطائف ومعجزات عيسى",
+    summary: "من شعائر صلاة العيدين أن الخطبة تكون بعد الصلاة (وليس قبلها) ولا يوجد لها أذان ولا إقامة. قابل أهل الطائف دعوة النبي بالرفض والأذى فصبر. من معجزات عيسى عليه السلام إحياء الموتى بإذن الله.",
+    rule: "القاعدة الذهبية: في صلاة العيدين: الصلاة أولاً ثم الخطبة بعدها."
+  },
+  {
+    week: "الأسبوع 8",
+    title: "المحبة في الإسلام وصفات المؤمنين",
+    summary: "المؤمن يحب الله تعالى ويحب الخير للناس جميعاً. الإيمان بالله يستلزم حبه وعبادته بإخلاص. من صفات المؤمنين شكر الله على نعمه، والمحبة تملأ القلب بالبهجة والسرور.",
+    rule: "القاعدة الذهبية: قد أفلح من تطهر من الذنوب وذكر ربه وصلى وآثر الآخرة على الدنيا."
+  },
+  {
+    week: "الأسبوع 9",
+    title: "سورة الطارق والملائكة الحفظة",
+    summary: "أقسم الله في سورة الطارق بالسماء والنجم الثاقب (المضيء الذي يثقب الظلام بنوره). وكل الله بكل إنسان ملائكة حفظة يراقبونه ويكتبون أعماله. ولم يأمر الله نبيه باستعجال العذاب للكافرين بل بإمهالهم.",
+    rule: "القاعدة الذهبية: كل إنسان عليه ملك حافظ يكتب أقواله وأفعاله."
+  },
+  {
+    week: "الأسبوع 10",
+    title: "شروط صحة الصلاة ورحلة الإسراء والمعراج",
+    summary: "يشترط لصحة الصلاة التوجه إلى القبلة (الكعبة المشرفة)، وأداؤها في وقتها المحدد، وستر العورة (الجزء الذي يجب تغطيته من الجسم). رحلة الإسراء أرضية من مكة إلى بيت المقدس، والمعراج رحلة سماوية.",
+    rule: "القاعدة الذهبية: الإسراء من المسجد الحرام إلى المسجد الأقصى، والمعراج من الأقصى إلى السماء."
+  },
+  {
+    week: "الأسبوع 11",
+    title: "أبو بكر الصديق وفرض الصلاة في السماء",
+    summary: "أبو بكر الصديق رضي الله عنه هو أول من أسلم من الرجال، وأصبح أول خليفة للمسلمين بعد وفاة النبي. الركن الوحيد من أركان الإسلام الذي فُرض في السماء ليلة المعراج هو الصلاة.",
+    rule: "القاعدة الذهبية: فرضت الصلوات الخمس في السماء لعظيم مكانتها في الإسلام."
+  },
+  {
+    week: "الأسبوع 12",
+    title: "وقت صلاة العيدين والتسبيح وتنزيه الله",
+    summary: "تُصلى صلاة العيدين (الفطر والأضحى) في الصباح بعد ارتفاع الشمس قدر رمح. وأمرنا الله تعالى أن نسبحه وننزهه عن كل نقص وعيب.",
+    rule: "القاعدة الذهبية: معنى التسبيح هو تنزيه الله تعالى عن كل نقص."
+  },
+  {
+    week: "الأسبوع 13",
+    title: "أدب الصداقة في الإسلام",
+    summary: "الصداقة علاقة إنسانية عظيمة وليست عابرة، وللصديق تأثير كبير في صديقه. تقوم الصداقة على المودة والاحترام، والصديق الصالح لا يجرح صديقه بالسخرية أو الاستهزاء.",
+    rule: "القاعدة الذهبية: اختر الصديق الصالح الذي يعينك على الخير ويحترمك."
+  },
+  {
+    week: "الأسبوع 14",
+    title: "دروس رحلة الإسراء والنية في العبادة",
+    summary: "تؤكد رحلة الإسراء والمعراج أن بعد العسر يسراً وبعد الضيق فرجاً. يجب أن يمتنع الإنسان عن الظلم والشر. وموضع النية في العبادات هو القلب.",
+    rule: "القاعدة الذهبية: النية محلها القلب، والله ينظر إلى قلوبنا وأعمالنا."
+  },
+  {
+    week: "الأسبوع 15",
+    title: "واجب الدعوة والحساب العادل يوم القيامة",
+    summary: "أمر الله نبيه بالدعوة إلى الخير والتذكير به. وسيحاسب الله تعالى يوم القيامة جميع البشر (المؤمنين والكافرين) بالعدل ولن يُترك أحد دون حساب.",
+    rule: "القاعدة الذهبية: يوم تبلى السرائر تُكشف الأسرار ويُحاسب كل إنسان على عمله."
+  }
+];
+
+/* 2. بيانات القاموس الديني الناطق الشامل */
+var DICT_DATA = [
+  { word: "الغَاشِيَة", cat: "القرآن الكريم", meaning: "اسم من أسماء يوم القيامة؛ لأنها تغشى الناس بأهوالها.", opposite: "الدنيا" },
+  { word: "خَاشِعَة", cat: "القرآن الكريم", meaning: "ذليلة وخاضعة من الخوف يوم القيامة (وجوه الكافرين).", opposite: "مُتَكَبِّرَة / نَاعِمَة" },
+  { word: "نَاصِبَة", cat: "القرآن الكريم", meaning: "مُتْعَبَة ومُجْهَدَة من العذاب والعمل الباطل.", opposite: "مُسْتَرِيحَة" },
+  { word: "الضَّرِيع", cat: "القرآن الكريم", meaning: "نبات ذو شوك مرّ كريه الرائحة، وهو طعام أهل النار.", opposite: "طعام الجنة الطيب" },
+  { word: "سُطِحَتْ", cat: "القرآن الكريم", meaning: "بُسِطَتْ ومُهِّدَتْ لتكون صالحة لحياة الإنسان وسيره عليها.", opposite: "تَوَعَّرَتْ" },
+  { word: "مُذَكِّر", cat: "القرآن الكريم", meaning: "مُبَلِّغ ومُرْشِد للناس إلى طريق الخير والهداية.", opposite: "مُجْبِر / مُسَيْطِر" },
+  { word: "إِيَابَهُمْ", cat: "القرآن الكريم", meaning: "رجوعهم وعودتهم إلى الله تعالى للحساب يوم القيامة.", opposite: "ذهابهم" },
+  { word: "غُثَاءً أَحْوَى", cat: "القرآن الكريم", meaning: "نباتاً يابساً جافاً مائلاً إلى السواد بعد أن كان أخضر.", opposite: "نباتاً أخضر يانعاً" },
+  { word: "تَزَكَّى", cat: "القرآن الكريم", meaning: "تَطَهَّرَ من الذنوب والمعاصي والصفات السيئة.", opposite: "تَدَنَّسَ بالذنوب" },
+  { word: "تُؤْثِرُونَ", cat: "القرآن الكريم", meaning: "تُفَضِّلُونَ وتُقَدِّمُونَ الحياة الدنيا على الآخرة.", opposite: "تَزْهَدُونَ" },
+  { word: "الطَّارِق", cat: "القرآن الكريم", meaning: "النجم الذي يظهر ليلاً ويختفي نهاراً.", opposite: "نجم النهار" },
+  { word: "الثَّاقِب", cat: "القرآن الكريم", meaning: "المُضِيءُ السَّاطِعُ الذي يثقب الظلام بضوئه الشديد.", opposite: "المُظْلِم / الخَافِت" },
+  { word: "حَافِظ", cat: "العقيدة", meaning: "مَلَكٌ مُوَكَّلٌ من الله بحفظ الإنسان وتسجيل أعماله.", opposite: "مُهْمِل" },
+  { word: "تُبْلَى السَّرَائِر", cat: "القرآن الكريم", meaning: "تُخْتَبَرُ وتُكْشَفُ الأسرار وما تخفيه القلوب يوم القيامة.", opposite: "تُخْفَى الأسرار" },
+  { word: "الرَّجْع", cat: "القرآن الكريم", meaning: "المطر الذي يتكرر نزوله من السماء إلى الأرض.", opposite: "الجفاف والقحط" },
+  { word: "الصَّدْع", cat: "القرآن الكريم", meaning: "تشقق الأرض لخروج النبات والزرع منها.", opposite: "انغلاق الأرض" },
+  { word: "الْهَزْل", cat: "القرآن الكريم", meaning: "اللعب والباطل (والقرآن الكريم حق وجِدّ وليس بالهزل).", opposite: "الْجِدّ والحق" },
+  { word: "أركان الإيمان", cat: "العقيدة", meaning: "ستة أركان: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره.", opposite: "الكفر والشك" },
+  { word: "التَّسْبِيح", cat: "العقيدة", meaning: "تنزيه الله تعالى وتقديسه عن كل نقص وعيب.", opposite: "وصف الله بالنقص" },
+  { word: "الإسراء والمعراج", cat: "السيرة النبوية", meaning: "الإسراء: رحلة أرضية من مكة للأقصى. المعراج: صعود النبي للسماء.", opposite: "رحلة عادية" },
+  { word: "عَوْرَة المسلم", cat: "العبادات", meaning: "الجزء من جسم الإنسان الذي يجب ستره وتغطيته خاصة في الصلاة.", opposite: "ما يجوز كشفه" },
+  { word: "موضع النية", cat: "العبادات", meaning: "القلب، وهي القصد والعزم على فعل العبادة طاعة لله.", opposite: "الرياء" },
+  { word: "المَوَدَّة", cat: "الأخلاق", meaning: "المحبة الصادقة والرحمة التي تقوم عليها الصداقة بين الناس.", opposite: "العَدَاوَة والبغضاء" }
+];
+
+/* 3. السور القرآنية المقررة بالصوت والشرح */
+var SURAHS_DATA = [
+  {
+    title: "سورة الغاشية (الآيات 1-4 و 17-26)",
+    ayat: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿ هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ (1) وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ (2) عَامِلَةٌ نَّاصِبَةٌ (3) تَصْلَىٰ نَارًا حَامِيَةً (4) ... أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ (17) وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ (18) وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ (19) وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ (20) فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ (21) لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ (22) إِلَّا مَن تَوَلَّىٰ وَكَفَرَ (23) فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَكْبَرَ (24) إِنَّ إِلَيْنَا إِيَابَهُمْ (25) ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم (26) ﴾",
+    lesson: "تُذكّرنا الآيات بأهوال يوم القيامة، وتدعونا للتفكر في خلق الإبل والسماء والجبال والأرض، وتوضح أن مهمة النبي التذكير والهداية وأن حساب الخلق على الله وحده."
+  },
+  {
+    title: "سورة الجمعة (الآية 9)",
+    ayat: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿ يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ (9) ﴾",
+    lesson: "يأمرنا الله تعالى عند سماع أذان صلاة الجمعة بترك البيع والشراء والانشغال بالدنيا، والمبادرة إلى المسجد لسماع الخطبة وأداء الصلاة."
+  },
+  {
+    title: "سورة الأعلى (كاملة: الآيات 1-19)",
+    ayat: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى (1) الَّذِي خَلَقَ فَسَوَّىٰ (2) وَالَّذِي قَدَّرَ فَهَدَىٰ (3) وَالَّذِي أَخْرَجَ الْمَرْعَىٰ (4) فَجَعَلَهُ غُثَاءً أَحْوَىٰ (5) سَنُقْرِئُكَ فَلَا تَنسَىٰ (6) إِلَّا مَا شَاءَ اللَّهُ ۚ إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَىٰ (7) وَنُيَسِّرُكَ لِلْيُسْرَىٰ (8) فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ (9) سَيَذَّكَّرُ مَن يَخْشَىٰ (10) وَيَتَجَنَّبُهَا الْأَشْقَى (11) الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ (12) ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ (13) قَدْ أَفْلَحَ مَن تَزَكَّىٰ (14) وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ (15) بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا (16) وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ (17) إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ (18) صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ (19) ﴾",
+    lesson: "تأمرنا السورة بتسبيح الله وتنزيهه، وتبشّر بالفلاح لمن طهّر نفسه وذكر ربه وصلى، وتؤكد أن الآخرة خير وأبقى من الحياة الدنيا."
+  },
+  {
+    title: "سورة الطارق (كاملة: الآيات 1-17)",
+    ayat: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿ وَالسَّمَاءِ وَالطَّارِقِ (1) وَمَا أَدْرَاكَ مَا الطَّارِقُ (2) النَّجْمُ الثَّاقِبُ (3) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ (4) فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ (5) خُلِقَ مِن مَّاءٍ دَافِقٍ (6) يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ (7) إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ (8) يَوْمَ تُبْلَى السَّرَائِرُ (9) فَمَا لَهُ مِن قُوَّةٍ وَلَا نَاصِرٍ (10) وَالسَّمَاءِ ذَاتِ الرَّجْعِ (11) وَالْأَرْضِ ذَاتِ الصَّدْعِ (12) إِنَّهُ لَقَوْلٌ فَصْلٌ (13) وَمَا هُوَ بِالْهَزْلِ (14) إِنَّهُمْ يَكِيدُونَ كَيْدًا (15) وَأَكِيدُ كَيْدًا (16) فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا (17) ﴾",
+    lesson: "يقسم الله بالسماء والنجم الثاقب أن على كل نفس ملكاً حافظاً، ويؤكد قدرة الله على بعث الإنسان يوم تُكشف الأسرار، وأن القرآن قول حق وفصل."
+  }
+];
+/* 4. بيانات المعامل التفاعلية الـ 6 (مع رسوم SVG محسّنة) */
+var SIMULATORS_DATA = [
+  {
+    id: "sim1",
+    title: "1️⃣ محاكي أركان الإيمان الستة",
+    svg: '<svg width="100%" height="76" viewBox="0 0 320 76"><rect x="10" y="10" width="300" height="56" rx="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="160" y="36" font-size="15" font-weight="bold" fill="#064e3b" text-anchor="middle">✨ أركان الإيمان 6 تمنح القلب السكينة ✨</text><text x="160" y="56" font-size="12" fill="#0f766e" text-anchor="middle">المس كل ركن للتعرف على معناه</text></svg>',
+    items: [
+      { label: "1. الإيمان بالله", desc: "التصديق الجازم بأن الله رب كل شيء وخالقه، وأنه المستحق للعبادة وحده لا شريك له." },
+      { label: "2. الملائكة", desc: "مخلوقات نورانية لا يعصون الله ما أمرهم، ومنهم الملائكة الحفظة الموكلون بكل إنسان." },
+      { label: "3. الكتب السماوية", desc: "الكتب التي أنزلها الله على رسله لهداية الناس، مثل القرآن الكريم وصحف إبراهيم وموسى." },
+      { label: "4. الرسل", desc: "الأنبياء الذين أرسلهم الله لتبليغ رسالته، مثل محمد وعيسى وموسى وإبراهيم وزكريا عليهم السلام." },
+      { label: "5. اليوم الآخر", desc: "يوم القيامة (الغاشية) الذي يبعث الله فيه الناس للحساب والجزاء العادل." },
+      { label: "6. القدر خيره وشره", desc: "اليقين بأن كل ما يحدث في الكون بعلم الله وإرادته، مما يملأ قلب المؤمن بالطمأنينة." }
+    ]
+  },
+  {
+    id: "sim2",
+    title: "2️⃣ مستكشف آيات الكون (سورة الغاشية)",
+    svg: '<svg width="100%" height="76" viewBox="0 0 320 76"><rect x="5" y="5" width="310" height="66" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><circle cx="48" cy="36" r="16" fill="#fde047" stroke="#d97706" stroke-width="2"/><polygon points="120,60 155,18 190,60" fill="#0f766e"/><polygon points="165,60 192,26 220,60" fill="#115e59"/><rect x="235" y="42" width="70" height="18" rx="6" fill="#16a34a"/></svg>',
+    items: [
+      { label: "🐪 خلق الإبل", desc: "«أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ»: تتحمل العطش وحر الصحراء بقدرة الله العجيبة." },
+      { label: "🌌 رفع السماء", desc: "«وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ»: سماء عظيمة مرفوعة فوقنا بلا أعمدة نراها." },
+      { label: "⛰️ نصب الجبال", desc: "«وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ»: جبال شامخة ثابتة تثبّت الأرض وتمنع اضطرابها." },
+      { label: "🌍 تسطيح الأرض", desc: "«وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ»: أرض ممهدة ومبسوطة ليسهل على الإنسان العيش والسير عليها." }
+    ]
+  },
+  {
+    id: "sim3",
+    title: "3️⃣ مسار رحلة الإسراء والمعراج",
+    svg: '<svg width="100%" height="78" viewBox="0 0 320 78"><rect x="5" y="5" width="310" height="68" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><path d="M 40 58 L 160 58 L 270 20" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="5,4"/><circle cx="40" cy="58" r="9" fill="#0f766e"/><text x="40" y="44" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">مكة</text><circle cx="160" cy="58" r="9" fill="#0f766e"/><text x="160" y="44" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">الأقصى</text><circle cx="270" cy="20" r="9" fill="#2563eb"/><text x="270" y="40" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e3a8a">السماء (الصلاة)</text></svg>',
+    items: [
+      { label: "1. الإسراء (رحلة أرضية)", desc: "بدأت من المسجد الحرام بمكة المكرمة إلى المسجد الأقصى ببيت المقدس ليلاً بقدرة الله تعالى." },
+      { label: "2. المعراج (رحلة سماوية)", desc: "صعد النبي ﷺ من المسجد الأقصى إلى السماوات العُلا، وهناك فُرضت الصلوات الخمس." },
+      { label: "3. موقف أبي بكر", desc: "أبو بكر الصديق رضي الله عنه هو أول من أسلم من الرجال وصدّق النبي فوراً، وصار أول خليفة للمسلمين." },
+      { label: "4. السيدة خديجة وأبو طالب", desc: "توفي عم النبي أبو طالب والسيدة خديجة في العام العاشر للبعثة، فجاءت الرحلة تخفيفاً وتأكيداً أن بعد العسر يسراً." }
+    ]
+  },
+  {
+    id: "sim4",
+    title: "4️⃣ مقارنة صلاة الجمعة وصلاة العيدين",
+    svg: '<svg width="100%" height="78" viewBox="0 0 320 78"><rect x="8" y="8" width="146" height="62" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="81" y="28" font-size="11" font-weight="bold" text-anchor="middle" fill="#92400e">🕌 صلاة الجمعة</text><text x="81" y="46" font-size="10" text-anchor="middle" fill="#1e293b">الخطبة أولاً ثم الصلاة</text><text x="81" y="61" font-size="10" text-anchor="middle" fill="#0f766e">وقت صلاة الظهر</text><rect x="166" y="8" width="146" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="239" y="28" font-size="11" font-weight="bold" text-anchor="middle" fill="#14532d">🎉 صلاة العيدين</text><text x="239" y="46" font-size="10" text-anchor="middle" fill="#1e293b">الصلاة أولاً ثم الخطبة</text><text x="239" y="61" font-size="10" text-anchor="middle" fill="#0f766e">بعد ارتفاع الشمس</text></svg>',
+    items: [
+      { label: "شروط صحة الصلاة", desc: "1. أداء الصلاة في وقتها. 2. التوجه إلى الكعبة المشرفة. 3. ستر العورة (تغطيتها). 4. النية ومحلها القلب." },
+      { label: "أحكام صلاة الجمعة", desc: "تُصلى في المسجد وقت الظهر، ومن آدابها: الاغتسال والتزين والتطيب، وترك البيع عند النداء، والخطبة فيها قبل الصلاة." },
+      { label: "أحكام صلاة العيدين", desc: "تُصلى بعد ارتفاع الشمس، بدون أذان ولا إقامة، وتكون الخطبة فيها بَعْدَ الصلاة (وليس قبلها)." }
+    ]
+  },
+  {
+    id: "sim5",
+    title: "5️⃣ مختبر معجزات الأنبياء وقصصهم",
+    svg: '<svg width="100%" height="76" viewBox="0 0 320 76"><rect x="10" y="10" width="300" height="56" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/><text x="160" y="36" font-size="15" font-weight="bold" fill="#14532d" text-anchor="middle">🌟 قصص الأنبياء عبرة وقدوة 🌟</text><text x="160" y="55" font-size="12" fill="#166534" text-anchor="middle">زكريا • عيسى • إبراهيم وموسى عليهم السلام</text></svg>',
+    items: [
+      { label: "سيدنا زكريا عليه السلام", desc: "دعا ربه بثقة ويقين رغم كبر سنه أن يرزقه الولد الصالح، فرزقه الله سيدنا يحيى عليه السلام." },
+      { label: "سيدنا عيسى عليه السلام", desc: "أيّده الله بمعجزات عظيمة، ومن معجزاته إحياء الموتى بإذن الله تعالى." },
+      { label: "إبراهيم وموسى عليهما السلام", desc: "أنزل الله عليهما الصحف الأولى التي دعت إلى تزكية النفس وتفضيل الآخرة على الدنيا." }
+    ]
+  },
+  {
+    id: "sim6",
+    title: "6️⃣ مقياس الأخلاق والقيم الإسلامية",
+    svg: '<svg width="100%" height="76" viewBox="0 0 320 76"><rect x="10" y="10" width="300" height="56" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/><text x="160" y="36" font-size="15" font-weight="bold" fill="#9f1239" text-anchor="middle">❤️ المحبة والصداقة الصالحة ❤️</text><text x="160" y="55" font-size="12" fill="#be123c" text-anchor="middle">قيم المسلم في التعامل مع الناس</text></svg>',
+    items: [
+      { label: "المحبة في الله", desc: "المؤمن يحب الله ورسوله ويحب الخير للناس جميعاً، والمحبة شعور عظيم يملأ القلب بالبهجة." },
+      { label: "الصداقة الصالحة", desc: "الصداقة علاقة مهمة تقوم على المودة، وللصديق تأثير كبير في صديقه، والصديق الصالح لا يجرح صديقه بسخرية." },
+      { label: "شكر الله والصبر", desc: "من صفات المؤمنين شكر الله على نعمه والصبر على المصائب، والامتناع عن الظلم والشر." }
+    ]
+  }
+];
+
+/* 5. بيانات لعبة أكمل الكلمة المحذوفة في الآية (Tap-to-Fill) */
+var FILL_TASKS = [
+  {
+    parts: ["﴿ هَلْ أَتَاكَ ", " الْغَاشِيَةِ (1) وُجُوهٌ ", " خَاشِعَةٌ (2) عَامِلَةٌ ", " (3) تَصْلَىٰ نَارًا ", " (4) ﴾"],
+    answers: ["حَدِيثُ", "يَوْمَئِذٍ", "نَّاصِبَةٌ", "حَامِيَةً"],
+    choices: ["حَدِيثُ", "يَوْمَئِذٍ", "نَّاصِبَةٌ", "حَامِيَةً", "نَاعِمَةٌ", "بَارِدَةً"]
+  },
+  {
+    parts: ["﴿ أَفَلَا يَنظُرُونَ إِلَى ", " كَيْفَ خُلِقَتْ (17) وَإِلَى السَّمَاءِ كَيْفَ ", " (18) وَإِلَى الْجِبَالِ كَيْفَ ", " (19) وَإِلَى ", " كَيْفَ سُطِحَتْ (20) ﴾"],
+    answers: ["الْإِبِلِ", "رُفِعَتْ", "نُصِبَتْ", "الْأَرْضِ"],
+    choices: ["الْإِبِلِ", "رُفِعَتْ", "نُصِبَتْ", "الْأَرْضِ", "الْخَيْلِ", "بُنِيَتْ"]
+  },
+  {
+    parts: ["﴿ يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ ", " فَاسْعَوْا إِلَىٰ ", " اللَّهِ وَذَرُوا الْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ ", " (9) ﴾"],
+    answers: ["الْجُمُعَةِ", "ذِكْرِ", "تَعْلَمُونَ"],
+    choices: ["الْجُمُعَةِ", "ذِكْرِ", "تَعْلَمُونَ", "الْعِيدِ", "تُؤْمِنُونَ"]
+  },
+  {
+    parts: ["﴿ سَبِّحِ اسْمَ رَبِّكَ ", " (1) الَّذِي خَلَقَ ", " (2) وَالَّذِي قَدَّرَ ", " (3) وَالَّذِي أَخْرَجَ ", " (4) فَجَعَلَهُ غُثَاءً أَحْوَىٰ (5) ﴾"],
+    answers: ["الْأَعْلَى", "فَسَوَّىٰ", "فَهَدَىٰ", "الْمَرْعَىٰ"],
+    choices: ["الْأَعْلَى", "فَسَوَّىٰ", "فَهَدَىٰ", "الْمَرْعَىٰ", "الْكَرِيمِ", "الزَّرْعَ"]
+  },
+  {
+    parts: ["﴿ وَالسَّمَاءِ ", " (1) وَمَا أَدْرَاكَ مَا الطَّارِقُ (2) النَّجْمُ ", " (3) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا ", " (4) ﴾"],
+    answers: ["وَالطَّارِقِ", "الثَّاقِبُ", "حَافِظٌ"],
+    choices: ["وَالطَّارِقِ", "الثَّاقِبُ", "حَافِظٌ", "الْمُضِيءُ", "رَقِيبٌ"]
+  },
+  {
+    parts: ["﴿ إِنَّهُ عَلَىٰ ", " لَقَادِرٌ (8) يَوْمَ تُبْلَى ", " (9) ... إِنَّهُ لَقَوْلٌ ", " (13) وَمَا هُوَ ", " (14) ﴾"],
+    answers: ["رَجْعِهِ", "السَّرَائِرُ", "فَصْلٌ", "بِالْهَزْلِ"],
+    choices: ["رَجْعِهِ", "السَّرَائِرُ", "فَصْلٌ", "بِالْهَزْلِ", "خَلْقِهِ", "بِاللَّعِبِ"]
+  }
+];
+
+/* 6. بيانات لعبة سلال التصنيف (3 جولات) */
+var SORT_ROUNDS = [
+  {
+    title: "الجولة 1: أركان الإيمان وأركان الإسلام",
+    baskets: [
+      { id: "iman", name: "✨ من أركان الإيمان" },
+      { id: "islam", name: "🕌 من أركان الإسلام" }
+    ],
+    items: [
+      { text: "الإيمان بالقدر خيره وشره", target: "iman" },
+      { text: "الصيام في رمضان", target: "islam" },
+      { text: "الإيمان بالملائكة والرسل", target: "iman" },
+      { text: "الصلاة التي فُرضت في السماء", target: "islam" },
+      { text: "الإيمان بالكتب السماوية", target: "iman" },
+      { text: "إيتاء الزكاة", target: "islam" }
+    ]
+  },
+  {
+    title: "الجولة 2: السيرة النبوية وقصص الأنبياء",
+    baskets: [
+      { id: "seerah", name: "🕌 السيرة النبوية والصحابة" },
+      { id: "prophets", name: "🌟 الأنبياء السابقون" }
+    ],
+    items: [
+      { text: "أبو بكر أول من أسلم من الرجال", target: "seerah" },
+      { text: "طلب زكريا من ربه الولد", target: "prophets" },
+      { text: "وفاة أبي طالب في العام العاشر", target: "seerah" },
+      { text: "إحياء الموتى معجزة عيسى", target: "prophets" },
+      { text: "السيدة خديجة تواسي النبي", target: "seerah" },
+      { text: "صحف إبراهيم وموسى", target: "prophets" }
+    ]
+  },
+  {
+    title: "الجولة 3: آداب الصلاة والأخلاق الحسنة",
+    baskets: [
+      { id: "salah", name: "🕋 أحكام وآداب الصلاة" },
+      { id: "ethics", name: "🤝 الأخلاق والقيم الإسلامية" }
+    ],
+    items: [
+      { text: "خطبة العيد بعد الصلاة", target: "salah" },
+      { text: "الصداقة تقوم على المودة", target: "ethics" },
+      { text: "التوجه إلى الكعبة المشرفة", target: "salah" },
+      { text: "شكر الله على نعمه", target: "ethics" },
+      { text: "الاغتسال والتطيب لصلاة الجمعة", target: "salah" },
+      { text: "عدم جرح الصديق بالسخرية", target: "ethics" }
+    ]
+  }
+];
+
+/* 7. بيانات لعبة ترتيب الآيات الكريمة */
+var ORDER_TASKS = [
+  { prompt: "رتب كلمات الآية الأولى من سورة الغاشية:", words: ["هَلْ", "أَتَاكَ", "حَدِيثُ", "الْغَاشِيَةِ"] },
+  { prompt: "رتب كلمات الآية السابعة عشرة من سورة الغاشية:", words: ["أَفَلَا", "يَنظُرُونَ", "إِلَى", "الْإِبِلِ", "كَيْفَ", "خُلِقَتْ"] },
+  { prompt: "رتب كلمات الآية الأولى من سورة الأعلى:", words: ["سَبِّحِ", "اسْمَ", "رَبِّكَ", "الْأَعْلَى"] },
+  { prompt: "رتب كلمات الآية الرابعة عشرة من سورة الأعلى:", words: ["قَدْ", "أَفْلَحَ", "مَن", "تَزَكَّىٰ"] },
+  { prompt: "رتب كلمات الآية السابعة عشرة من سورة الأعلى:", words: ["وَالْآخِرَةُ", "خَيْرٌ", "وَأَبْقَىٰ"] },
+  { prompt: "رتب كلمات الآية الرابعة من سورة الطارق:", words: ["إِن", "كُلُّ", "نَفْسٍ", "لَّمَّا", "عَلَيْهَا", "حَافِظٌ"] },
+  { prompt: "رتب كلمات الآية التاسعة من سورة الطارق:", words: ["يَوْمَ", "تُبْلَى", "السَّرَائِرُ"] },
+  { prompt: "رتب كلمات الآية الثالثة عشرة من سورة الطارق:", words: ["إِنَّهُ", "لَقَوْلٌ", "فَصْلٌ", "وَمَا", "هُوَ", "بِالْهَزْلِ"] }
+];
+
+/* 8. بيانات لعبة الميزان الأخلاقي */
+var MORAL_TASKS = [
+  { text: "مسلم يغتسل ويتطيب ويلبس أجمل ثيابه قبل الذهاب لصلاة الجمعة.", isGood: true, note: "أحسنت! الاغتسال والتزين والتطيب من آداب صلاة الجمعة." },
+  { text: "تلميذ يسخر من صديقه ويجرح مشاعره أمام زملائه.", isGood: false, note: "ممتاز! الصديق الصالح لا يجرح صديقه بالسخرية أبداً." },
+  { text: "مؤمن يلجأ إلى الله بالدعاء في الرخاء والشدة ويثق في رحمته.", isGood: true, note: "بارك الله فيك! المؤمن الواثق بربه يدعوه في كل الأوقات." },
+  { text: "تاجر يستمر في البيع والشراء بعد سماع أذان صلاة الجمعة.", isGood: false, note: "صحيح! يجب ترك البيع والشراء والسعي إلى ذكر الله عند النداء للجمعة." },
+  { text: "طفل يتأمل في خلق الإبل والسماء والجبال ويشكر الله على نعمه.", isGood: true, note: "رائع! التأمل في مخلوقات الله يزيد الإيمان ويدل على شكر النعم." },
+  { text: "مسلم يصلي بدون أن يستر عورته أو يتوجه إلى القبلة.", isGood: false, note: "أحسنت! ستر العورة والتوجه للكعبة شرطان أساسيان لصحة الصلاة." },
+  { text: "إنسان يمتنع عن الظلم والشر ويحب الخير للناس جميعاً.", isGood: true, note: "ممتاز! المؤمن يحب الله ويحب الخير للناس ويمتنع عن الظلم." },
+  { text: "شخص يجزع ولا يصبر عند المصائب ويفقد ثقته بالله.", isGood: false, note: "صحيح! الصبر على المصائب يزيد الإيمان ويقوي الثقة بالله." }
+];
+/* 9. بنك التقييمات الأسبوعية الشامل (الأسبوع 1 إلى 15 - مصنف حسب المحور) */
+var QUIZ_DATA = [
+  /* ==================== الأسبوع الأول ==================== */
+  {
+    id: "w1_q1", week: 1, type: "tf", domain: "العقيدة",
+    q: "(أ) من أركان الإيمان الإيمانُ بالقدرِ خيره وشرِّهِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ فالإيمان بالقدر خيره وشره هو الركن السادس من أركان الإيمان."
+  },
+  {
+    id: "w1_q2", week: 1, type: "tf", domain: "العقيدة",
+    q: "(ب) إيمان المسلم بأركان الإيمان الستة يجعله قَلِقًا دائمًا.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ لأن الإيمان بأركان الإيمان الستة يمنح المسلم السكينة والطمأنينة والأمان."
+  },
+  {
+    id: "w1_q3", week: 1, type: "mcq", domain: "القرآن الكريم",
+    q: "أ- المقصود بـ «الغاشية» : ...................",
+    options: ["يوم العيد", "يوم القيامة", "يوم الحصاد"],
+    answer: 1,
+    exp: "الغاشية هي اسم من أسماء يوم القيامة؛ لأنها تغشى الناس بأهوالها."
+  },
+  {
+    id: "w1_q4", week: 1, type: "mcq", domain: "العقيدة",
+    q: "ب- كل مما يأتي من أركان الإيمان عدا : ...................",
+    options: ["الرسل", "الكتب السماوية", "الصيام"],
+    answer: 2,
+    exp: "الصيام من أركان الإسلام الخمسة، أما الرسل والكتب السماوية فمن أركان الإيمان الستة."
+  },
+  {
+    id: "w1_q5", week: 1, type: "quran", domain: "القرآن الكريم",
+    q: "أكمل المحذوف في الآيات الكريمة من سورة الغاشية: ﴿ هَلْ أَتَاكَ ...... الْغَاشِيَةِ (1) وُجُوهٌ ...... خَاشِعَةٌ (2) عَامِلَةٌ ...... (3) تَصْلَىٰ نَارًا ...... (4) ﴾",
+    options: [
+      "حَدِيثُ — يَوْمَئِذٍ — نَّاصِبَةٌ — حَامِيَةً",
+      "خَبَرُ — غَدًا — مُتْعَبَةٌ — شَدِيدَةً",
+      "نَبَأُ — الْيَوْمَ — خَائِفَةٌ — مُوقَدَةً"
+    ],
+    answer: 0,
+    exp: "قال تعالى: ﴿ هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ (1) وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ (2) عَامِلَةٌ نَّاصِبَةٌ (3) تَصْلَىٰ نَارًا حَامِيَةً (4) ﴾."
+  },
+
+  /* ==================== الأسبوع الثاني ==================== */
+  {
+    id: "w2_q1", week: 2, type: "tf", domain: "العقيدة",
+    q: "(أ) من عجائب قدرة الله ﷺ رفعُ السماء ونصبُ الجبال.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ فقد رفع الله السماء بلا عمد ونصب الجبال لتثبيت الأرض."
+  },
+  {
+    id: "w2_q2", week: 2, type: "tf", domain: "القرآن الكريم",
+    q: "(ب) تظهرُ على الكافرين علاماتُ النعيم يوم القيامة.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ بل تظهر على وجوه الكافرين علامات الذل والخضوع والتعب، أما المؤمنون فتظهر عليهم علامات النعيم."
+  },
+  {
+    id: "w2_q3", week: 2, type: "mcq", domain: "القرآن الكريم",
+    q: "أ- الطَّعَامُ الذي أعدَّه الله لأصحاب النار : ...................",
+    options: ["الضريع", "العسل", "اللبن"],
+    answer: 0,
+    exp: "طعام أهل النار هو الضريع، وهو نبات ذو شوك مرّ كريه الرائحة لا يسمن ولا يغني من جوع."
+  },
+  {
+    id: "w2_q4", week: 2, type: "mcq", domain: "القرآن الكريم",
+    q: "ب- من النعم التي دعت سورة الغاشية إلى التأمل فيها : ...................",
+    options: ["خلق الإبل", "خلق الجبال والسماء", "كل ما سبق"],
+    answer: 2,
+    exp: "دعت سورة الغاشية إلى التأمل في خلق الإبل ورفع السماء ونصب الجبال وتسطيح الأرض (كل ما سبق)."
+  },
+  {
+    id: "w2_q5", week: 2, type: "quran", domain: "القرآن الكريم",
+    q: "اكتب المحذوف في الآيات الكريمة من سورة الغاشية: ﴿ أَفَلَا يَنظُرُونَ إِلَى ...... كَيْفَ خُلِقَتْ (17) وَإِلَى السَّمَاءِ كَيْفَ ...... (18) وَإِلَى الْجِبَالِ كَيْفَ ...... (19) وَإِلَى ...... كَيْفَ سُطِحَتْ (20) ﴾",
+    options: [
+      "الْإِبِلِ — رُفِعَتْ — نُصِبَتْ — الْأَرْضِ",
+      "الْخَيْلِ — بُنِيَتْ — وُضِعَتْ — السَّمَاءِ",
+      "الْإِبِلِ — نُصِبَتْ — رُفِعَتْ — الْجِبَالِ"
+    ],
+    answer: 0,
+    exp: "قال تعالى: ﴿ أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ (17) وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ (18) وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ (19) وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ (20) ﴾."
+  },
+
+  /* ==================== الأسبوع الثالث ==================== */
+  {
+    id: "w3_q1", week: 3, type: "tf", domain: "السيرة",
+    q: "(أ) كَانَتِ السَّيدةُ خَدِيجَةُ رضي الله عنها تُخَفِّفُ عَنِ النَّبِي ﷺ وَتُواسِيهِ بِحُبِّهَا وَعَطْفِهَا.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ كانت السيدة خديجة رضي الله عنها خير عون وسند للنبي ﷺ."
+  },
+  {
+    id: "w3_q2", week: 3, type: "tf", domain: "العبادات",
+    q: "(ب) مِنْ آدَابِ صَلَاةِ الجُمُعَةِ الاغْتِسَالُ والتَّزَيُّنُ والتَّطَيُّبُ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ يُستحب للمسلم يوم الجمعة الاغتسال ولبس أحسن الثياب والتطيب."
+  },
+  {
+    id: "w3_q3", week: 3, type: "mcq", domain: "السيرة",
+    q: "أ- تُوُفِّيَ عَمُّ النَّبِي ﷺ أَبُو طَالِبٍ فِي العَامِ ........... لِلبَعْثَةِ.",
+    options: ["التَّاسِعِ", "العَاشِرِ", "الحَادِي عَشْرَ"],
+    answer: 1,
+    exp: "توفي عم النبي أبو طالب والسيدة خديجة رضي الله عنها في العام العاشر للبعثة وسُمي بعام الحزن."
+  },
+  {
+    id: "w3_q4", week: 3, type: "mcq", domain: "العبادات",
+    q: "ب- تُصَلَّى صَلَاةُ الجُمُعَةِ فِي ...................",
+    options: ["الْبَيْتِ", "الْمَسْجِدِ", "السُّوقِ"],
+    answer: 1,
+    exp: "صلاة الجمعة تُصلى جماعة في المسجد."
+  },
+  {
+    id: "w3_q5", week: 3, type: "quran", domain: "القرآن الكريم",
+    q: "اكتب المحذوف في الآية الكريمة من سورة الجمعة: ﴿ يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ ........... فَاسْعَوْا إِلَىٰ ........... اللَّهِ وَذَرُوا الْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ ........... (9) ﴾",
+    options: [
+      "الْجُمُعَةِ — ذِكْرِ — تَعْلَمُونَ",
+      "الْعِيدِ — طَاعَةِ — تُؤْمِنُونَ",
+      "الْجُمُعَةِ — بَيْتِ — تَعْقِلُونَ"
+    ],
+    answer: 0,
+    exp: "قال تعالى: ﴿ يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ (9) ﴾."
+  },
+
+  /* ==================== الأسبوع الرابع ==================== */
+  {
+    id: "w4_q1", week: 4, type: "tf", domain: "العقيدة",
+    q: "(أ) المُؤمِنُ الوَاثِقُ بِرَبِّهِ يَلْجَأُ إليه فِي وَقْتِ الشِّدَّةِ فَقَط.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ المؤمن الواثق بربه يلجأ إلى الله في كل الأوقات: في الرخاء وفي الشدة."
+  },
+  {
+    id: "w4_q2", week: 4, type: "tf", domain: "العقيدة",
+    q: "(ب) بالثِّقَةِ باللهِ يَزْدَادُ الْمُؤْمِنُ سَكِينَةً وَاطْمِئْنَانًا.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ الثقة بالله تملأ القلب بالسكينة والأمان."
+  },
+  {
+    id: "w4_q3", week: 4, type: "mcq", domain: "السيرة",
+    q: "أ- طَلَبَ زَكَرِيَّا عليه السلام مِن رَبِّهِ رَغْمَ كِبَرِ سِنِّهِ أَنْ يَرْزُقَهُ ...................",
+    options: ["الثَّرْوَةَ", "الْمُلْكَ", "الوَلَدَ"],
+    answer: 2,
+    exp: "دعا نبي الله زكريا عليه السلام ربه رغم كبر سنه أن يرزقه الولد الصالح، فرزقه الله يحيى عليه السلام."
+  },
+  {
+    id: "w4_q4", week: 4, type: "mcq", domain: "العقيدة",
+    q: "ب- مِنْ فَوَائِدِ الثِّقَةِ بِاللَّهِ : ...................",
+    options: ["الاطمئْنَانُ والأَمَانُ", "شِدَّةُ الخَوْفِ", "الإِحْسَاسُ بِالضِّيقِ"],
+    answer: 0,
+    exp: "من فوائد الثقة بالله الاطمئنان والأمان والسكينة."
+  },
+  {
+    id: "w4_q5", week: 4, type: "quran", domain: "القرآن الكريم",
+    q: "اختر الترتيب الصحيح للآيات الكريمة من سورة الغاشية من قوله تعالى: ﴿ فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ ﴾ إلى قوله تعالى: ﴿ ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم ﴾:",
+    options: [
+      "فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ (21) لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ (22) إِلَّا مَن تَوَلَّىٰ وَكَفَرَ (23) فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَكْبَرَ (24) إِنَّ إِلَيْنَا إِيَابَهُمْ (25) ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم (26)",
+      "فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ (21) إِنَّ إِلَيْنَا إِيَابَهُمْ (22) لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ (23) فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَكْبَرَ (24) إِلَّا مَن تَوَلَّىٰ وَكَفَرَ (25) ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم (26)"
+    ],
+    answer: 0,
+    exp: "الترتيب الصحيح هو الآيات من 21 إلى 26 من سورة الغاشية."
+  },
+
+  /* ==================== الأسبوع الخامس ==================== */
+  {
+    id: "w5_q1", week: 5, type: "tf", domain: "العقيدة",
+    q: "(أ) المُؤمِنُ الوَاثِقُ بِرَبِّهِ يَلْجَأُ إليه فِي وَقْتِ الشِّدَّةِ فَقَط.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ يلجأ المؤمن إلى ربه في كل الأوقات في الرخاء والشدة."
+  },
+  {
+    id: "w5_q2", week: 5, type: "tf", domain: "السيرة",
+    q: "(ب) أَمَرَ اللَّهُ ﷺ رَسُولَهُ ﷺ بِتَذْكِيرِ الْمُؤْمِنِينَ بِمَا يَنْفَعُهم فِي دِينِهُم وَدُنْيَاهُم.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ أمر الله نبيه بتذكير الناس بما ينفعهم في دينهم ودنياهم."
+  },
+  {
+    id: "w5_q3", week: 5, type: "mcq", domain: "العقيدة",
+    q: "أ- عَدَدُ أَرْكَانِ الإِيمَانِ ...................",
+    options: ["ستةٌ", "سبعةٌ", "خمسةٌ"],
+    answer: 0,
+    exp: "عدد أركان الإيمان ستة أركان."
+  },
+  {
+    id: "w5_q4", week: 5, type: "mcq", domain: "العقيدة",
+    q: "ب- بَيْنَ الإسلام والإيمان ...................",
+    options: ["تَنَاقُضٌ", "تَكَامِلٌ بَيْنَ كُلٍّ مِنْهما", "تطابقٌ فِي كُلِّ شَيءٍ"],
+    answer: 1,
+    exp: "بين الإسلام والإيمان تكامل؛ فالإسلام أعمال الجوارح الظاهرة والإيمان تصديق القلب."
+  },
+  {
+    id: "w5_q5", week: 5, type: "quran", domain: "القرآن الكريم",
+    q: "اختر الترتيب الصحيح للآيات الكريمة من سورة الأعلى من قوله تعالى: ﴿ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴾ إلى قوله تعالى: ﴿ فَجَعَلَهُ غُثَاءً أَحْوَىٰ ﴾:",
+    options: [
+      "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى (1) الَّذِي خَلَقَ فَسَوَّىٰ (2) وَالَّذِي قَدَّرَ فَهَدَىٰ (3) وَالَّذِي أَخْرَجَ الْمَرْعَىٰ (4) فَجَعَلَهُ غُثَاءً أَحْوَىٰ (5)",
+      "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى (1) وَالَّذِي أَخْرَجَ الْمَرْعَىٰ (2) الَّذِي خَلَقَ فَسَوَّىٰ (3) وَالَّذِي قَدَّرَ فَهَدَىٰ (4) فَجَعَلَهُ غُثَاءً أَحْوَىٰ (5)"
+    ],
+    answer: 0,
+    exp: "الترتيب الصحيح هو الآيات من 1 إلى 5 من سورة الأعلى."
+  },
+
+  /* ==================== الأسبوع السادس ==================== */
+  {
+    id: "w6_q1", week: 6, type: "tf", domain: "الأخلاق",
+    q: "(أ) عدمُ الصَّبْرِ عَلَى المَصَائِبِ لَا يُؤَثِّرُ فِي الثِّقَةِ باللهِ تعالى.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ لأن عدم الصبر والتذمر يضعف الثقة بالله، أما الصبر فيزيد الإيمان والثقة بالله."
+  },
+  {
+    id: "w6_q2", week: 6, type: "tf", domain: "السيرة",
+    q: "(ب) اشتدَّ إيذاءُ المُشْرِكِينَ لِلنَّبِيِّ ﷺ والمُسْلِمِينَ بَعْدَ الجهرِ بالدعوة.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ اشتد إيذاء المشركين للنبي وأصحابه بعد أن جهر بالدعوة إلى الإسلام."
+  },
+  {
+    id: "w6_q3", week: 6, type: "mcq", domain: "العبادات",
+    q: "أ- صَلَاةُ الجُمُعَةِ تَكُونُ فِي وَقْتِ ...................",
+    options: ["الفَجْرِ", "الظُّهْرِ", "العَصْرِ"],
+    answer: 1,
+    exp: "تُصلى صلاة الجمعة في وقت صلاة الظهر من يوم الجمعة."
+  },
+  {
+    id: "w6_q4", week: 6, type: "mcq", domain: "السيرة",
+    q: "ب- طَلَبَ زَكَرِيَّا عليه السلام مِنْ رَبِّهِ رُغْمَ كِبَرِ سِنِّهِ ...................",
+    options: ["الثَّرْوَةَ", "الوَلَدَ", "الْمُلْكَ"],
+    answer: 1,
+    exp: "طلب سيدنا زكريا عليه السلام من ربه الولد الصالح فرزقه الله يحيى."
+  },
+  {
+    id: "w6_q5", week: 6, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الغاشية (21-26) من قوله تعالى: ﴿ فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ ﴾ إلى قوله تعالى: ﴿ ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم ﴾:",
+    options: [
+      "فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ (21) لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ (22) إِلَّا مَن تَوَلَّىٰ وَكَفَرَ (23) فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَكْبَرَ (24) إِنَّ إِلَيْنَا إِيَابَهُمْ (25) ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم (26)",
+      "فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ (21) لَّسْتَ عَلَيْهِم بِوَكِيلٍ (22) إِلَّا مَن تَوَلَّىٰ وَكذب (23) فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَلِيمَ (24) إِنَّ إِلَيْنَا مَرْجِعَهُمْ (25) ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم (26)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات 21 إلى 26 من سورة الغاشية."
+  },
+
+  /* ==================== الأسبوع السابع ==================== */
+  {
+    id: "w7_q1", week: 7, type: "tf", domain: "العبادات",
+    q: "(أ) الخُطْبَةُ فِي صَلَاةِ العِيدِ قَبْلَ الصَّلَاةِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ في صلاة العيدين تُؤدى الصلاة أولاً ثم تكون الخطبة بَعْدَ الصلاة (عكس صلاة الجمعة)."
+  },
+  {
+    id: "w7_q2", week: 7, type: "tf", domain: "السيرة",
+    q: "(ب) أهلُ الطَّائِفِ اسْتَقْبَلُوا دَعْوةَ النبي ﷺ بالترحيبِ وَالْفَرح.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ رفض أهل الطائف دعوة النبي ﷺ وآذوه بالحجارة فصبر ودعا لهم بالهداية."
+  },
+  {
+    id: "w7_q3", week: 7, type: "mcq", domain: "العبادات",
+    q: "أ- مِنْ شعائر صلاة العيدين : ...................",
+    options: ["الأَذَانُ", "الخُطْبَةُ بَعْدَ الصَّلَاةِ", "الإِقَامَةُ"],
+    answer: 1,
+    exp: "صلاة العيدين ليس لها أذان ولا إقامة، ومن شعائرها أن الخطبة تكون بعد الصلاة."
+  },
+  {
+    id: "w7_q4", week: 7, type: "mcq", domain: "السيرة",
+    q: "ب- من معجزات عيسى عليه السلام : ...................",
+    options: ["إحياء الموتى", "شق البحر", "القرآن الكريم"],
+    answer: 0,
+    exp: "من معجزات نبي الله عيسى عليه السلام إحياء الموتى بإذن الله، أما شق البحر فمعجزة موسى، والقرآن معجزة محمد ﷺ."
+  },
+  {
+    id: "w7_q5", week: 7, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الأعلى من قوله تعالى: ﴿ فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ ﴾ إلى قوله تعالى: ﴿ ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ ﴾:",
+    options: [
+      "فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ (9) سَيَذَّكَّرُ مَن يَخْشَىٰ (10) وَيَتَجَنَّبُهَا الْأَشْقَى (11) الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ (12) ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ (13)",
+      "فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ (9) وَيَتَجَنَّبُهَا الْأَشْقَى (10) سَيَذَّكَّرُ مَن يَخْشَىٰ (11) الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ (12) ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ (13)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 9 إلى 13 من سورة الأعلى."
+  },
+
+  /* ==================== الأسبوع الثامن ==================== */
+  {
+    id: "w8_q1", week: 8, type: "tf", domain: "الأخلاق",
+    q: "(أ) المُؤمِنُ يُحبُّ اللهَ فَقط دُونَ النَّاسِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ المؤمن يحب الله ورسوله ويحب الخير للناس جميعاً."
+  },
+  {
+    id: "w8_q2", week: 8, type: "tf", domain: "العقيدة",
+    q: "(ب) الإيمانُ باللهِ ﷺ يَسْتَلْزِمُ حُبَّهُ وَعِبَادَتَهُ بِإِخْلَاصٍ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ الإيمان الحقيقي بالله يقتضي محبته وطاعته وإخلاص العبادة له."
+  },
+  {
+    id: "w8_q3", week: 8, type: "mcq", domain: "الأخلاق",
+    q: "أ- مِنْ صِفَاتِ الْمُؤْمِنِينَ : ...................",
+    options: ["البُخْلُ وَالشُّحُّ", "الكَسَلُ والتَّرَاخِي", "شُكْرُ اللَّهِ عَلَى نِعَمِهِ"],
+    answer: 2,
+    exp: "من صفات المؤمنين شكر الله تعالى على نعمه الكثيرة بالقلب واللسان والعمل."
+  },
+  {
+    id: "w8_q4", week: 8, type: "mcq", domain: "الأخلاق",
+    q: "ب- المَحَبَّةُ شُعُورٌ عَظِيمٌ يَمْلَأُ القَلْبَ بـ : ...................",
+    options: ["الْحُزْنِ", "البَهْجَةِ", "الْخَوْفِ"],
+    answer: 1,
+    exp: "المحبة شعور عظيم يملأ قلب الإنسان بالبهجة والسرور والمودة."
+  },
+  {
+    id: "w8_q5", week: 8, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الأعلى من قوله تعالى: ﴿ قَدْ أَفْلَحَ مَن تَزَكَّىٰ ﴾ إلى قوله تعالى: ﴿ صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ ﴾:",
+    options: [
+      "قَدْ أَفْلَحَ مَن تَزَكَّىٰ (14) وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ (15) بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا (16) وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ (17) إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ (18) صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ (19)",
+      "قَدْ أَفْلَحَ مَن تَزَكَّىٰ (14) بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا (15) وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ (16) وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ (17) إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ (18) صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ (19)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 14 إلى 19 من سورة الأعلى."
+  },
+  /* ==================== الأسبوع التاسع ==================== */
+  {
+    id: "w9_q1", week: 9, type: "tf", domain: "القرآن الكريم",
+    q: "(أ) أَقْسَمَ اللَّهُ ﷺ فِي سُورَةِ الطَّارِقِ بِجَبَلِ الطُّورِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ أقسم الله تعالى في بداية سورة الطارق بالسماء والنجم الثاقب، أما جبل الطور ففي سورة التين والطور."
+  },
+  {
+    id: "w9_q2", week: 9, type: "tf", domain: "السيرة",
+    q: "(ب) أَمَرَ اللَّهُ رَسُولَهُ ﷺ بِاسْتِعْجَالِ العَذَابِ لِلْكَافِرِين.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ بل أمره الله بإمهالهم وعدم استعجال العذاب لهم: ﴿ فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا ﴾."
+  },
+  {
+    id: "w9_q3", week: 9, type: "mcq", domain: "العقيدة",
+    q: "أ- جَعَلَ اللَّهُ لِكُلِّ نَفْسٍ حَافِظًا مِنْ : ...................",
+    options: ["الْبَشَرِ", "الْمَلَائِكَةِ", "الجِنِّ"],
+    answer: 1,
+    exp: "وكل الله بكل إنسان ملكاً حافظاً من الملائكة يراقبه ويكتب أقواله وأعماله."
+  },
+  {
+    id: "w9_q4", week: 9, type: "mcq", domain: "القرآن الكريم",
+    q: "ب- مَعْنَى «الثاقب» : ...................",
+    options: ["الْحَادُّ", "الْمُضِيءُ", "الضَّعِيفُ"],
+    answer: 1,
+    exp: "النجم الثاقب هو النجم المضيء الساطع الذي يثقب الظلام بنوره."
+  },
+  {
+    id: "w9_q5", week: 9, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الطارق من قوله تعالى: ﴿ وَالسَّمَاءِ وَالطَّارِقِ ﴾ إلى قوله تعالى: ﴿ فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ ﴾:",
+    options: [
+      "وَالسَّمَاءِ وَالطَّارِقِ (1) وَمَا أَدْرَاكَ مَا الطَّارِقُ (2) النَّجْمُ الثَّاقِبُ (3) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ (4) فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ (5)",
+      "وَالسَّمَاءِ وَالطَّارِقِ (1) النَّجْمُ الثَّاقِبُ (2) وَمَا أَدْرَاكَ مَا الطَّارِقُ (3) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ (4) فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ (5)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 1 إلى 5 من سورة الطارق."
+  },
+
+  /* ==================== الأسبوع العاشر ==================== */
+  {
+    id: "w10_q1", week: 10, type: "tf", domain: "العبادات",
+    q: "(أ) يُشْتَرَطُ فِي الصَّلَاةِ التَّوَجُّهُ إِلَى الكَعْبَةِ الْمُشَرَّفَةِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ استقبال القبلة (الكعبة المشرفة) شرط أساسي من شروط صحة الصلاة."
+  },
+  {
+    id: "w10_q2", week: 10, type: "tf", domain: "السيرة",
+    q: "(ب) كَانَتْ رِحْلَةُ الْمِعْرَاجِ رِحْلَةً أَرْضِيَّةً مِن مَكَّةَ إِلَى المَدِينَةِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ فالإسراء هو الرحلة الأرضية من المسجد الحرام بمكة إلى المسجد الأقصى، أما المعراج فهو الصعود إلى السماء."
+  },
+  {
+    id: "w10_q3", week: 10, type: "mcq", domain: "العبادات",
+    q: "أ- يَجِبُ عَلَى الْمُسْلِمِ أَنْ يُؤَدِّيَ الصَّلَاةَ : ...................",
+    options: ["فِي وَقْتِهَا", "قَبْلَ وَقْتِهَا", "بَعْدَ وَقْتِهَا"],
+    answer: 0,
+    exp: "يجب على المسلم أداء كل صلاة في وقتها المحدد شرعاً."
+  },
+  {
+    id: "w10_q4", week: 10, type: "mcq", domain: "العبادات",
+    q: "ب- عَوْرَةُ الْمُسْلِمِ هِيَ الجزء الذِي يَجِبُ أَنْ : ...................",
+    options: ["يَكْشِفَهُ", "يُغَطِّيَهُ", "يُهْمِلَهُ"],
+    answer: 1,
+    exp: "عورة المسلم هي الجزء من الجسد الذي يجب ستره وتغطيته، وستر العورة من شروط صحة الصلاة."
+  },
+  {
+    id: "w10_q5", week: 10, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الطارق من قوله تعالى: ﴿ إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ ﴾ إلى قوله تعالى: ﴿ وَمَا هُوَ بِالْهَزْلِ ﴾:",
+    options: [
+      "إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ (8) يَوْمَ تُبْلَى السَّرَائِرُ (9) فَمَا لَهُ مِن قُوَّةٍ وَلَا نَاصِرٍ (10) وَالسَّمَاءِ ذَاتِ الرَّجْعِ (11) وَالْأَرْضِ ذَاتِ الصَّدْعِ (12) إِنَّهُ لَقَوْلٌ فَصْلٌ (13) وَمَا هُوَ بِالْهَزْلِ (14)",
+      "إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ (8) فَمَا لَهُ مِن قُوَّةٍ وَلَا نَاصِرٍ (9) يَوْمَ تُبْلَى السَّرَائِرُ (10) وَالْأَرْضِ ذَاتِ الصَّدْعِ (11) وَالسَّمَاءِ ذَاتِ الرَّجْعِ (12) إِنَّهُ لَقَوْلٌ فَصْلٌ (13) وَمَا هُوَ بِالْهَزْلِ (14)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 8 إلى 14 من سورة الطارق."
+  },
+
+  /* ==================== الأسبوع الحادي عشر ==================== */
+  {
+    id: "w11_q1", week: 11, type: "tf", domain: "السيرة",
+    q: "(أ) أَبُو بَكْرٍ الصِّدِّيقُ رضي الله عنه هو أَوَّلُ مَن أَسْلَمَ مِن الرِّجَالِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ سيدنا أبو بكر الصديق رضي الله عنه هو أول من أسلم من الرجال ورفيق النبي في الهجرة."
+  },
+  {
+    id: "w11_q2", week: 11, type: "tf", domain: "السيرة",
+    q: "(ب) بَدَأَتْ رِحْلَةُ الْمِعْرَاجِ مِنَ المَسْجِدِ الحَرَامِ إِلَى المَسْجِدِ الأَقْصَى.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ الرحلة التي بدأت من المسجد الحرام إلى المسجد الأقصى هي رحلة الإسراء، أما المعراج فبدأ من المسجد الأقصى إلى السماء."
+  },
+  {
+    id: "w11_q3", week: 11, type: "mcq", domain: "السيرة",
+    q: "أ- بَعْدَ وَفَاةِ النَّبِيِّ ﷺ صَارَ أَبُو بَكْرٍ أَوَّلَ ................... للمُسْلِمِين.",
+    options: ["وَزِيرٍ", "خَلِيفَةٍ", "قَاضٍ"],
+    answer: 1,
+    exp: "اختار المسلمون أبا بكر الصديق رضي الله عنه ليكون أول خليفة لرسول الله ﷺ."
+  },
+  {
+    id: "w11_q4", week: 11, type: "mcq", domain: "العبادات",
+    q: "ب- الركنُ الوَحِيدُ مِنْ أركانِ الإِسْلَامِ الَّذِي فُرِضَ فِي السَّمَاءِ هُوَ : ...................",
+    options: ["الزَّكَاةُ", "الصِّيَامُ", "الصَّلَاةُ"],
+    answer: 2,
+    exp: "الصلاة هي الركن الوحيد الذي فُرض في السماء ليلة الإسراء والمعراج لعظم شأنها."
+  },
+  {
+    id: "w11_q5", week: 11, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الطارق من قوله تعالى: ﴿ خُلِقَ مِن مَّاءٍ دَافِقٍ ﴾ إلى قوله تعالى: ﴿ يَوْمَ تُبْلَى السَّرَائِرُ ﴾:",
+    options: [
+      "خُلِقَ مِن مَّاءٍ دَافِقٍ (6) يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ (7) إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ (8) يَوْمَ تُبْلَى السَّرَائِرُ (9)",
+      "خُلِقَ مِن مَّاءٍ دَافِقٍ (6) إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ (7) يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ (8) يَوْمَ تُبْلَى السَّرَائِرُ (9)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 6 إلى 9 من سورة الطارق."
+  },
+
+  /* ==================== الأسبوع الثاني عشر ==================== */
+  {
+    id: "w12_q1", week: 12, type: "tf", domain: "العبادات",
+    q: "(أ) تُصَلَّى صَلَاةُ العِيدَيْنِ بَعْدَ ارْتِفَاعِ الشَّمْسِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ يبدأ وقت صلاة العيدين بعد شروق الشمس وارتفاعها قدر رمح."
+  },
+  {
+    id: "w12_q2", week: 12, type: "tf", domain: "العقيدة",
+    q: "(ب) أَمَرَنَا اللَّهُ ﷺ أَنْ نُسَبِّحَهُ وَنُنَزِّهَهُ عَن كُلِّ نَقْصٍ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ التسبيح هو تنزيه الله تعالى عن كل نقص وعيب."
+  },
+  {
+    id: "w12_q3", week: 12, type: "mcq", domain: "السيرة",
+    q: "أ- مِن مُعْجِزَاتِ عِيسَى عليه السلام أَنَّهُ : ...................",
+    options: ["أَحْيَا المَوْتَى", "كَسَرَ الأَصْنَامَ", "أَطْعَمَ الوُحُوشَ"],
+    answer: 0,
+    exp: "أيد الله نبيه عيسى عليه السلام بمعجزات منها إحياء الموتى بإذن الله."
+  },
+  {
+    id: "w12_q4", week: 12, type: "mcq", domain: "الأخلاق",
+    q: "ب- المَحبَّةُ شُعُورٌ عَظِيمٌ يَمْلَأُ القَلْبَ بـ : ...................",
+    options: ["الْحُزْنِ", "البَهْجَةِ", "الْخَوْفِ"],
+    answer: 1,
+    exp: "المحبة الصادقة تملأ قلب المؤمن بالبهجة والسعادة."
+  },
+  {
+    id: "w12_q5", week: 12, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الطارق من قوله تعالى: ﴿ وَالسَّمَاءِ وَالطَّارِقِ ﴾ إلى قوله تعالى: ﴿ فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ ﴾:",
+    options: [
+      "وَالسَّمَاءِ وَالطَّارِقِ (1) وَمَا أَدْرَاكَ مَا الطَّارِقُ (2) النَّجْمُ الثَّاقِبُ (3) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ (4) فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ (5)",
+      "وَالسَّمَاءِ وَالطَّارِقِ (1) وَمَا أَدْرَاكَ مَا الطَّارِقُ (2) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ (3) النَّجْمُ الثَّاقِبُ (4) فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ (5)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 1 إلى 5 من سورة الطارق."
+  },
+
+  /* ==================== الأسبوع الثالث عشر ==================== */
+  {
+    id: "w13_q1", week: 13, type: "tf", domain: "الأخلاق",
+    q: "(أ) الصَّدَاقَةُ هِيَ مُجَرَّدُ عِلَاقَةٍ عَابِرَةٍ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ الصداقة علاقة إنسانية عميقة ومهمة تقوم على الحب في الله والتعاون."
+  },
+  {
+    id: "w13_q2", week: 13, type: "tf", domain: "الأخلاق",
+    q: "(ب) لَيْسَ للصَّدِيقِ تَأْثِيرٌ فِي صَدِيقِهِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ للصديق تأثير كبير في أخلاق وسلوك صديقه، ولذلك يجب اختيار الصديق الصالح."
+  },
+  {
+    id: "w13_q3", week: 13, type: "mcq", domain: "الأخلاق",
+    q: "أ- الصَّدِيقُ الصَّالِحُ لَا يُجَرِّحُ صَدِيقَهُ بـ : ...................",
+    options: ["صَمْتٍ", "سُخْرِيَةٍ", "هَدِيَّةٍ"],
+    answer: 1,
+    exp: "الصديق الصالح يحترم صديقه ولا يجرح مشاعره بالسخرية أو الاستهزاء."
+  },
+  {
+    id: "w13_q4", week: 13, type: "mcq", domain: "الأخلاق",
+    q: "ب- الصَّدَاقَةُ تَقُومُ عَلَى : ...................",
+    options: ["العَدَاوَةِ", "المَوَدَّةِ", "الغُرُورِ"],
+    answer: 1,
+    exp: "تقوم الصداقة الحقيقية على المودة والمحبة الصادقة والاحترام المتبادل."
+  },
+  {
+    id: "w13_q5", week: 13, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الطارق من قوله تعالى: ﴿ وَالسَّمَاءِ ذَاتِ الرَّجْعِ ﴾ إلى قوله تعالى: ﴿ فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا ﴾:",
+    options: [
+      "وَالسَّمَاءِ ذَاتِ الرَّجْعِ (11) وَالْأَرْضِ ذَاتِ الصَّدْعِ (12) إِنَّهُ لَقَوْلٌ فَصْلٌ (13) وَمَا هُوَ بِالْهَزْلِ (14) إِنَّهُمْ يَكِيدُونَ كَيْدًا (15) وَأَكِيدُ كَيْدًا (16) فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا (17)",
+      "وَالسَّمَاءِ ذَاتِ الرَّجْعِ (11) إِنَّهُ لَقَوْلٌ فَصْلٌ (12) وَالْأَرْضِ ذَاتِ الصَّدْعِ (13) وَمَا هُوَ بِالْهَزْلِ (14) وَأَكِيدُ كَيْدًا (15) إِنَّهُمْ يَكِيدُونَ كَيْدًا (16) فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا (17)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 11 إلى 17 من سورة الطارق."
+  },
+
+  /* ==================== الأسبوع الرابع عشر ==================== */
+  {
+    id: "w14_q1", week: 14, type: "tf", domain: "السيرة",
+    q: "(أ) تُؤَكِّدُ رِحْلَةُ الإِسْرَاءِ أَنَّ بَعدَ العُسْرِ يُسْرًا.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ جاءت رحلة الإسراء والمعراج تكريماً وتخفيفاً عن النبي ﷺ بعد عام الحزن وأذى الطائف، لتؤكد أن بعد العسر يسراً."
+  },
+  {
+    id: "w14_q2", week: 14, type: "tf", domain: "الأخلاق",
+    q: "(ب) لَا بُدَّ أَنْ يَمْتَنِعَ الإِنْسَانُ عَنِ الظُّلْمِ والشَّرِّ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ الإسلام يأمر بالعدل والإحسان وينهى عن الظلم والشر."
+  },
+  {
+    id: "w14_q3", week: 14, type: "mcq", domain: "العبادات",
+    q: "أ- مَوْضِعُ النِّيَّةِ : ...................",
+    options: ["القَلْبُ", "اللِّسَانُ", "اليَدُ"],
+    answer: 0,
+    exp: "موضع النية في العبادات هو القلب، وهي القصد الخالص لوجه الله تعالى."
+  },
+  {
+    id: "w14_q4", week: 14, type: "mcq", domain: "السيرة",
+    q: "ب- أَبُو بَكْرٍ رضي الله عنه أَوَّلُ مَنْ أَسْلَمَ مِن : ...................",
+    options: ["الأَطْفَالِ", "الرِّجَالِ", "العَبِيدِ"],
+    answer: 1,
+    exp: "سيدنا أبو بكر الصديق رضي الله عنه هو أول من أسلم من الرجال."
+  },
+  {
+    id: "w14_q5", week: 14, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الطارق من قوله تعالى: ﴿ وَالسَّمَاءِ وَالطَّارِقِ ﴾ إلى قوله تعالى: ﴿ إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ ﴾:",
+    options: [
+      "وَالسَّمَاءِ وَالطَّارِقِ (1) وَمَا أَدْرَاكَ مَا الطَّارِقُ (2) النَّجْمُ الثَّاقِبُ (3) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ (4)",
+      "وَالسَّمَاءِ وَالطَّارِقِ (1) النَّجْمُ الثَّاقِبُ (2) وَمَا أَدْرَاكَ مَا الطَّارِقُ (3) إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ (4)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 1 إلى 4 من سورة الطارق."
+  },
+
+  /* ==================== الأسبوع الخامس عشر ==================== */
+  {
+    id: "w15_q1", week: 15, type: "tf", domain: "السيرة",
+    q: "(أ) أَمَرَ اللَّهُ ﷺ نَبِيَّهُ ﷺ بالدَّعْوَةِ والتَّذْكِيرِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 0,
+    exp: "عبارة صحيحة؛ أمر الله نبيه بالدعوة إلى الخير والتذكير به بالحكمة والموعظة الحسنة."
+  },
+  {
+    id: "w15_q2", week: 15, type: "tf", domain: "العقيدة",
+    q: "(ب) سَيُحَاسِبُ اللَّهُ تعالى المُؤْمِنِينَ، وَيَتْرُكُ الْكَافِرِينَ يَوْمَ الْقِيَامَةِ.",
+    options: ["صواب (✓)", "خطأ (✗)"],
+    answer: 1,
+    exp: "عبارة خاطئة؛ سيحاسب الله تعالى جميع الخلق (المؤمنين والكافرين) يوم القيامة بالعدل ولن يُترك أحد دون حساب."
+  },
+  {
+    id: "w15_q3", week: 15, type: "mcq", domain: "العبادات",
+    q: "أ- عَوْرَةُ الْمُسْلِمِ هِيَ الجُزْءُ الذِي يَجِبُ أَنْ : ...................",
+    options: ["يَكْشِفَهُ", "يُغَطِّيَهُ", "يُهْمِلَهُ"],
+    answer: 1,
+    exp: "عورة المسلم هي الجزء من الجسد الذي يجب ستره وتغطيته."
+  },
+  {
+    id: "w15_q4", week: 15, type: "mcq", domain: "السيرة",
+    q: "ب- صَارَ أَبُو بَكْرٍ ................... خَلِيفَةً لِلْمُسْلِمِين.",
+    options: ["أَوَّلَ", "ثَانِيَ", "ثَالِثَ"],
+    answer: 0,
+    exp: "صار أبو بكر الصديق رضي الله عنه أول خليفة للمسلمين بعد وفاة النبي ﷺ."
+  },
+  {
+    id: "w15_q5", week: 15, type: "quran", domain: "القرآن الكريم",
+    q: "اختر النص الصحيح للآيات الكريمة من سورة الطارق من قوله تعالى: ﴿ خُلِقَ مِن مَّاءٍ دَافِقٍ ﴾ إلى قوله تعالى: ﴿ يَوْمَ تُبْلَى السَّرَائِرُ ﴾:",
+    options: [
+      "خُلِقَ مِن مَّاءٍ دَافِقٍ (6) يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ (7) إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ (8) يَوْمَ تُبْلَى السَّرَائِرُ (9)",
+      "خُلِقَ مِن مَّاءٍ دَافِقٍ (6) يَوْمَ تُبْلَى السَّرَائِرُ (7) يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ (8) إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ (9)"
+    ],
+    answer: 0,
+    exp: "النص الصحيح هو الآيات من 6 إلى 9 من سورة الطارق."
+  }
+];
+/* 10. متغيرات الألعاب والتشغيل */
+var activeQuizList = QUIZ_DATA.slice();
+var quizDisplayMode = "normal"; /* normal | mistakes | exam */
+var currentFillIdx = 0;
+var activeBlankPos = 0;
+var fillUserAnswers = [];
+var currentSortRound = 0;
+var selectedSortChipIndex = null;
+var sortedItemsDone = {};
+var currentOrderIdx = 0;
+var orderSelectedWords = [];
+var currentMoralIdx = 0;
+var moralAnswered = false;
+
+/* 11. تهيئة التطبيق وتحميل البيانات المحفوظة */
+function initApp() {
+  try {
+    var savedScore = localStorage.getItem("athar_p3_t1_rel_score");
+    var savedAns = localStorage.getItem("athar_p3_t1_rel_ans");
+    var savedName = localStorage.getItem("athar_p3_t1_rel_name");
+    if (savedScore) { userScore = parseInt(savedScore, 10) || 0; }
+    if (savedAns) { answeredQuestions = JSON.parse(savedAns) || {}; }
+    if (savedName) {
+      document.getElementById("studentNameInput").value = savedName;
+    }
+  } catch (e) {}
+
+  renderLessons();
+  renderDictionary();
+  renderSimulators();
+  loadFillTask(0);
+  setSortRound(0);
+  loadOrderTask(0);
+  loadMoralTask(0);
+  renderSurahs();
+  renderQuiz();
+  updateStatsUI();
+  updateCertificate();
+}
+
+/* 12. التنقل بين الأقسام والبوابة الموحدة */
+function showSection(idx) {
+  var i;
+  for (i = 0; i < 7; i++) {
+    var sec = document.getElementById("sec" + i);
+    var btn = document.getElementById("tabBtn" + i);
+    if (sec) { sec.className = (i === idx) ? "section-panel active" : "section-panel"; }
+    if (btn) { btn.className = (i === idx) ? "tab-btn active" : "tab-btn"; }
+  }
+  currentSection = idx;
+  if (idx === 6) {
+    renderParentReport();
+    updateCertificate();
+  }
+  playTone("click");
+  window.scrollTo(0, 0);
+}
+
+function switchPortal(targetFile) {
+  if (targetFile && targetFile !== "p3-t1-religion.html") {
+    window.location.href = targetFile;
+  }
+}
+
+/* 13. نظام النطق الصوتي (SpeechSynthesis) */
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  var btn = document.getElementById("soundToggleBtn");
+  btn.innerHTML = soundEnabled ? "🔊 الصوت: مفعّل" : "🔇 الصوت: مكتوم";
+  if (!soundEnabled && window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speakText(text) {
+  if (!soundEnabled) { return; }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "ar-SA";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+/* 14. تحديث النقاط، شريط التقدم، والأوسمة */
+function addPoints(pts) {
+  userScore += pts;
+  try {
+    localStorage.setItem("athar_p3_t1_rel_score", String(userScore));
+    localStorage.setItem("athar_p3_t1_rel_ans", JSON.stringify(answeredQuestions));
+  } catch (e) {}
+  updateStatsUI();
+}
+
+function getMistakesCount() {
+  var count = 0;
+  var i, item;
+  for (i = 0; i < QUIZ_DATA.length; i++) {
+    item = QUIZ_DATA[i];
+    if (typeof answeredQuestions[item.id] !== "undefined" && answeredQuestions[item.id] !== item.answer) {
+      count++;
+    }
+  }
+  return count;
+}
+
+function updateStatsUI() {
+  document.getElementById("scoreDisplay").innerHTML = userScore;
+  var totalQ = QUIZ_DATA.length;
+  var doneCount = 0;
+  var key;
+  for (key in answeredQuestions) {
+    if (answeredQuestions.hasOwnProperty(key)) { doneCount++; }
+  }
+  var pct = Math.round((doneCount / totalQ) * 100);
+  document.getElementById("progressText").innerHTML = pct + "% (" + doneCount + " / " + totalQ + " سؤال)";
+  document.getElementById("progressFill").style.width = pct + "%";
+
+  var mBadge = document.getElementById("mistakesCountBadge");
+  if (mBadge) { mBadge.innerHTML = getMistakesCount(); }
+
+  document.getElementById("badge1").className = (userScore >= 10) ? "badge-item unlocked" : "badge-item";
+  document.getElementById("badge2").className = (userScore >= 50) ? "badge-item unlocked" : "badge-item";
+  document.getElementById("badge3").className = (userScore >= 120) ? "badge-item unlocked" : "badge-item";
+  document.getElementById("badge4").className = (userScore >= 250) ? "badge-item unlocked" : "badge-item";
+}
+
+/* 15. عرض القسم 1: خريطة الدروس والأسابيع */
+function renderLessons() {
+  var container = document.getElementById("lessonsGrid");
+  var html = "";
+  var i, item;
+  for (i = 0; i < LESSONS_DATA.length; i++) {
+    item = LESSONS_DATA[i];
+    var safeText = (item.title + ". " + item.summary + ". " + item.rule).replace(/'/g, "");
+    html += '<div class="info-card">';
+    html += '<h3><span>' + item.title + '</span><span class="week-tag">' + item.week + '</span></h3>';
+    html += '<p>' + item.summary + '</p>';
+    html += '<div class="golden-rule">💡 ' + item.rule + '</div>';
+    html += '<div style="margin-top:10px; text-align:left;"><button class="speak-btn" onclick="speakText(\'' + safeText + '\')">🔊 استمع للشرح</button></div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+/* 16. عرض القسم 2: القاموس الديني الناطق */
+function renderDictionary() {
+  var q = document.getElementById("dictSearch").value.trim();
+  var cat = document.getElementById("dictCategory").value;
+  var container = document.getElementById("dictGrid");
+  var html = "";
+  var i, item;
+  for (i = 0; i < DICT_DATA.length; i++) {
+    item = DICT_DATA[i];
+    if (cat !== "all" && item.cat !== cat) { continue; }
+    if (q !== "" && item.word.indexOf(q) === -1 && item.meaning.indexOf(q) === -1) { continue; }
+    var speakStr = (item.word + ": " + item.meaning).replace(/'/g, "");
+    html += '<div class="dict-card">';
+    html += '<div class="dict-word"><span>' + item.word + '</span><button class="speak-btn" onclick="speakText(\'' + speakStr + '\')">🔊 نطق</button></div>';
+    html += '<span class="week-tag" style="align-self:flex-start;">' + item.cat + '</span>';
+    html += '<p><strong>المعنى:</strong> ' + item.meaning + '</p>';
+    html += '<p style="font-size:0.88rem; color:#64748b;"><strong>المضاد / المقابل:</strong> ' + item.opposite + '</p>';
+    html += '</div>';
+  }
+  if (html === "") {
+    html = '<p style="grid-column:1/-1; text-align:center; padding:20px;">لا توجد نتائج مطابقة لبحثك.</p>';
+  }
+  container.innerHTML = html;
+}
+
+/* 17. عرض القسم 3: المعامل التفاعلية الـ 6 */
+function renderSimulators() {
+  var container = document.getElementById("simulatorsContainer");
+  var html = "";
+  var i, j, sim;
+  for (i = 0; i < SIMULATORS_DATA.length; i++) {
+    sim = SIMULATORS_DATA[i];
+    html += '<div class="sim-box">';
+    html += '<h3>' + sim.title + '</h3>';
+    html += sim.svg;
+    html += '<div class="sim-pills">';
+    for (j = 0; j < sim.items.length; j++) {
+      html += '<button class="sim-pill-btn" onclick="selectSimOption(' + i + ',' + j + ')">' + sim.items[j].label + '</button>';
+    }
+    html += '</div>';
+    html += '<div class="sim-display" id="simOut_' + i + '">👆 اختر عنصراً من الأزرار أعلاه لعرض التفاصيل والشرح الصوتي.</div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+function selectSimOption(simIdx, itemIdx) {
+  var item = SIMULATORS_DATA[simIdx].items[itemIdx];
+  var out = document.getElementById("simOut_" + simIdx);
+  out.innerHTML = '<strong>' + item.label + ':</strong><br>' + item.desc;
+  playTone("click");
+  speakText(item.label + ". " + item.desc);
+  addPoints(2);
+}
+
+/* 18. القسم 4 - اللعبة 1: أكمل الكلمة المحذوفة في الآية (Tap-to-Fill) */
+function loadFillTask(idx) {
+  currentFillIdx = idx % FILL_TASKS.length;
+  var task = FILL_TASKS[currentFillIdx];
+  fillUserAnswers = [];
+  var i;
+  for (i = 0; i < task.answers.length; i++) {
+    fillUserAnswers.push("");
+  }
+  activeBlankPos = 0;
+  document.getElementById("fillIdxLabel").innerHTML = (currentFillIdx + 1) + " / " + FILL_TASKS.length;
+  document.getElementById("fillFeedback").innerHTML = "";
+  renderFillUI();
+}
+
+function renderFillUI() {
+  var task = FILL_TASKS[currentFillIdx];
+  var verseHtml = "";
+  var i;
+  for (i = 0; i < task.parts.length; i++) {
+    verseHtml += task.parts[i];
+    if (i < task.answers.length) {
+      var val = fillUserAnswers[i] !== "" ? fillUserAnswers[i] : "......";
+      var cls = (activeBlankPos === i) ? "blank-slot active-blank" : "blank-slot";
+      verseHtml += '<span class="' + cls + '" onclick="selectFillBlank(' + i + ')">' + val + '</span>';
+    }
+  }
+  document.getElementById("fillVerseBox").innerHTML = verseHtml;
+
+  var poolHtml = "";
+  for (i = 0; i < task.choices.length; i++) {
+    var word = task.choices[i];
+    poolHtml += '<button class="chip-item" onclick="placeFillChoice(\'' + word + '\')">' + word + '</button>';
+  }
+  document.getElementById("fillChoicesPool").innerHTML = poolHtml;
+}
+
+function selectFillBlank(pos) {
+  activeBlankPos = pos;
+  playTone("click");
+  renderFillUI();
+}
+
+function placeFillChoice(word) {
+  var task = FILL_TASKS[currentFillIdx];
+  fillUserAnswers[activeBlankPos] = word;
+  playTone("click");
+  /* الانتقال التلقائي للفراغ الفارغ التالي */
+  var i;
+  for (i = 0; i < task.answers.length; i++) {
+    if (fillUserAnswers[i] === "") {
+      activeBlankPos = i;
+      break;
+    }
+  }
+  renderFillUI();
+}
+
+function resetFillTask() {
+  loadFillTask(currentFillIdx);
+}
+
+function nextFillTask() {
+  loadFillTask(currentFillIdx + 1);
+}
+
+function checkFillTask() {
+  var task = FILL_TASKS[currentFillIdx];
+  var fb = document.getElementById("fillFeedback");
+  var i, allFilled = true, allRight = true;
+  for (i = 0; i < task.answers.length; i++) {
+    if (fillUserAnswers[i] === "") { allFilled = false; }
+    if (fillUserAnswers[i] !== task.answers[i]) { allRight = false; }
+  }
+  if (!allFilled) {
+    fb.style.color = "#d97706";
+    fb.innerHTML = "⚠️ اختر الكلمات المناسبة لملء جميع الفراغات في الآية أولاً!";
+    return;
+  }
+  if (allRight) {
+    fb.style.color = "#16a34a";
+    fb.innerHTML = "🌟 ممتاز! أكملت جميع كلمات الآية الكريمة بشكل صحيح 100%! (+10 نقاط)";
+    playTone("win");
+    speakText("ما شاء الله، إكمال صحيح وممتاز");
+    addPoints(10);
+  } else {
+    fb.style.color = "#dc2626";
+    fb.innerHTML = "❌ بعض الكلمات في غير مكانها الصحيح، اضغط على الفراغ لتصحيحه!";
+    playTone("err");
+    speakText("حاول مرة أخرى");
+  }
+}
+
+/* 19. القسم 4 - اللعبة 2: سلال التصنيف الذكية */
+function setSortRound(rIdx) {
+  currentSortRound = rIdx;
+  selectedSortChipIndex = null;
+  sortedItemsDone = {};
+  document.getElementById("roundLabel").innerHTML = "الجولة " + (rIdx + 1) + " / 3";
+  document.getElementById("sortFeedback").innerHTML = "";
+  renderSortGame();
+}
+
+function renderSortGame() {
+  var round = SORT_ROUNDS[currentSortRound];
+  var basketsHtml = "";
+  var i;
+  for (i = 0; i < round.baskets.length; i++) {
+    var b = round.baskets[i];
+    basketsHtml += '<div class="basket-card" onclick="dropIntoBasket(\'' + b.id + '\')">';
+    basketsHtml += '<div style="font-size:1.8rem;">🧺</div>';
+    basketsHtml += '<strong>' + b.name + '</strong>';
+    basketsHtml += '<p style="font-size:0.82rem; color:#475569; margin-top:4px;">اضغط هنا لوضع البطاقة المختارة</p>';
+    basketsHtml += '</div>';
+  }
+  document.getElementById("sortBaskets").innerHTML = basketsHtml;
+
+  var poolHtml = "";
+  var remaining = 0;
+  for (i = 0; i < round.items.length; i++) {
+    if (sortedItemsDone[i]) { continue; }
+    remaining++;
+    var cls = (selectedSortChipIndex === i) ? "chip-item active-chip" : "chip-item";
+    poolHtml += '<button class="' + cls + '" onclick="pickSortChip(' + i + ')">' + round.items[i].text + '</button>';
+  }
+  if (remaining === 0) {
+    poolHtml = '<div style="color:#16a34a; font-weight:800; font-size:1.1rem;">🎉 أحسنت! أتممت تصنيف جميع بطاقات هذه الجولة بنجاح!</div>';
+  }
+  document.getElementById("sortPool").innerHTML = poolHtml;
+}
+
+function pickSortChip(idx) {
+  selectedSortChipIndex = idx;
+  var txt = SORT_ROUNDS[currentSortRound].items[idx].text;
+  playTone("click");
+  speakText(txt);
+  renderSortGame();
+}
+
+function dropIntoBasket(basketId) {
+  var fb = document.getElementById("sortFeedback");
+  if (selectedSortChipIndex === null) {
+    fb.style.color = "#d97706";
+    fb.innerHTML = "⚠️ اختر بطاقة من الأسفل أولاً ثم اضغط على السلة المناسبة!";
+    return;
+  }
+  var item = SORT_ROUNDS[currentSortRound].items[selectedSortChipIndex];
+  if (item.target === basketId) {
+    sortedItemsDone[selectedSortChipIndex] = true;
+    selectedSortChipIndex = null;
+    fb.style.color = "#16a34a";
+    fb.innerHTML = "✅ إجابة صحيحة وممتازة! (+10 نقاط)";
+    playTone("win");
+    speakText("أحسنت، إجابة صحيحة");
+    addPoints(10);
+    renderSortGame();
+  } else {
+    fb.style.color = "#dc2626";
+    fb.innerHTML = "❌ حاول مرة أخرى! فكّر في السلة المناسبة لهذه البطاقة.";
+    playTone("err");
+    speakText("حاول مرة أخرى");
+  }
+}
+
+/* 20. القسم 4 - اللعبة 3: ترتيب الآيات الكريمة */
+function loadOrderTask(idx) {
+  currentOrderIdx = idx % ORDER_TASKS.length;
+  orderSelectedWords = [];
+  var task = ORDER_TASKS[currentOrderIdx];
+  document.getElementById("orderIdxLabel").innerHTML = "الآية " + (currentOrderIdx + 1) + " / " + ORDER_TASKS.length;
+  document.getElementById("orderPrompt").innerHTML = task.prompt;
+  document.getElementById("orderFeedback").innerHTML = "";
+  renderOrderUI();
+}
+
+function renderOrderUI() {
+  var task = ORDER_TASKS[currentOrderIdx];
+  var ansBox = document.getElementById("orderAnswerBox");
+  var poolBox = document.getElementById("orderWordsPool");
+  var ansHtml = "";
+  var i;
+  for (i = 0; i < orderSelectedWords.length; i++) {
+    var wIdx = orderSelectedWords[i];
+    ansHtml += '<button class="chip-item active-chip" onclick="removeOrderWord(' + i + ')">' + task.words[wIdx] + '</button>';
+  }
+  if (ansHtml === "") {
+    ansHtml = '<span style="color:#64748b;">اضغط على الكلمات بالأسفل بالترتيب الصحيح لتكوين الآية...</span>';
+  }
+  ansBox.innerHTML = ansHtml;
+
+  var indices = [];
+  for (i = 0; i < task.words.length; i++) {
+    if (orderSelectedWords.indexOf(i) === -1) { indices.push(i); }
+  }
+  indices.sort(function(a, b) { return ((a * 7 + currentOrderIdx) % 5) - ((b * 7 + currentOrderIdx) % 5); });
+
+  var poolHtml = "";
+  for (i = 0; i < indices.length; i++) {
+    var idx = indices[i];
+    poolHtml += '<button class="chip-item" onclick="addOrderWord(' + idx + ')">' + task.words[idx] + '</button>';
+  }
+  poolBox.innerHTML = poolHtml;
+}
+
+function addOrderWord(wIdx) {
+  orderSelectedWords.push(wIdx);
+  playTone("click");
+  renderOrderUI();
+}
+
+function removeOrderWord(pos) {
+  orderSelectedWords.splice(pos, 1);
+  playTone("click");
+  renderOrderUI();
+}
+
+function resetOrderTask() {
+  orderSelectedWords = [];
+  document.getElementById("orderFeedback").innerHTML = "";
+  renderOrderUI();
+}
+
+function nextOrderTask() {
+  loadOrderTask(currentOrderIdx + 1);
+}
+
+function checkOrderTask() {
+  var task = ORDER_TASKS[currentOrderIdx];
+  var fb = document.getElementById("orderFeedback");
+  if (orderSelectedWords.length !== task.words.length) {
+    fb.style.color = "#d97706";
+    fb.innerHTML = "⚠️ أكمل اختيار جميع كلمات الآية الكريمة أولاً!";
+    return;
+  }
+  var userSentence = [];
+  var i;
+  for (i = 0; i < orderSelectedWords.length; i++) {
+    userSentence.push(task.words[orderSelectedWords[i]]);
+  }
+  if (userSentence.join(" ") === task.words.join(" ")) {
+    fb.style.color = "#16a34a";
+    fb.innerHTML = "🌟 ما شاء الله! ترتيب الآية الكريمة صحيح 100%! (+10 نقاط)";
+    playTone("win");
+    speakText("ما شاء الله، ترتيب صحيح. " + task.words.join(" "));
+    addPoints(10);
+  } else {
+    fb.style.color = "#dc2626";
+    fb.innerHTML = "❌ الترتيب غير صحيح، اضغط على الكلمات لإعادتها وحاول مرة أخرى.";
+    playTone("err");
+    speakText("حاول مرة أخرى");
+  }
+}
+
+/* 21. القسم 4 - اللعبة 4: الميزان الأخلاقي */
+function loadMoralTask(idx) {
+  currentMoralIdx = idx % MORAL_TASKS.length;
+  moralAnswered = false;
+  var m = MORAL_TASKS[currentMoralIdx];
+  document.getElementById("moralIdxLabel").innerHTML = "موقف " + (currentMoralIdx + 1) + " / " + MORAL_TASKS.length;
+  document.getElementById("moralPromptBox").innerHTML = "« " + m.text + " »";
+  document.getElementById("moralFeedback").innerHTML = "";
+}
+
+function checkMoralTask(choiceIsGood) {
+  if (moralAnswered) { return; }
+  var m = MORAL_TASKS[currentMoralIdx];
+  var fb = document.getElementById("moralFeedback");
+  moralAnswered = true;
+  if (choiceIsGood === m.isGood) {
+    fb.style.color = "#16a34a";
+    fb.innerHTML = "✅ " + m.note + " (+10 نقاط)";
+    playTone("win");
+    speakText(m.note);
+    addPoints(10);
+  } else {
+    fb.style.color = "#dc2626";
+    fb.innerHTML = "❌ فكّر مرة أخرى! التوضيح: " + m.note;
+    playTone("err");
+    speakText(m.note);
+  }
+}
+
+function nextMoralTask() {
+  loadMoralTask(currentMoralIdx + 1);
+}
+
+/* 22. عرض القسم 5: السور القرآنية المقررة */
+function renderSurahs() {
+  var container = document.getElementById("surahsContainer");
+  var html = "";
+  var i, s;
+  for (i = 0; i < SURAHS_DATA.length; i++) {
+    s = SURAHS_DATA[i];
+    var cleanText = s.ayat.replace(/[﴿﴾()0-9]/g, "");
+    html += '<div class="quran-box">';
+    html += '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">';
+    html += '<h3 style="color:#92400e;">📖 ' + s.title + '</h3>';
+    html += '<button class="btn-primary" onclick="speakText(\'' + cleanText + '\')">🔊 استمع للآيات</button>';
+    html += '</div>';
+    html += '<div class="quran-text">' + s.ayat + '</div>';
+    html += '<div class="golden-rule">✨ <strong>المعنى الإجمالي والدروس المستفادة:</strong> ' + s.lesson + '</div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+}
+
+/* 23. عرض القسم 6: بنك التقييمات الشامل + مراجعة الأخطاء + الامتحان المصغر */
+function setQuizMode(mode) {
+  quizDisplayMode = mode;
+  activeQuizList = QUIZ_DATA.slice();
+  var banner = document.getElementById("quizModeBanner");
+  banner.style.display = "none";
+  renderQuiz();
+}
+
+function startMiniExam() {
+  quizDisplayMode = "exam";
+  var copy = QUIZ_DATA.slice();
+  var i, j, temp;
+  for (i = copy.length - 1; i > 0; i--) {
+    j = Math.floor(Math.random() * (i + 1));
+    temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+  activeQuizList = copy.slice(0, 10);
+  var banner = document.getElementById("quizModeBanner");
+  banner.style.display = "block";
+  banner.innerHTML = '🎯 وضع نموذج امتحان الوزارة المصغر (10 أسئلة متنوعة من المنهج) — <button class="speak-btn" onclick="setQuizMode(\'normal\')">العودة لجميع الأسئلة (45)</button>';
+  playTone("click");
+  renderQuiz();
+}
+
+function showMistakesOnly() {
+  quizDisplayMode = "mistakes";
+  var mistakes = [];
+  var i, item;
+  for (i = 0; i < QUIZ_DATA.length; i++) {
+    item = QUIZ_DATA[i];
+    if (typeof answeredQuestions[item.id] !== "undefined" && answeredQuestions[item.id] !== item.answer) {
+      mistakes.push(item);
+    }
+  }
+  var banner = document.getElementById("quizModeBanner");
+  banner.style.display = "block";
+  if (mistakes.length === 0) {
+    banner.innerHTML = '🎉 لا توجد لديك أي أخطاء مسجلة حتى الآن! ما شاء الله! — <button class="speak-btn" onclick="setQuizMode(\'normal\')">عرض جميع الأسئلة</button>';
+  } else {
+    banner.innerHTML = '🔍 وضع مراجعة الأخطاء (' + mistakes.length + ' سؤال) — اضغط على «إعادة محاولة هذا السؤال» للتدرب عليه مجدداً! — <button class="speak-btn" onclick="setQuizMode(\'normal\')">العودة لجميع الأسئلة</button>';
+  }
+  activeQuizList = mistakes;
+  renderQuiz();
+}
+
+function retrySingleQuestion(qId) {
+  delete answeredQuestions[qId];
+  try {
+    localStorage.setItem("athar_p3_t1_rel_ans", JSON.stringify(answeredQuestions));
+  } catch (e) {}
+  updateStatsUI();
+  renderQuiz();
+}
+
+function renderQuiz() {
+  var weekVal = document.getElementById("weekFilter").value;
+  var typeVal = document.getElementById("typeFilter").value;
+  var container = document.getElementById("quizContainer");
+  var html = "";
+  var i, j, item;
+
+  for (i = 0; i < activeQuizList.length; i++) {
+    item = activeQuizList[i];
+    if (quizDisplayMode === "normal") {
+      if (weekVal !== "all" && String(item.week) !== weekVal) { continue; }
+      if (typeVal !== "all" && item.type !== typeVal) { continue; }
+    }
+
+    var typeName = (item.type === "tf") ? "صح أم خطأ" : ((item.type === "mcq") ? "اختر الإجابة" : "القرآن الكريم");
+    var userChoice = answeredQuestions[item.id];
+    var isAnswered = (typeof userChoice !== "undefined");
+
+    html += '<div class="q-card">';
+    html += '<div class="q-meta"><span>📅 تقييم الأسبوع ' + item.week + ' • ' + item.domain + ' • ' + typeName + '</span><span>' + (isAnswered ? "✅ تم الحل" : "⏳ بانتظار إجابتك") + '</span></div>';
+    html += '<div class="q-text">' + item.q + '</div>';
+    html += '<div class="options-list">';
+
+    for (j = 0; j < item.options.length; j++) {
+      var btnCls = "opt-btn";
+      var disAttr = "";
+      if (isAnswered) {
+        disAttr = "disabled";
+        if (j === item.answer) { btnCls += " correct"; }
+        else if (j === userChoice && userChoice !== item.answer) { btnCls += " wrong"; }
+      }
+      html += '<button class="' + btnCls + '" ' + disAttr + ' onclick="submitQuizAnswer(\'' + item.id + '\',' + j + ')">' + item.options[j] + '</button>';
+    }
+    html += '</div>';
+
+    if (isAnswered) {
+      var isRight = (userChoice === item.answer);
+      var fbBg = isRight ? "var(--success-bg)" : "var(--danger-bg)";
+      var fbColor = isRight ? "#14532d" : "#7f1d1d";
+      var fbPrefix = isRight ? "✅ أحسنت! إجابة صحيحة: " : "❌ إجابة غير صحيحة. التوضيح: ";
+      html += '<div class="q-feedback" style="display:block; background:' + fbBg + '; color:' + fbColor + ';">' + fbPrefix + item.exp;
+      if (!isRight) {
+        html += ' <button class="speak-btn" style="margin-right:8px;" onclick="retrySingleQuestion(\'' + item.id + '\')">🔄 إعادة محاولة هذا السؤال</button>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+
+  if (html === "") {
+    html = '<p style="text-align:center; padding:20px; font-weight:700;">لا توجد أسئلة للعرض في هذا الوضع حالياً.</p>';
+  }
+  container.innerHTML = html;
+}
+
+function submitQuizAnswer(qId, optIdx) {
+  if (typeof answeredQuestions[qId] !== "undefined") { return; }
+  answeredQuestions[qId] = optIdx;
+  var i, qObj = null;
+  for (i = 0; i < QUIZ_DATA.length; i++) {
+    if (QUIZ_DATA[i].id === qId) { qObj = QUIZ_DATA[i]; break; }
+  }
+  if (qObj && optIdx === qObj.answer) {
+    addPoints(10);
+    playTone("win");
+    speakText("إجابة صحيحة، بارك الله فيك");
+  } else {
+    addPoints(0);
+    playTone("err");
+    speakText("حاول التركيز في التوضيح");
+  }
+  renderQuiz();
+}
+
+function shuffleQuiz() {
+  var i, j, temp;
+  for (i = activeQuizList.length - 1; i > 0; i--) {
+    j = Math.floor(Math.random() * (i + 1));
+    temp = activeQuizList[i];
+    activeQuizList[i] = activeQuizList[j];
+    activeQuizList[j] = temp;
+  }
+  playTone("click");
+  renderQuiz();
+}
+
+function resetQuizProgress() {
+  answeredQuestions = {};
+  userScore = 0;
+  try {
+    localStorage.removeItem("athar_p3_t1_rel_ans");
+    localStorage.removeItem("athar_p3_t1_rel_score");
+  } catch (e) {}
+  updateStatsUI();
+  setQuizMode("normal");
+}
+
+/* 24. القسم 7: تقرير تحليل الأداء لولي الأمر + تحديث الشهادة */
+function renderParentReport() {
+  var domains = ["القرآن الكريم", "العقيدة", "السيرة", "العبادات", "الأخلاق"];
+  var container = document.getElementById("parentDomainsGrid");
+  var html = "";
+  var d, i, item;
+
+  for (d = 0; d < domains.length; d++) {
+    var domName = domains[d];
+    var totalDom = 0;
+    var correctDom = 0;
+    for (i = 0; i < QUIZ_DATA.length; i++) {
+      item = QUIZ_DATA[i];
+      if (item.domain === domName) {
+        totalDom++;
+        if (answeredQuestions[item.id] === item.answer) {
+          correctDom++;
+        }
+      }
+    }
+    var pct = totalDom > 0 ? Math.round((correctDom / totalDom) * 100) : 0;
+    var statusColor = (pct >= 80) ? "#16a34a" : ((pct >= 50) ? "#d97706" : "#64748b");
+    html += '<div class="domain-stat">';
+    html += '<div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px;">';
+    html += '<span>📌 ' + domName + '</span><span style="color:' + statusColor + ';">' + pct + '% (' + correctDom + '/' + totalDom + ')</span>';
+    html += '</div>';
+    html += '<div style="width:100%; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden;">';
+    html += '<div style="width:' + pct + '%; height:100%; background:' + statusColor + ';"></div>';
+    html += '</div></div>';
+  }
+  container.innerHTML = html;
+}
+
+function updateCertificate() {
+  var nameInput = document.getElementById("studentNameInput").value.trim();
+  var finalName = (nameInput !== "") ? nameInput : "بطل مؤسسة أَثَر";
+  document.getElementById("certNameDisplay").innerHTML = finalName;
+  try {
+    localStorage.setItem("athar_p3_t1_rel_name", nameInput);
+  } catch (e) {}
+
+  var totalQ = QUIZ_DATA.length;
+  var doneCount = 0;
+  var k;
+  for (k in answeredQuestions) {
+    if (answeredQuestions.hasOwnProperty(k)) { doneCount++; }
+  }
+  var pct = Math.round((doneCount / totalQ) * 100);
+  document.getElementById("certScore").innerHTML = userScore;
+  document.getElementById("certPercent").innerHTML = pct + "%";
+
+  var grade = "ممتاز باجتهاد 🌟";
+  if (userScore >= 250) { grade = "امتياز مع مرتبة الشرف 👑"; }
+  else if (userScore >= 120) { grade = "ممتاز متفوق 🏅"; }
+  else if (userScore >= 50) { grade = "جيد جداً متقدم ⭐"; }
+  document.getElementById("certGrade").innerHTML = grade;
+
+  var today = new Date();
+  var dateStr = today.getFullYear() + "/" + (today.getMonth() + 1) + "/" + today.getDate();
+  document.getElementById("certDate").innerHTML = dateStr;
+}
+
+window.onload = initApp;
+</script>
+</body>
+</html>

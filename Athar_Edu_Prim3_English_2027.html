@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3rd Primary English - Complete Final Edition (1 - 21)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+    color: #1e293b;
+    margin: 0;
+    padding: 15px;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+    border: 4px solid #60a5fa;
+  }
+  .header {
+    text-align: center;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    color: #fff;
+    padding: 18px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 0 #1d4ed8;
+  }
+  .header h1 { margin: 0; font-size: 25px; }
+  .header p { margin: 6px 0 0; font-size: 16px; opacity: 0.95; }
+  .student-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fef9c3;
+    border: 2px dashed #f59e0b;
+    padding: 10px 18px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    direction: rtl;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .student-name-box { display: flex; align-items: center; gap: 8px; font-weight: bold; color: #92400e; font-size: 16px; }
+  .name-input {
+    border: 2px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1e293b;
+    width: 160px;
+  }
+  .stickers-btn {
+    background: #ec4899;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #be185d;
+  }
+  .stickers-btn:active { transform: translateY(2px); box-shadow: none; }
+  .sticker-drawer {
+    display: none;
+    background: #fdf2f8;
+    border: 2px solid #f472b6;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 18px;
+    text-align: center;
+    direction: rtl;
+  }
+  .sticker-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .sticker-item {
+    background: #fff;
+    border: 2px solid #fbcfe8;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 72px;
+    opacity: 0.4;
+  }
+  .sticker-item.unlocked { opacity: 1; border-color: #ec4899; background: #fce7f3; }
+  .selector-box {
+    background: #eff6ff;
+    border: 3px solid #93c5fd;
+    padding: 14px 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    direction: rtl;
+  }
+  .selector-box label { font-size: 18px; font-weight: bold; color: #1e3a8a; }
+  .test-dropdown {
+    font-size: 17px;
+    font-weight: bold;
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 2px solid #2563eb;
+    background: #fff;
+    color: #0f172a;
+    cursor: pointer;
+    min-width: 250px;
+    direction: ltr;
+  }
+  .nav-btn {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #1d4ed8;
+  }
+  .nav-btn:disabled { background: #cbd5e1; box-shadow: none; cursor: not-allowed; }
+  .sticky-hud {
+    position: sticky;
+    top: 8px;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    z-index: 100;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+  .hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .hud-top span { font-size: 17px; font-weight: bold; }
+  .progress-track { width: 100%; height: 12px; background: #334155; border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #facc15); transition: width 0.3s ease; }
+  .controls { display: flex; gap: 8px; }
+  .reset-btn, .sound-btn {
+    background: #f59e0b;
+    color: #fff;
+    border: none;
+    padding: 6px 13px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 3px 0 #b45309;
+  }
+  .sound-btn { background: #10b981; box-shadow: 0 3px 0 #047857; }
+  .sound-btn.muted { background: #64748b; box-shadow: 0 3px 0 #475569; }
+  .section-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+  }
+  .section-title {
+    color: #1e3a8a;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 14px;
+    background: #dbeafe;
+    padding: 8px 14px;
+    border-radius: 12px;
+    display: inline-block;
+  }
+  .question { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px dashed #cbd5e1; }
+  .question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .q-text { font-size: 18px; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .speak-btn {
+    background: #0ea5e9;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #0369a1;
+  }
+  .options { display: flex; gap: 12px; flex-wrap: wrap; }
+  .opt-btn {
+    padding: 10px 20px;
+    font-size: 17px;
+    border: 2px solid #93c5fd;
+    background: #fff;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #1e293b;
+    box-shadow: 0 4px 0 #bfdbfe;
+    text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { background: #eff6ff; }
+  .opt-btn.correct { background: #22c55e !important; border-color: #16a34a !important; color: #fff !important; box-shadow: 0 4px 0 #15803d !important; }
+  .opt-btn.wrong { background: #ef4444 !important; border-color: #dc2626 !important; color: #fff !important; box-shadow: 0 4px 0 #b91c1c !important; }
+  .feedback { margin-top: 8px; font-size: 16px; font-weight: bold; }
+  .passage {
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    padding: 15px;
+    border-radius: 14px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+  .word-bank {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 12px;
+    border: 2px solid #7dd3fc;
+  }
+  select.inline-select {
+    font-size: 17px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 2px solid #3b82f6;
+    font-weight: bold;
+    background: #fff;
+    cursor: pointer;
+  }
+  select.inline-select.correct { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+  select.inline-select.wrong { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+  .answer-area {
+    min-height: 50px;
+    background: #fff;
+    border: 2px dashed #60a5fa;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .answer-area.correct-box { border: 2px solid #16a34a; background: #dcfce7; }
+  .answer-area.wrong-box { border: 2px solid #dc2626; background: #fee2e2; }
+  .word-pool { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .word-chip {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    border: 2px solid #818cf8;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #a5b4fc;
+  }
+  .word-chip.first-word {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #ef4444;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    box-shadow: 0 3px 0 #fca5a5;
+  }
+  .word-chip.punct-chip {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+    box-shadow: 0 3px 0 #fbbf24;
+    min-width: 44px;
+    font-size: 20px;
+  }
+  .word-chip:disabled { opacity: 0.35; box-shadow: none; cursor: default; }
+  .placed-word {
+    background: #2563eb;
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #1e40af;
+  }
+  .placed-word.placed-punct {
+    background: #d97706;
+    box-shadow: 0 3px 0 #92400e;
+  }
+  .placed-word:hover { background: #dc2626; }
+  .reorder-actions { display: flex; gap: 10px; }
+  .check-btn { background: #22c55e; color: #fff; border: none; padding: 8px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #15803d; font-size: 15px; }
+  .clear-btn { background: #64748b; color: #fff; border: none; padding: 8px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #475569; font-size: 15px; }
+  .visual-picture-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 3px solid #f59e0b;
+    border-radius: 16px;
+    padding: 8px 18px;
+    box-shadow: 0 4px 0 #d97706;
+  }
+  .big-emoji { font-size: 50px; line-height: 1; }
+  .clue-label { font-size: 18px; font-weight: bold; color: #92400e; }
+  .para-box { background: #f0fdf4; border: 2px solid #4ade80; padding: 14px; border-radius: 12px; margin-top: 10px; font-size: 17px; line-height: 1.7; min-height: 50px; font-weight: bold; color: #14532d; }
+  .bottom-nav-bar {
+    background: #eff6ff;
+    border: 3px solid #93c5fd;
+    border-radius: 18px;
+    padding: 16px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    direction: rtl;
+  }
+  .cert-card {
+    display: none;
+    background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+    border: 4px solid #eab308;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 22px;
+    box-shadow: 0 8px 25px rgba(234, 179, 8, 0.3);
+    direction: rtl;
+  }
+  .cert-card h2 { color: #854d0e; margin: 0 0 10px; font-size: 26px; }
+  .cert-card p { font-size: 19px; color: #713f12; font-weight: bold; margin: 8px 0; }
+  .cert-sticker { font-size: 55px; margin: 10px 0; }
+  #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="container">
+  <div class="header">
+    <h1>🌟 3rd Primary English Complete Exams (1 - 21) 🌟</h1>
+    <p>اختبارات المعاصر التفاعلية المصورة - النسخة النهائية الكاملة</p>
+  </div>
+
+  <div class="student-bar">
+    <div class="student-name-box">
+      <span>👧 اسم البطلة:</span>
+      <input type="text" id="student-name" class="name-input" placeholder="اكتبي اسمك هنا..." onchange="saveName()">
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="stickers-btn" style="background:#8b5cf6;box-shadow:0 3px 0 #6d28d9;" onclick="toggleVocab()">🖼️ القاموس المصور</button>
+      <button class="stickers-btn" onclick="toggleStickers()">🏆 الملصقات (<span id="sticker-count">0</span>/21)</button>
+      <button class="stickers-btn" id="speed-btn" style="background:#0284c7;box-shadow:0 3px 0 #0369a1;" onclick="toggleSpeed()">🐢 النطق: بطيء</button>
+    </div>
+  </div>
+
+  <div class="sticker-drawer" id="vocab-drawer" style="background:#f5f3ff;border-color:#a78bfa;">
+    <strong>🖼️ اضغطي على أي بطاقة لسماع النطق الصحيح ومعرفة المعنى:</strong>
+    <div style="margin:10px 0;">
+      <select id="unit-vocab-select" class="test-dropdown" style="min-width:220px;" onchange="renderVocab()">
+        <option value="0">Unit 1: Let's Learn Together</option>
+        <option value="1">Unit 2: My Family and I</option>
+        <option value="2">Unit 3: New Adventures</option>
+        <option value="3">Unit 4: Let's Tell Stories</option>
+        <option value="4">Unit 5: Together Is Better</option>
+        <option value="5">Unit 6: Dare to Dream</option>
+      </select>
+    </div>
+    <div class="sticker-grid" id="vocab-grid"></div>
+  </div>
+
+  <div class="sticker-drawer" id="sticker-drawer">
+    <strong>✨ أوسمة وملصقات البطلة (احصلي على 18 درجة فأكثر لفتح ملصق كل اختبار):</strong>
+    <div class="sticker-grid" id="sticker-grid"></div>
+  </div>
+
+  <div class="selector-box">
+    <button class="nav-btn" id="prev-btn" onclick="changeTest(-1)">⬅ السابق</button>
+    <label for="test-select">🎯 اختاري الاختبار:</label>
+    <select id="test-select" class="test-dropdown" onchange="onSelectTest()"></select>
+    <button class="nav-btn" id="next-btn" onclick="changeTest(1)">التالي ➡</button>
+  </div>
+
+  <div class="sticky-hud">
+    <div class="hud-top">
+      <span id="score-display">الدرجة: 0 / 24</span>
+      <span id="star-display">☆☆☆☆☆</span>
+      <div class="controls">
+        <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">🔊 الصوت: يعمل</button>
+        <button class="reset-btn" onclick="resetCurrentTest()">إعادة الاختبار ↻</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div id="test-content"></div>
+
+  <div class="bottom-nav-bar">
+    <button class="nav-btn" id="bot-prev-btn" onclick="changeTest(-1)">⬅ الاختبار السابق</button>
+    <button class="nav-btn" style="background:#16a34a;box-shadow:0 3px 0 #15803d;" onclick="showCertificate()">🎓 عرض النتيجة والشهادة</button>
+    <button class="nav-btn" id="bot-next-btn" onclick="changeTest(1)">الاختبار التالي ➡</button>
+  </div>
+
+  <div class="cert-card" id="cert-card">
+    <h2>🎉 شهادة تفوق وإنجاز 🎉</h2>
+    <div class="cert-sticker" id="cert-sticker">🏆</div>
+    <p id="cert-text"></p>
+    <div id="cert-actions" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+let soundEnabled = true, speechRate = 0.62;
+let wrongLog = [];
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+const stickersIcons = ["👑","🚀","🦋","🏆","🦄","🌈","⭐","🎨","🐱","🦁","🎈","🍦","🍓","🐬","🌻","🎪","🎯","🏅","💎","🎀","🎓"];
+
+function unlockMobileAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
+}
+document.addEventListener("touchstart", unlockMobileAudio, { once: true });
+document.addEventListener("click", unlockMobileAudio, { once: true });
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  unlockMobileAudio();
+  const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  if (type === 'correct') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(523.25, now);
+    osc.frequency.setValueAtTime(659.25, now + 0.09);
+    osc.frequency.setValueAtTime(783.99, now + 0.18);
+    osc.frequency.setValueAtTime(1046.5, now + 0.27);
+    gain.gain.setValueAtTime(0.25, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+    osc.start(now); osc.stop(now + 0.5);
+  } else {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+    osc.start(now); osc.stop(now + 0.3);
+  }
+}
+
+function toggleSpeed() {
+  speechRate = (speechRate === 0.62) ? 0.46 : 0.62;
+  document.getElementById("speed-btn").textContent = (speechRate === 0.46) ? "🐢 النطق: بطيء جداً" : "🐇 النطق: بطيء";
+}
+
+function speakText(txt) {
+  if (!soundEnabled) return;
+  unlockMobileAudio();
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(txt);
+        const voices = window.speechSynthesis.getVoices();
+        const bestVoice = voices.find(v => v.lang === 'en-US' || v.lang === 'en_US')
+                       || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (bestVoice) u.voice = bestVoice;
+        u.lang = 'en-US';
+        u.rate = speechRate;
+        u.volume = 1.0;
+        window.speechSynthesis.speak(u);
+      }, 50);
+    } catch (e) {}
+  }
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("sound-toggle");
+  btn.textContent = soundEnabled ? "🔊 الصوت: يعمل" : "🔇 الصوت: صامت";
+  btn.classList.toggle("muted", !soundEnabled);
+}
+
+const unitsVocab = [
+  [["😊👋","friendly","ودود"],["🙋‍♀️","helpful","متعاون"],["🤫","quiet","هادئ"],["😂","funny","مضحك"],["🪥","brush teeth","أغسل أسناني"],["⏰","wake up","يستيقظ"],["🏫","classroom","فصل دراسي"],["🐋","whale","حوت"],["🛞","wheel","عجلة"],["👂","listen carefully","استمع بحرص"]],
+  [["👵","grandmother","جدة"],["👴","grandfather","جد"],["🪖","soldier","جندي"],["🦸‍♂️","brave","شجاع"],["🎉","celebration","احتفال"],["🐟","salted fish","سمك مملح"],["✈️","pilot","طيار"],["👨‍🍳","baker","خباز"],["👨‍🌾","farmer","مزارع"],["🐘","elephant","فيل"]],
+  [["📚","library","مكتبة"],["🏛️","museum","متحف"],["🛒","supermarket","سوبر ماركت"],["🚆","train station","محطة قطار"],["🗼","Cairo Tower","برج القاهرة"],["🔺","Pyramids","الأهرامات"],["🐪","camel","جمل"],["🪟","curtain","ستارة"],["🛋️","couch","أريكة"],["🪵","stick","عصا"]],
+  [["🤩","excited","متحمس"],["😨","scared","خائف"],["😰","nervous","متوتر"],["😟","worried","قلق"],["🥱","bored","يشعر بالملل"],["😴","tired","متعب"],["🦵","knee","ركبة"],["🛝","swing","أرجوحة"],["⚽","goal","هدف"],["🎁","gift","هدية"]],
+  [["🤝","teamwork","عمل جماعي"],["🏘️","neighborhood","حي سكني"],["🌍","community","مجتمع"],["📦","donate","يتبرع"],["💧","puddle","بركة مياه"],["🌉","bridge","كوبري"],["📣","cheer","يهتف"],["🧑‍🏫","coach","مدرب"],["🌱","plant","يزرع"],["🤲","share","يشارك"]],
+  [["🌟","dare to dream","تجرأ أن تحلم"],["🏃‍♀️","practice","يتدرب"],["🏆","success","نجاح"],["🥳","celebrate","يحتفل"],["🏅","feel proud","يشعر بالفخر"],["🏃","runner","عدّاء"],["🏟️","school field","ملعب المدرسة"],["🚲","pedals","دواسات"],["💦","splash","رشة ماء"],["💯","full marks","درجات نهائية"]]
+];
+
+function toggleVocab() {
+  const d = document.getElementById("vocab-drawer");
+  d.style.display = (d.style.display === "block") ? "none" : "block";
+  if (d.style.display === "block") renderVocab();
+}
+
+function renderVocab() {
+  const uIdx = parseInt(document.getElementById("unit-vocab-select").value, 10);
+  const grid = document.getElementById("vocab-grid");
+  grid.innerHTML = "";
+  unitsVocab[uIdx].forEach(([emoji, en, ar]) => {
+    const card = document.createElement("div");
+    card.className = "sticker-item unlocked";
+    card.style.cssText = "cursor:pointer;min-width:140px;padding:12px;background:#fff;border-color:#8b5cf6;";
+    card.innerHTML = `<div style="font-size:42px;margin-bottom:4px;">${emoji}</div><div style="font-size:17px;color:#4c1d95;">🔊 ${en}</div><div style="font-size:14px;color:#6b7280;margin-top:3px;">${ar}</div>`;
+    card.onclick = () => {
+      speakText(en);
+      card.style.background = "#ede9fe";
+      setTimeout(() => card.style.background = "#fff", 500);
+    };
+    grid.appendChild(card);
+  });
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const pieces = Array.from({length: 90}, () => ({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+    r: Math.random() * 7 + 4,
+    c: ["#ef4444","#3b82f6","#22c55e","#f59e0b","#ec4899","#8b5cf6"][Math.floor(Math.random()*6)],
+    v: Math.random() * 4 + 2
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => { ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r); p.y += p.v; });
+    frames++;
+    if (frames < 130) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+function saveName() { localStorage.setItem("g3_student_name", document.getElementById("student-name").value); }
+function getUnlockedStickers() { try { return JSON.parse(localStorage.getItem("g3_stickers") || "[]"); } catch(e) { return []; } }
+
+function renderStickers() {
+  const unlocked = getUnlockedStickers();
+  document.getElementById("sticker-count").textContent = unlocked.length;
+  const grid = document.getElementById("sticker-grid");
+  grid.innerHTML = "";
+  stickersIcons.forEach((icon, i) => {
+    const div = document.createElement("div");
+    const isOpen = unlocked.includes(i);
+    div.className = "sticker-item" + (isOpen ? " unlocked" : "");
+    div.innerHTML = `<div style="font-size:24px">${isOpen ? icon : "🔒"}</div><div>Test ${i+1}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+function toggleStickers() {
+  const d = document.getElementById("sticker-drawer");
+  d.style.display = (d.style.display === "block") ? "none" : "block";
+}
+
+const allTests = [
+  ["Sample Test 1 (Unit 1)",
+    [["what","__at",["wh","ph","sh"],0],["white","__ite",["wh","th","ch"],0],["whale","__ale",["wh","sh","ph"],0],["when","__en",["wh","ch","th"],0]],
+    [["1. He ....... brown hair.",["have","has","is"],1],["2. I'm ....... years old.",["nine","Lina","meet"],0],["3. I brush my ....... before I sleep.",["eyes","teeth","hands"],1],["4. Hany and I ....... to school by bus.",["eat","brush","go"],2],["5. Amina ....... lunch at home.",["eating","eats","eat"],1],["6. Don't ....... in the library.",["shout","shouted","shouting"],0]],
+    ["watch - sleep - play",["After school, I go home and do my homework in my room. Then I "," TV for some time. In the evening, I "," with my friends and enjoy my day."],["watch","sleep","play"],["watch","play"]],
+    ["I am Zyad. I wake up at 6 a.m. I brush my teeth and get dressed. After I have breakfast, I go to school. I learn and play with my friends. After school, I go home and do my homework.",
+      [["1. Zyad brushes his ....... and gets dressed.",["car","teeth","clothes"],1],["2. At school, Zyad learns and plays with his ....... .",["friends","brothers","fathers"],0]],
+      [["3. When does Zyad wake up?",["At 6 a.m.","At 7 a.m.","At 8 a.m."],0],["4. What does Zyad do after having breakfast?",["He goes to sleep.","He goes to school.","He watches TV."],1]]],
+    [["😠 غاضب",["n","g","a","r","y"],"angry"],["😴 ينام",["l","p","e","s","e"],"sleep"],["🤝 عطوف",["i","d","n","k"],"kind"]],
+    [[["have","I","brown","eyes","and","curly","hair."],"I have brown eyes and curly hair."],[["your","What","name","is?"],"What is your name?"]],
+    [["how old are you",["How old are you?","how old are you?","How old are you."],0],["my name is Lina",["My name is lina.","My name is Lina.","my name is Lina."],1]],
+    ["Your daily routine","get dressed - breakfast - friends",["I wake up at 6 a.m. and get dressed.","I eat my breakfast before school.","After school, I play with my friends."]]
+  ],
+  ["Sample Test 2 (Unit 2)",
+    [["exit","e_it",["x","s","z"],0],["phone","__one",["ph","wh","sh"],0],["alphabet","al__abet",["ph","th","ch"],0],["examine","e_amine",["x","s","c"],0]],
+    [["1. My father ....... me a story.",["takes","reads","cooks"],1],["2. My grandfather has a farm. ....... farm is big.",["My","Her","His"],2],["3. This is Ziad. ....... bag is heavy.",["His","Her","My"],0],["4. This is Sara. ....... book is blue.",["His","Her","My"],1],["5. My mother ....... us food every day.",["takes","travels","cooks"],2],["6. He wants to be a ....... to travel around the world.",["farmer","pilot","baker"],1]],
+    ["brave - favorite - October",["My favorite celebration is the 6th of ",". It reminds us how the Egyptian soldiers are ",". It is a very important day in our history."],["brave","favorite","October"],["October","brave"]],
+    ["Ali has a good life. His father is a pilot. He travels around the world and visits many countries. Ali brushes his teeth every day to stay clean. Yesterday, he played tennis with his friends after school.",
+      [["1. Ali's father is a ....... .",["baker","pilot","teacher"],1],["2. Ali ....... his teeth every day.",["brushes","walks","plays"],0]],
+      [["3. Where does Ali's father travel?",["Around the world","To the zoo","To school"],0],["4. When did Ali play tennis?",["Yesterday after school","In the morning","Last week"],0]]],
+    [["👧 أخت",["s","i","e","r","t","s"],"sister"],["👩 أم",["t","e","h","m","o","r"],"mother"],["👨‍👩‍👧‍👦 عائلة",["a","y","l","i","m","f"],"family"]],
+    [[["aunt","My","is","a","doctor."],"My aunt is a doctor."],[["bakes","delicious","bread","The baker."],"The baker bakes delicious bread."]],
+    [["my father is a pilot",["My father is a pilot.","my father is a pilot.","My father is a pilot?"],0],["what do you want to be",["What do you want to be?","what do you want to be?","What do you want to be."],0]],
+    ["How your family helps you","food - homework - story",["My mother cooks us delicious food.","My brother helps me do my homework.","My grandmother reads me a story."]]
+  ],
+  ["Sample Test 3 (Unit 3)",
+    [["miss","mi__",["ss","ll","ff"],0],["buzz","bu__",["zz","ss","ll"],0],["back","ba__",["ck","ch","sh"],0],["grass","gra__",["ss","ff","zz"],0]],
+    [["1. They ....... the tree yesterday.",["climbs","climbed","climbing"],1],["2. The school is ....... the restaurant.",["on","between","next to"],2],["3. The cat is ....... the boxes.",["between","in front","next"],0],["4. We visited ....... of Giza.",["the Pyramids","library","garden"],0],["5. We go to the ....... to travel to another city by train.",["zoo","park","train station"],2],["6. She used a ....... to pull her toy out from under the couch.",["snack","stick","soap"],1]],
+    ["stick - stuck - car",["Samy was playing in his room when his toy "," rolled under the couch. He looked for it everywhere. Samy found the car but it was stuck. He used a "," to pull it out."],["stick","stuck","car"],["car","stick"]],
+    ["Last Sunday, Grade three students went on a trip to the Pyramids in Giza. They went by bus. At the Pyramids, they saw camels and horses. For lunch, they ate sandwiches and chips. Everyone had a good day!",
+      [["1. The best title to the text is 'A trip to .......'.",["The Pyramids","Cairo Tower","Alexandria library"],0],["2. They ate sandwiches and ....... for lunch.",["cookies","candies","chips"],2]],
+      [["3. When did the students go to the Pyramids?",["Last Sunday","Last Monday","Yesterday"],0],["4. What animals did they see?",["Camels and horses","Lions and monkeys","Dogs and cats"],0]]],
+    [["🏠 منزل",["o","e","s","u","h"],"house"],["📚 مكتبة",["b","r","a","r","y","i","l"],"library"],["🪵 عصا",["i","t","s","c","k"],"stick"]],
+    [[["you","food","Where","buy","do?"],"Where do you buy food?"],[["played","He","at","park","the."],"He played at the park."]],
+    [["i went to the museum last weekend",["I went to the museum last weekend.","i went to the museum last weekend.","I went to the museum last weekend?"],0],["where do you live",["Where do you live?","where do you live?","Where do you live."],0]],
+    ["A place you visited in Egypt","visit - Cairo Tower - pictures",["I visited the Cairo Tower with my family.","We saw the whole city from the top.","We took many nice pictures."]]
+  ],
+  ["Sample Test 4 (Unit 4)",
+    [["quickly","qui__ly",["ck","ch","sh"],0],["cup","_up",["c","s","k"],0],["cold","_old",["c","s","t"],0],["carefully","_arefully",["c","s","k"],0]],
+    [["1. We ....... happy when we went to the birthday party.",["have","were","was"],1],["2. He was tired ....... he slept late.",["or","for","because"],2],["3. He was ....... when he won the prize.",["excited","unhappy","sad"],0],["4. She ....... a picture.",["helped","felt","drew"],2],["5. What ....... you do yesterday?",["do","am","did"],2],["6. She feels ....... . She wants to sleep.",["excited","tired","scared"],1]],
+    ["goal - mistakes - football",["Omar was nervous before his first football match. When the match started, he was worried about making ",". But after he scored a ",", Omar felt proud of himself."],["goal","mistakes","football"],["mistakes","goal"]],
+    ["Yara went to the garden with her friend. She played on the swings. Then, she fell and hurt her leg. Her friend helped her. Yara felt sad and scared, but her friend was kind. She helped Yara stand up slowly.",
+      [["1. Yara played on the ....... .",["swings","floor","table"],0],["2. Yara hurt her ....... .",["arm","leg","hand"],1]],
+      [["3. Where did Yara go with her friend?",["To the garden","To the zoo","To school"],0],["4. How did Yara feel when she fell?",["Sad and scared","Happy and excited","Hungry and tired"],0]]],
+    [["🥱 يشعر بالملل",["r","o","b","e","d"],"bored"],["🛝 أرجوحة",["w","g","n","i","s"],"swing"],["⚽ مباراة",["a","e","m","g"],"game"]],
+    [[["do","feel","How","you?"],"How do you feel?"],[["saw","cat","trouble","They","in","a."],"They saw a cat in trouble."]],
+    [["do they play together",["Do they play together?","do they play together?","Do they play together."],0],["eyad was shy when he fell in the garden",["Eyad was shy when he fell in the garden.","eyad was shy when he fell in the garden.","Eyad was shy when he fell in the garden?"],0]],
+    ["Your feelings","feel - worried - tired",["Yesterday I had my first football match.","I felt worried about making mistakes.","After the match, I was tired but happy."]]
+  ],
+  ["Sample Test 5 (Unit 5)",
+    [["green","_reen",["g","j","c"],0],["game","_ame",["g","j","k"],0],["good","_ood",["g","j","d"],0],["Egypt","E_ypt",["g","j","c"],0]],
+    [["1. Omar ....... the football match.",["plants","wins","cleans"],1],["2. Jana ....... with friends.",["plays","play","playing"],0],["3. My brother can't ....... his key.",["find","fix","plan"],0],["4. ....... play in the park.",["We","He","She"],0],["5. We help our mom ....... the house.",["cheer","plant","clean"],2],["6. They ....... on what to do.",["agrees","agree","agreeing"],1]],
+    ["Teamwork - neighborhood - happy",["Hady and Salma want to help their neighborhood. Everyone is ",". Their teacher says, 'Well done!' "," makes the community better."],["Teamwork","neighborhood","happy"],["happy","Teamwork"]],
+    ["Omar, Youssef, and Ziad went to the park. They saw green plants everywhere. Then they found a big puddle. It was too big to jump over. Omar got a piece of wood. Youssef and Ziad helped him make a bridge.",
+      [["1. Omar, Youssef, and Ziad went to the ....... .",["park","school","shop"],0],["2. Omar found a piece of ....... .",["paper","wood","glass"],1]],
+      [["3. What did the boys see in the park?",["Green plants everywhere","Wild animals","Many cars"],0],["4. How did they cross the puddle?",["They made a bridge with wood.","They swam across it.","They jumped over it."],0]]],
+    [["🤲 يشارك",["a","r","h","s","e"],"share"],["🌱 نباتات",["s","l","t","n","a","p"],"plants"],["📣 يهتف",["r","c","e","h","e"],"cheer"]],
+    [[["a","puddle","They","big","saw."],"They saw a big puddle."],[["sister","with","food","shares","Sara","her."],"Sara shares food with her sister."]],
+    [["who scored the goal",["Who scored the goal?","who scored the goal?","Who scored the goal."],0],["finally, everyone is happy",["Finally, everyone is happy.","finally, everyone is happy.","Finally, everyone is happy?"],0]],
+    ["Doing a school project","share - ideas - start",["We had a nice project at school.","We started to share our good ideas.","Teamwork helped us finish the project."]]
+  ],
+  ["Sample Test 6 (Unit 6)",
+    [["spring","___ing",["spr","spl","str"],0],["screen","___een",["scr","spr","str"],0],["string","___ing",["str","scr","spl"],0],["street","___eet",["str","spr","scr"],0]],
+    [["1. They are ....... to win the match.",["trying","tries","try"],0],["2. To reach a goal, I make a ....... .",["try","plan","step"],1],["3. I ....... every day to be better.",["practice","celebrate","achieve"],0],["4. They ....... football now.",["are playing","plays","play"],0],["5. Youssef is ....... a goal.",["scored","scoring","score"],1],["6. The ....... can run very fast.",["runner","question","field"],0]],
+    ["toy - splash - spraying",["It is spring. Sara is playing outside. She is "," water and laughing as it makes a big splash. She runs down the street, playing with her "," car."],["toy","splash","spraying"],["spraying","toy"]],
+    ["Tamer studied hard every day for his math exam. On the exam day, he felt nervous. Then, he answered all the questions. Later, the teacher told him that he got full marks. Tamer felt very proud and happy.",
+      [["1. The underlined word 'nervous' has the same meaning as ....... .",["worried","happy","excited"],0],["2. Tamer studied hard for his ....... exam.",["Arabic","English","math"],2]],
+      [["3. Give a suitable title to the text.",["Tamer's math exam","A trip to the zoo","Playing football"],0],["4. Who did Tamer celebrate with?",["With his family at home","With his friends at school","Alone in his room"],0]]],
+    [["👣 يخطو / خطوة",["t","e","s","p"],"step"],["📝 امتحان",["x","m","a","e"],"exam"],["🦵⚽ يركل الكرة",["i","k","c","k"],"kick"]],
+    [[["passing","Mariam","exam","the","celebrates."],"Mariam celebrates passing the exam."],[["learning","Mona","is","how","ride","to","a bike."],"Mona is learning how to ride a bike."]],
+    [["samer is trying to get better at football",["Samer is trying to get better at football.","samer is trying to get better at football.","Samer is trying to get better at football?"],0],["who did Tamer celebrate with",["Who did Tamer celebrate with?","who did Tamer celebrate with?","Who did Tamer celebrate with."],0]],
+    ["A good runner","fast - run - race",["My brother is a very fast runner.","We run together in the park every day.","He helps me get ready for my race."]]
+  ],
+  ["Sample Test 7",
+    [["scratch","___atch",["scr","spr","str"],0],["good","_ood",["g","j","c"],0],["quickly","qui__ly",["ck","ch","sh"],0],["elephant","ele__ant",["ph","wh","th"],0]],
+    [["1. My grandmother ....... kind.",["is","am","are"],0],["2. The cat is ....... the box and the table.",["in","on","between"],2],["3. He has a cat. ....... cat is cute.",["Her","His","My"],1],["4. She is a ....... . She travels around the world.",["teacher","baker","pilot"],2],["5. For lunch, they ....... sandwiches and chips.",["ate","drank","played"],0],["6. I bought a ....... for my mom's birthday.",["bridge","team","gift"],2]],
+    ["doctor - teacher - want",["Esraa: Hello, Soha. What do you want to be? Soha: I "," to be a doctor. Esraa: Why do you want to be a ","? Soha: Because I want to help patients."],["doctor","teacher","want"],["want","doctor"]],
+    ["Ziad is trying to get better at football. He is training every day. He is kicking the ball and splashing in the mud. Now, he is playing a match with his friends. He is scoring a goal and is feeling very happy.",
+      [["1. Ziad is playing a match with his ....... .",["cousins","friends","family"],1],["2. The underlined word 'happy' is the opposite of ....... .",["excited","proud","sad"],2]],
+      [["3. What is Ziad trying to get better at?",["Football","Swimming","Running"],0],["4. What is the text about?",["Ziad's goal in football","Ziad's family","A trip to the park"],0]]],
+    [["🧗 عالق",["t","c","u","s","k"],"stuck"],["😴 متعب",["d","i","r","t","e"],"tired"],["🧹 ينظف",["n","l","a","e","c"],"clean"]],
+    [[["are","doing","What","you?"],"What are you doing?"],[["takes","school","to","My father","me."],"My father takes me to school."]],
+    [["we went on a trip to the zoo",["We went on a trip to the zoo.","we went on a trip to the zoo.","We went on a trip to the zoo?"],0],["what time do you wake up",["What time do you wake up?","what time do you wake up?","What time do you wake up."],0]],
+    ["Your daily routine","breakfast - brush - bed",["I wake up early and brush my teeth.","I eat my healthy breakfast at home.","At night, I make my bed and sleep."]]
+  ],
+  ["Sample Test 8",
+    [["examine","e_amine",["x","s","c"],0],["wheel","__eel",["wh","ph","sh"],0],["grass","gra__",["ss","ll","ff"],0],["alphabet","al__abet",["ph","wh","th"],0]],
+    [["1. I ....... my grandmother yesterday.",["visit","visits","visited"],2],["2. My sister ....... a delicious cake last week.",["made","make","makes"],0],["3. I usually ....... to school by bus.",["go","goes","going"],0],["4. My ....... helps me learn new things at school.",["doctor","pilot","teacher"],2],["5. My favorite ....... is the 6th of October.",["job","celebration","food"],1],["6. We go to the ....... to travel to another city by train.",["train station","zoo","park"],0]],
+    ["happy - drew - smiled",["Sondos went to the park because she was bored. She "," a picture with her pencil. She was very "," and excited."],["happy","drew","smiled"],["drew","happy"]],
+    ["I am Mazen. I have a goal to be a doctor. I want to help patients. I want to wear a white coat one day. I will study hard at school to reach my goal.",
+      [["1. The text is about '.......'.",["Mazen's goal","Mazen's school","Mazen's house"],0],["2. Mazen has a goal to be a ....... .",["doctor","pilot","baker"],0]],
+      [["3. Who does Mazen want to help?",["Patients","Animals","Drivers"],0],["4. What will Mazen do to reach his goal?",["He will study hard at school.","He will play all day.","He will travel abroad."],0]]],
+    [["🦵 ركبة",["n","e","k","e"],"knee"],["🐶 كلب",["o","g","d"],"dog"],["🎁 هدية",["f","i","t","g"],"gift"]],
+    [[["your","What","name","is?"],"What is your name?"],[["are","brave","The Egyptian","very","soldiers."],"The Egyptian soldiers are very brave."]],
+    [["i have blue eyes",["I have blue eyes.","i have blue eyes.","I have blue eyes?"],0],["where was he playing",["Where was he playing?","where was he playing?","Where was he playing."],0]],
+    ["Your feelings","feel - happy - excited",["Today is my birthday party.","I feel very happy and excited.","All my friends came to celebrate with me."]]
+  ],
+  ["Sample Test 9",
+    [["example","e_ample",["x","s","z"],0],["sock","so__",["ck","ch","sh"],0],["buzz","bu__",["zz","ss","ll"],0],["staff","sta__",["ff","ss","ll"],0]],
+    [["1. Where did you ....... yesterday?",["go","goes","went"],0],["2. Don't ....... in class.",["ran","runs","run"],2],["3. She has a new dress. ....... dress is beautiful.",["Her","His","Your"],0],["4. My father is the tallest member in my ....... .",["pets","family","clothes"],1],["5. My brother helps me ....... my homework.",["do","grow","play"],0],["6. The room is dark because the ....... is closed.",["clock","curtain","fan"],1]],
+    ["proud - garden - birds",["I am Reham. I like to play in the ",". There are many flowers and trees. I see butterflies and ",". The garden is a beautiful place."],["proud","garden","birds"],["garden","birds"]],
+    ["I am Mohamed. Yesterday, I went to the zoo with my family. We saw many animals. I liked the lions and the monkeys. The elephants were very big. We took many pictures and ate ice cream. It was a happy day.",
+      [["1. The text is about '.......'.",["A visit to the zoo","Healthy habits","Daily routine"],0],["2. The underlined word 'big' is the opposite of ....... .",["huge","tall","small"],2]],
+      [["3. Where did Mohamed go yesterday?",["To the zoo with his family","To the museum","To the beach"],0],["4. What animals did Mohamed like?",["The lions and the monkeys","The camels and horses","The birds and fish"],0]]],
+    [["🛝 أرجوحة",["g","w","i","s","n"],"swing"],["📦 يتبرع",["t","o","e","n","d","a"],"donate"],["🧸 ألعاب",["o","y","t","s"],"toys"]],
+    [[["do","at school","Who","help","you?"],"Who do you help at school?"],[["in","saw","trouble","They","a cat."],"They saw a cat in trouble."]],
+    [["what did you see",["What did you see?","what did you see?","What did you see."],0],["my mom went shopping at the supermarket",["My mom went shopping at the supermarket.","my mom went shopping at the supermarket.","My mom went shopping at the supermarket?"],0]],
+    ["How your family helps you","help - grow - father",["I love my family because they help me grow.","My father takes me to school every day.","We always help each other at home."]]
+  ],
+  ["Sample Test 10",
+    [["bell","be__",["ll","ss","ff"],0],["neck","ne__",["ck","ch","sh"],0],["cat","_at",["c","s","k"],0],["gum","_um",["g","j","c"],0]],
+    [["1. How ....... are you? - I am 8 years old.",["old","name","job"],0],["2. My father is a teacher. He works at a ....... .",["hotel","school","hospital"],1],["3. He looks ....... after watching a sad movie.",["excited","shy","sad"],2],["4. Did you ....... going to the amusement park?",["like","likes","liked"],0],["5. The boys ....... celebrating.",["is","are","am"],1],["6. She ....... curly hair.",["have","has","are"],1]],
+    ["photos - gift - remind",["I am Omar. Today is the Mother's Day. I give my mother a ",". My mother is very happy. We have cake and take many ",". Mother's Day is a special day for all mothers."],["photos","gift","remind"],["gift","photos"]],
+    ["I am Maged. I always follow the classroom rules. I listen to my teacher and raise my hand to speak. I keep my desk clean and I help my friends. I don't run or shout in class.",
+      [["1. The main idea of the text is about '.......'.",["Classroom rules","A trip","Family"],0],["2. Maged keeps his ....... clean.",["room","desk","bag"],1]],
+      [["3. What does Maged do before speaking?",["He raises his hand.","He shouts loudly.","He stands on his desk."],0],["4. Who does Maged help?",["His friends","His neighbors","His cousins"],0]]],
+    [["☀️ مشمس",["u","y","n","s","n"],"sunny"],["✍️ يكتب",["r","t","i","w","e"],"write"],["👨‍👩‍👧‍👦 عائلة",["y","a","l","i","m","f"],"family"]],
+    [[["loved","camels","Laila","the."],"Laila loved the camels."],[["saved","cat","They","the."],"They saved the cat."]],
+    [["the boys cheer for Omar in his football match",["The boys cheer for Omar in his football match.","the boys cheer for Omar in his football match.","The boys cheer for omar in his football match."],0],["what is your plan for the future",["What is your plan for the future?","what is your plan for the future?","What is your plan for the future."],0]],
+    ["Describing your friend","helpful - hair - eyes",["My best friend is very kind and helpful.","He has short curly hair.","He has big brown eyes."]]
+  ],
+  ["Sample Test 11",
+    [["when","__en",["wh","ph","sh"],0],["exist","e_ist",["x","s","z"],0],["class","cla__",["ss","ll","ff"],0],["big","bi_",["g","j","c"],0]],
+    [["1. Ali is ....... . He can reach the top shelf.",["funny","tall","short"],1],["2. I went to the ....... with my family because I like watching animals.",["supermarket","zoo","library"],1],["3. Don't ....... in the classroom.",["learn","shout","answer"],1],["4. Hany is ....... the ball.",["kicks","kicking","kick"],1],["5. I saw a big cat ....... the chair.",["in","between","under"],2],["6. ....... father helps me do my homework.",["He","My","I"],1]],
+    ["patients - delicious - teacher",["Everyone in my family has a different job. My mother is a ",". She works at school. My father is a doctor. He helps ",". My parents work hard to help others."],["patients","delicious","teacher"],["teacher","patients"]],
+    ["Yara is a friendly girl. She is in primary three. Every day, Yara wakes up at 6 a.m. She brushes her teeth before she has her breakfast. Yara's dad takes her to school. In the evening, Yara watches TV with her family.",
+      [["1. The underlined word 'friendly' means ....... .",["nervous","kind","funny"],1],["2. Yara's ....... takes her to school.",["dad","grandpa","mom"],0]],
+      [["3. When does Yara wake up?",["At 6 a.m.","At 7 a.m.","At 8 a.m."],0],["4. What does Yara do in the evening?",["She watches TV with her family.","She goes to school.","She plays tennis."],0]]],
+    [["😊 مهذب",["i","p","e","t","l","o"],"polite"],["📚 مكتبة",["a","i","l","b","r","y","r"],"library"],["🎫 تذكرة",["e","t","k","t","i","c"],"ticket"]],
+    [[["am","clean","the","I","park","helping."],"I am helping clean the park."],[["nervous","Omar","before","was","match","the."],"Omar was nervous before the match."]],
+    [["last monday, students went on a trip to the zoo.",["Last Monday, students went on a trip to the zoo.","last Monday, students went on a trip to the zoo.","Last monday, students went on a trip to the zoo."],0],["what are you doing",["What are you doing?","what are you doing?","What are you doing."],0]],
+    ["Helping your neighborhood","teamwork - trees - donate",["We work as a team to help our neighborhood.","We clean the street and plant green trees.","We also donate clothes and toys to children."]]
+  ],
+  ["Sample Test 12",
+    [["what","__at",["wh","ph","sh"],0],["example","e_ample",["x","s","z"],0],["off","o__",["ff","ss","ll"],0],["cry","_ry",["c","s","k"],0]],
+    [["1. Every morning, I ....... my hair before going to school.",["write","read","brush"],2],["2. Nader bought a new car. ....... car is blue.",["His","Her","Your"],0],["3. There is a table in front ....... the chair.",["to","off","of"],2],["4. He sometimes ....... TV in the evening.",["watching","watches","watch"],1],["5. The ....... is full of old things from the past.",["supermarket","museum","beach"],1],["6. My favorite animal is the ....... .",["monkey","ticket","bus"],0]],
+    ["played - cheered - match",["I am Fady. Yesterday, I went to a football ",". My favorite team played very well. I "," for my team. It was an exciting and happy day."],["played","cheered","match"],["match","cheered"]],
+    ["I am Adam. I have a new friend. His name is Ahmed. He is funny. He makes me laugh. Ahmed has short hair and green eyes. He likes to play football and draw pictures. I like to spend time with my friend because he is very kind.",
+      [["1. Ahmed is ....... .",["funny","fat","short"],0],["2. The underlined word 'short' is the opposite of ....... .",["long","happy","tired"],0]],
+      [["3. Why does Adam like to spend time with his friend?",["Because he is very kind.","Because he has a car.","Because he is tall."],0],["4. What does Ahmed like to do?",["Play football and draw pictures","Swim and run","Read and write"],0]]],
+    [["🏫 مدرسة",["c","l","o","h","s","o"],"school"],["👩 عمة / خالة",["u","n","a","t"],"aunt"],["🏛️ متحف",["e","u","u","s","m","m"],"museum"]],
+    [[["is","goal","She","a","scoring."],"She is scoring a goal."],[["go","bathroom","May","the","to","I?"],"May I go to the bathroom?"]],
+    [["where were you last week",["Where were you last week?","where were you last week?","Where were you last week."],0],["they are happy to help",["They are happy to help.","they are happy to help.","They are happy to help?"],0]],
+    ["Your favorite place","library - read - books",["My favorite place is the school library.","I go there to read interesting books.","It is always quiet and clean."]]
+  ],
+  ["Sample Test 13",
+    [["street","___eet",["str","spr","scr"],0],["pull","pu__",["ll","ss","ff"],0],["city","_ity",["c","s","k"],0],["white","__ite",["wh","ph","th"],0]],
+    [["1. I like ....... stories.",["washing","brushing","reading"],2],["2. Eid Al-Fitr is one of my favorite ....... .",["celebrations","jobs","toys"],0],["3. Every Friday, I went shopping with my mom at the ....... .",["museum","supermarket","library"],1],["4. My sister ....... straight hair.",["having","has","have"],1],["5. My mom ....... us a delicious cake last night.",["bake","baking","baked"],2],["6. There is a ball ....... the table.",["between","under","next"],1]],
+    ["teamwork - plant - park",["Sara: Hello, Rana. What are you doing? Rana: I am helping clean the ",". Sara: Can I help, too? Rana: Yes. You can "," flowers. Sara: That's great!"],["teamwork","plant","park"],["park","plant"]],
+    ["Hoda and her cousins went on a trip to the zoo last Friday. They went by bus. At the zoo, they saw different animals; lions, monkeys, and elephants. The ticket was 20 pounds. They had a good day!",
+      [["1. Hoda and her cousins went on a trip last ....... .",["Saturday","Monday","Friday"],2],["2. The underlined word 'good' is the opposite of ....... .",["easy","angry","bad"],2]],
+      [["3. How did Hoda and her cousins go to the zoo?",["By bus","By train","By car"],0],["4. What animals did they see at the zoo?",["Lions, monkeys, and elephants","Cats and dogs","Horses and camels"],0]]],
+    [["🌉 كوبري",["d","b","g","r","i","e"],"bridge"],["😨 خائف",["d","s","r","c","a","e"],"scared"],["✈️ طيار",["i","p","t","l","o"],"pilot"]],
+    [[["was","his","Samy","room","playing","in."],"Samy was playing in his room."],[["breakfast","do","for","What","eat","you?"],"What do you eat for breakfast?"]],
+    [["they run every day at the school field",["They run every day at the school field.","they run every day at the school field.","They run every day at the school field?"],0],["what did Basel do yesterday",["What did Basel do yesterday?","what did Basel do yesterday?","What did basel do yesterday?"],0]],
+    ["Your holiday","fun - travel - picture",["Last summer, I had a very fun holiday.","We traveled to Alexandria by train.","We took many nice pictures by the sea."]]
+  ],
+  ["Sample Test 14",
+    [["graph","gra__",["ph","wh","sh"],0],["tell","te__",["ll","ss","ff"],0],["came","_ame",["c","s","k"],0],["dog","do_",["g","j","c"],0]],
+    [["1. She practiced very hard, ....... she got better.",["than","so","but"],1],["2. The teacher is in ....... of the board.",["between","next","front"],2],["3. We must ....... our hands before eating.",["wash","paint","read"],0],["4. He is ....... a match with his friends.",["play","plays","playing"],2],["5. Amr is a good ....... . He can swim very fast.",["runner","swimmer","singer"],1],["6. The new student in our class is ....... and kind.",["friendly","angry","noisy"],0]],
+    ["train - park - supermarket",["There are many places in my town. I go to the "," to play with my friends. I go to the library to read books. I go to the "," to buy food. I love my town very much."],["train","park","supermarket"],["park","supermarket"]],
+    ["My name is Nehal. There are four people in my family. My father is a doctor. He helps patients. My mother is a teacher. She teaches children at school. My brother is a baker. He bakes delicious bread and cake.",
+      [["1. Nehal's mother works in a ....... .",["school","hospital","zoo"],0],["2. This text is about Nehal's ....... .",["friends","school","family"],2]],
+      [["3. What is Nehal's father's job?",["He is a doctor.","He is a teacher.","He is a baker."],0],["4. How many people are there in Nehal's family?",["Four people","Three people","Five people"],0]]],
+    [["🏠 منزل",["o","s","u","h","e"],"house"],["🥅 هدف",["o","a","g","l"],"goal"],["📣 يهتف",["e","h","r","e","c"],"cheer"]],
+    [[["do","you","What","want","be","to?"],"What do you want to be?"],[["a police","My","officer","is","uncle."],"My uncle is a police officer."]],
+    [["who do you help at school",["Who do you help at school?","who do you help at school?","Who do you help at school."],0],["they saw a cat in trouble",["They saw a cat in trouble.","they saw a cat in trouble.","They saw a cat in trouble?"],0]],
+    ["Egypt's landmarks","Cairo Tower - explore - Alexandria Library",["There are many famous landmarks in Egypt.","We visited the Cairo Tower to see the city.","We also explored the Alexandria Library."]]
+  ],
+  ["Sample Test 15",
+    [["ice","i_e",["c","s","k"],0],["less","le__",["ss","ll","ff"],0],["stuck","stu__",["ck","ch","sh"],0],["phone","__one",["ph","wh","th"],0]],
+    [["1. We felt ....... after we won the match.",["scared","proud","angry"],1],["2. I live in a big ....... with my family.",["house","library","museum"],0],["3. I learned that practice brings ....... .",["success","mistakes","problems"],0],["4. There is a pencil case next ....... the book.",["on","of","to"],2],["5. Last Friday, our grandma ....... us delicious breakfast.",["preparing","prepared","prepare"],1],["6. They are ....... to music.",["listening","listen","listens"],0]],
+    ["laugh - curly - eyes",["Tamer is my friend. He is tall. He has short hair and brown ",". Tamer is funny. He always makes me ","."],["laugh","curly","eyes"],["eyes","laugh"]],
+    ["I have a big family. Youssef is my older brother. He likes sports. His favorite sport is football. Last month was Youssef's first football match. He was nervous before the match. But after he scored a goal, Youssef felt proud of himself.",
+      [["1. ....... is Youssef's favorite sport.",["Tennis","Football","Swimming"],1],["2. Youssef was ....... when the match started.",["excited","happy","worried"],2]],
+      [["3. What is the main idea of the text?",["Youssef's first football match","A trip to the zoo","Healthy food"],0],["4. How did Youssef feel after scoring a goal?",["He felt proud of himself.","He felt sad.","He felt tired."],0]]],
+    [["✍️ يكتب",["t","r","w","i","e"],"write"],["👨‍🍳 خباز",["e","k","a","b","r"],"baker"],["🎒 طالب",["t","e","n","d","s","u","t"],"student"]],
+    [[["plant","near","They","trees","the school."],"They plant trees near the school."],[["do","Where","buy","you","food?"],"Where do you buy food?"]],
+    [["What did laila see at the Pyramids",["What did Laila see at the Pyramids?","What did laila see at the Pyramids?","What did Laila see at the Pyramids."],0],["my brother plays with me",["My brother plays with me.","my brother plays with me.","My brother plays with me?"],0]],
+    ["Your visit to the zoo","family - picture - animals",["Yesterday, I went to the zoo with my family.","We saw many wild animals like lions and monkeys.","We took many nice pictures together."]]
+  ],
+  ["Sample Test 16",
+    [["why","__y",["wh","ph","sh"],0],["fuzz","fu__",["zz","ss","ll"],0],["carry","_arry",["c","s","k"],0],["split","___it",["spl","spr","str"],0]],
+    [["1. I want to be ....... teacher.",["a","an","in"],0],["2. The doctor works in a ....... and helps patients.",["tower","museum","hospital"],2],["3. The girl is very ....... to talk to new people.",["shy","tall","lazy"],0],["4. My mother cooks food in the ....... .",["bathroom","kitchen","library"],1],["5. You must brush ....... teeth twice a day.",["my","your","her"],1],["6. What do you ....... after school?",["did","does","do"],2]],
+    ["photos - sunny - house",["I am Youssef. Last Friday, I went to the beach with my family. The weather was ",". We swam in the sea. My father took many ",". It was a day to remember."],["photos","sunny","house"],["sunny","photos"]],
+    ["I am Yasmeen. I help my family at home. We all work together to keep our house clean. I wash the dishes. My brother cleans the floor. My mother cooks delicious food. Teamwork makes our chores easy and fun.",
+      [["1. Yasmeen washes the ....... .",["clothes","dishes","tables"],1],["2. The underlined word 'easy' means ....... .",["simple","clean","helpful"],0]],
+      [["3. Who cleans the floor?",["Yasmeen's brother","Yasmeen's mother","Yasmeen's father"],0],["4. What makes chores easy and fun?",["Teamwork","Playing games","Watching TV"],0]]],
+    [["🤲 يشارك",["h","r","a","s","e"],"share"],["😠 غاضب",["n","r","g","a","y"],"angry"],["🐪 جمل",["e","a","l","m","c"],"camel"]],
+    [[["put","the table","on","He","car","the toy."],"He put the toy car on the table."],[["feel","I","happy."],"I feel happy."]],
+    [["i am from Egypt",["I am from Egypt.","i am from Egypt.","I am from egypt."],0],["how old are you",["How old are you?","how old are you?","How old are you."],0]],
+    ["Helping others succeed","practice - runner - cheers",["My friend wants to be a fast runner.","We practice together every day after school.","Everyone cheers for him during the race."]]
+  ],
+  ["Sample Test 17",
+    [["miss","mi__",["ss","ll","ff"],0],["lock","lo__",["ck","ch","sh"],0],["licked","li__ed",["ck","ch","sh"],0],["cent","_ent",["c","s","k"],0]],
+    [["1. We celebrated our success with big ....... .",["mistakes","cheers","cries"],1],["2. Nora felt ....... when she fell in front of everyone.",["shy","excited","happy"],0],["3. Supermarkets, parks, ....... are important places around us.",["curtains","camels","museums"],2],["4. Look! The boys ....... in the garden.",["running","are running","runs"],1],["5. Hala puts her book ....... the shelf.",["between","front","on"],2],["6. Last week, I ....... to Alexandria.",["traveling","traveled","travels"],1]],
+    ["score - street - donate",["We should work together to help our community. We can clean the ",". We can "," clothes and toys for children. Teamwork makes our community better."],["score","street","donate"],["street","donate"]],
+    ["Noura, Laila, and Karim are in primary three. Everyone of them has a goal. Noura wants to be a doctor because she likes helping people. Laila tries hard to be a great swimmer. Karim trains in the sports club every day.",
+      [["1. Laila tries hard to be a great ....... .",["doctor","swimmer","teacher"],1],["2. Karim trains in the ....... every day.",["school field","school library","sports club"],2]],
+      [["3. Why does Noura want to be a doctor?",["Because she likes helping people.","Because she likes sports.","Because she likes swimming."],0],["4. What is the main idea of the text?",["Everyone has a goal.","A day at school.","My favorite sport."],0]]],
+    [["👦 أخ",["h","o","b","t","r","e","r"],"brother"],["🦱 مجعد",["r","y","c","l","u"],"curly"],["👩‍🏫 معلمة",["e","h","e","t","a","c","r"],"teacher"]],
+    [[["should","bed","You","your","tidy up."],"You should tidy up your bed."],[["played","at","Who","school","football?"],"Who played football at school?"]],
+    [["i love to play with my cousins",["I love to play with my cousins.","i love to play with my cousins.","I love to play with my cousins?"],0],["what do you do in the garden",["What do you do in the garden?","what do you do in the garden?","What do you do in the garden."],0]],
+    ["Your favorite celebration","play - garden - salted fish",["My favorite celebration is Sham El-Nessim.","We go to the garden and play together.","We eat delicious salted fish with our family."]]
+  ],
+  ["Sample Test 18",
+    [["pack","pa__",["ck","ch","sh"],0],["splash","___ash",["spl","spr","str"],0],["coat","_oat",["c","s","k"],0],["truck","tru__",["ck","ch","sh"],0]],
+    [["1. The ....... listen carefully to their teacher.",["doctors","drivers","students"],2],["2. He felt ....... because he couldn't find his bag.",["happy","worried","friendly"],1],["3. She ....... hard for her exams.",["study","studies","studying"],1],["4. When class starts, we ....... .",["sit down","play","run"],0],["5. I take ....... bag to school every day.",["my","his","her"],0],["6. The ball is ....... the chair.",["between","under","front"],1]],
+    ["homework - time - brush",["Nahla: Hello, Nermeen. What "," do you wake up? Nermeen: Hello, Nahla. I wake up at 6:30 a.m. Nahla: What do you do after school? Nermeen: I do my "," and go to sleep."],["homework","time","brush"],["time","homework"]],
+    ["One day, Tarek was playing in his room when his toy car rolled under the couch. Tarek found the car but it was stuck. His sister came to help. She used a stick to pull it out from under the couch.",
+      [["1. Tarek was playing in his ....... .",["room","kitchen","bathroom"],0],["2. Tarek's sister used a ....... to pull the toy car out.",["paper","stick","pen"],1]],
+      [["3. What was Tarek playing with?",["His toy car","A football","A kite"],0],["4. Why couldn't Tarek get the car out?",["Because it was stuck under the couch.","Because it was broken.","Because he was tired."],0]]],
+    [["⚽ مباراة",["a","c","t","m","h"],"match"],["🪨 صخرة",["o","c","r","k"],"rock"],["🚲 دراجة",["e","i","k","b"],"bike"]],
+    [[["trees","school","the","He","near","plants."],"He plants trees near the school."],[["traveled","They","Alexandria","to."],"They traveled to Alexandria."]],
+    [["how are you",["How are you?","how are you?","How are you."],0],["i am tall and funny",["I am tall and funny.","i am tall and funny.","I am tall and funny?"],0]],
+    ["School project","start - ideas - finish",["Yesterday, we started a new school project.","We worked together and shared our ideas.","We finished the project and felt very proud."]]
+  ],
+  ["Sample Test 19",
+    [["nice","ni_e",["c","s","k"],0],["well","we__",["ll","ss","ff"],0],["back","ba__",["ck","ch","sh"],0],["gum","_um",["g","j","c"],0]],
+    [["1. Mai was ....... of the dog at first.",["scared","shy","tired"],0],["2. Omar and Ziad ....... a bridge across the stream.",["are building","building","builds"],0],["3. Look! The cat ....... on the chair.",["jumps","jump","is jumping"],2],["4. A ....... flies the airplane.",["pilot","doctor","teacher"],0],["5. The girl is playing with ....... doll.",["her","he","she"],0],["6. He was so happy to ....... a goal for his team.",["wash","score","draw"],1]],
+    ["fish - soldiers - students",["My favorite celebration is 6th of October. It reminds us how brave the Egyptian "," are. I also love Sham El-Nessim. We go to the garden to play and eat salted ","."],["fish","soldiers","students"],["soldiers","fish"]],
+    ["I am Hossam. Last Sunday, I visited the Pyramids of Giza with my friends. They are very big. I saw camels and many tourists there. The weather was sunny. It was a fun day.",
+      [["1. The text is about 'A visit to the .......'.",["Pyramids","schools","friends"],0],["2. The weather was ....... .",["sunny","cold","foggy"],0]],
+      [["3. When did Hossam visit the Pyramids?",["Last Sunday","Last Friday","Yesterday"],0],["4. What did Hossam see at the Pyramids?",["Camels and many tourists","Lions and elephants","Boats and fish"],0]]],
+    [["👋 أهلاً",["e","l","o","h","l"],"hello"],["🍳 يطبخ",["o","k","o","c"],"cook"],["🧍 قصير",["t","h","r","o","s"],"short"]],
+    [[["is","The clown","funny."],"The clown is funny."],[["T-shirt","blue","His","is."],"His T-shirt is blue."]],
+    [["the supermarket is near my house",["The supermarket is near my house.","the supermarket is near my house.","The supermarket is near my house?"],0],["where do you read books",["Where do you read books?","where do you read books?","Where do you read books."],0]],
+    ["A place you visit","library - books - read",["I like to visit the public library.","There are many interesting books there.","I sit quietly and read my favorite stories."]]
+  ],
+  ["Sample Test 20",
+    [["string","___ing",["str","spr","scr"],0],["cup","_up",["c","s","k"],0],["pencil","pen_il",["c","s","k"],0],["alphabet","al__abet",["ph","wh","th"],0]],
+    [["1. The ....... helped his team win the football match.",["baker","coach","pilot"],1],["2. I like fruits and vegetables. They are healthy and ....... .",["brave","bad","delicious"],2],["3. We need a ....... to get into the museum.",["sandwich","ticket","toy"],1],["4. Omar likes sports. ....... favorite sport is swimming.",["His","My","Her"],0],["5. Nora ....... sandwiches and drank juice.",["ate","eat","eating"],0],["6. My bike is ....... the bus and the car.",["in","between","on"],1]],
+    ["pedals - bike - practicing",["Asser is a young boy. He is learning how to ride his blue ",". First, he is holding his bike and walking with it. Then, he is pushing his feet on the ",". Now, Asser is riding around the garden path."],["pedals","bike","practicing"],["bike","pedals"]],
+    ["Tamer and Ahmed live in a big house in Alexandria. Every Friday, they do some chores to help their mother. Tamer tidies up the living room. Ahmed cleans the table and the floor. They are very happy because their house looks clean.",
+      [["1. Ahmed and Tamer do some chores every ....... .",["Sunday","Friday","Monday"],1],["2. The underlined word 'clean' is the opposite of ....... .",["friendly","helpful","dirty"],2]],
+      [["3. Where do Tamer and Ahmed live?",["In a big house in Alexandria","In a small flat in Cairo","On a farm"],0],["4. Who tidies up the living room?",["Tamer","Ahmed","Their mother"],0]]],
+    [["💧 بركة مياه",["u","d","p","d","e","l"],"puddle"],["🤒 مريض",["a","p","i","t","n","e","t"],"patient"],["🛋️ أريكة",["c","h","u","c","o"],"couch"]],
+    [[["food","with","Sara","shares","sister","her."],"Sara shares food with her sister."],[["toys","children","They","donate","to."],"They donate toys to children."]],
+    [["the car bumps into a rock",["The car bumps into a rock.","the car bumps into a rock.","The car bumps into a rock?"],0],["What do Hady and salma want",["What do Hady and Salma want?","What do Hady and salma want?","What do Hady and Salma want."],0]],
+    ["Places around us","museum - food - supermarket",["There are many useful places around us.","We go to the supermarket to buy fresh food.","We also visit the museum to see old things."]]
+  ],
+  ["Sample Test 21",
+    [["whale","__ale",["wh","ph","sh"],0],["cat","_at",["c","s","k"],0],["exist","e_ist",["x","s","z"],0],["jazz","ja__",["zz","ss","ll"],0]],
+    [["1. My friend Sara has curly ....... .",["nose","hair","eyes"],1],["2. There is a yellow ....... in the living room.",["couch","shower","bed"],0],["3. Omar is a ....... boy. He always says 'please' and 'thank you'.",["polite","nervous","worried"],0],["4. I have two brothers. ....... brothers are brave.",["Her","His","My"],2],["5. My grandma ....... in Aswan two years ago.",["living","live","lived"],2],["6. Maged and his sister ....... drawing pictures.",["are","am","is"],0]],
+    ["help - clean - community",["Manar: Hello, Mai. What are you doing? Mai: I am helping "," the park. Manar: That is great! Can I ",", too? Mai: Yes! Let's work together."],["help","clean","community"],["clean","help"]],
+    ["My name is Sohila. I went to the supermarket with my mother yesterday. We bought apples, milk and bread. I helped my mother put the things in the bag. It was a fun shopping day!",
+      [["1. Sohila went to the supermarket with her ....... .",["father","mother","brother"],1],["2. Sohila put the things they bought in the ....... .",["bag","car","basket"],0]],
+      [["3. What did Sohila and her mother buy?",["Apples, milk and bread","Toys and clothes","Books and pens"],0],["4. What is the main idea of the text?",["A fun shopping day","A trip to the zoo","Classroom rules"],0]]],
+    [["🧸 ألعاب",["o","y","t","s"],"toys"],["🦒 طويل",["l","a","l","t"],"tall"],["✍️ يكتب",["e","r","t","i","w"],"write"]],
+    [[["celebrated","He","his family","with."],"He celebrated with his family."],[["to","old","the library","She","books","donates."],"She donates old books to the library."]],
+    [["this is my cousin",["This is my cousin.","this is my cousin.","This is my cousin?"],0],["what do you do after school",["What do you do after school?","what do you do after school?","What do you do after school."],0]],
+    ["Holiday adventure","visit - love - travel",["Last holiday, we traveled to Giza by car.","We visited the great Pyramids and took photos.","I love exploring new places with my family."]]
+  ]
+];
+
+let currentTestIdx = 0, score = 0, answeredCount = 0;
+const totalQuestions = 24;
+
+function initApp() {
+  if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
+  const savedName = localStorage.getItem("g3_student_name");
+  if (savedName) document.getElementById("student-name").value = savedName;
+  const sel = document.getElementById("test-select");
+  sel.innerHTML = "";
+  allTests.forEach((t, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = `${stickersIcons[idx]} ${t[0]}`;
+    sel.appendChild(opt);
+  });
+  renderStickers();
+  resetCurrentTest();
+}
+
+function onSelectTest() {
+  currentTestIdx = parseInt(document.getElementById("test-select").value, 10);
+  resetCurrentTest();
+}
+
+function changeTest(step) {
+  const newIdx = currentTestIdx + step;
+  if (newIdx >= 0 && newIdx < allTests.length) {
+    currentTestIdx = newIdx;
+    document.getElementById("test-select").value = currentTestIdx;
+    resetCurrentTest();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function updateNavButtons() {
+  const isFirst = (currentTestIdx === 0);
+  const isLast = (currentTestIdx === allTests.length - 1);
+  document.getElementById("prev-btn").disabled = isFirst;
+  document.getElementById("next-btn").disabled = isLast;
+  document.getElementById("bot-prev-btn").disabled = isFirst;
+  document.getElementById("bot-next-btn").disabled = isLast;
+  document.getElementById("test-select").value = currentTestIdx;
+}
+
+function markAnswered(isCorrect) {
+  answeredCount++;
+  if (isCorrect) score++;
+  document.getElementById("score-display").textContent = `الدرجة: ${score} / ${totalQuestions}`;
+  const pct = Math.min(100, Math.round((answeredCount / totalQuestions) * 100));
+  document.getElementById("progress-fill").style.width = pct + "%";
+
+  let stars = "☆☆☆☆☆";
+  if (score >= 22) stars = "⭐⭐⭐⭐⭐ ممتازة يا بطلة!";
+  else if (score >= 18) stars = "⭐⭐⭐⭐ جيد جداً!";
+  else if (score >= 12) stars = "⭐⭐⭐ جيد!";
+  else if (score > 0) stars = "⭐⭐ استمري!";
+  document.getElementById("star-display").textContent = stars;
+
+  if (answeredCount >= totalQuestions) {
+    showCertificate();
+  }
+}
+
+function showCertificate() {
+  const cert = document.getElementById("cert-card");
+  const name = document.getElementById("student-name").value.trim() || "البطلة المتميزة";
+  const icon = stickersIcons[currentTestIdx];
+  document.getElementById("cert-sticker").textContent = icon;
+  let msg = `أحسنتِ يا ${name}! لقد أنهيتِ ${allTests[currentTestIdx][0]} وحصلتِ على ${score} من ${totalQuestions} درجة!`;
+  if (score >= 18) {
+    const unlocked = getUnlockedStickers();
+    if (!unlocked.includes(currentTestIdx)) {
+      unlocked.push(currentTestIdx);
+      localStorage.setItem("g3_stickers", JSON.stringify(unlocked));
+      renderStickers();
+    }
+    msg += ` 🎁 مبروك! تم فتح ملصق هذا الاختبار (${icon}) في لوحة الأوسمة!`;
+    launchConfetti();
+  } else {
+    msg += ` (احصلي على 18 درجة فأكثر لفتح ملصق هذا الاختبار!)`;
+  }
+  document.getElementById("cert-text").textContent = msg;
+
+  const actions = document.getElementById("cert-actions");
+  actions.innerHTML = "";
+  if (wrongLog.length > 0) {
+    const retryBtn = document.createElement("button");
+    retryBtn.className = "nav-btn";
+    retryBtn.style.cssText = "background:#dc2626;box-shadow:0 3px 0 #991b1b;margin:5px;";
+    retryBtn.textContent = `🔄 تدريب على أخطائي فقط (${wrongLog.length})`;
+    retryBtn.onclick = startMistakePractice;
+    actions.appendChild(retryBtn);
+  }
+  if (currentTestIdx < allTests.length - 1) {
+    const nextBtn = document.createElement("button");
+    nextBtn.className = "nav-btn";
+    nextBtn.style.margin = "5px";
+    nextBtn.textContent = "الانتقال للاختبار التالي ⬅";
+    nextBtn.onclick = () => changeTest(1);
+    actions.appendChild(nextBtn);
+  }
+
+  cert.style.display = "block";
+  cert.scrollIntoView({ behavior: 'smooth' });
+}
+
+function startMistakePractice() {
+  const mistakes = [...wrongLog];
+  wrongLog = [];
+  score = 0; answeredCount = 0;
+  document.getElementById("cert-card").style.display = "none";
+  document.getElementById("progress-fill").style.width = "0%";
+  document.getElementById("score-display").textContent = `مراجعة الأخطاء (${mistakes.length} أسئلة)`;
+  const content = document.getElementById("test-content");
+  content.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "section-box";
+  box.innerHTML = `<div class="section-title">🔄 تدريب خاص على الأسئلة التي أخطأتِ فيها:</div>`;
+  mistakes.forEach(m => {
+    makeMCQ(box, m.qText, m.opts, m.ansIdx, m.speakTarget);
+  });
+  content.appendChild(box);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function makeMCQ(container, qText, opts, ansIdx, speakTarget = null) {
+  const qDiv = document.createElement("div");
+  qDiv.className = "question";
+  const headerDiv = document.createElement("div");
+  headerDiv.className = "q-text";
+  headerDiv.innerHTML = `<span>${qText.replace(".......", "......................")}</span>`;
+  if (speakTarget) {
+    const spk = document.createElement("button");
+    spk.className = "speak-btn";
+    spk.textContent = "🔊 استمع للكلمة";
+    spk.onclick = () => speakText(speakTarget);
+    headerDiv.appendChild(spk);
+  }
+  qDiv.appendChild(headerDiv);
+
+  const optsDiv = document.createElement("div");
+  optsDiv.className = "options";
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+
+  opts.forEach((optText, oIdx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = `${["a", "b", "c"][oIdx]}. ${optText}`;
+    btn.onclick = () => {
+      optsDiv.querySelectorAll("button").forEach(b => b.disabled = true);
+      if (oIdx === ansIdx) {
+        btn.classList.add("correct");
+        fb.style.color = "#16a34a";
+        fb.textContent = speakTarget ? `🌟 أحسنتِ! الكلمة هي: ${speakTarget}` : "🌟 أحسنتِ! إجابة صحيحة";
+        playSound('correct');
+        markAnswered(true);
+      } else {
+        btn.classList.add("wrong");
+        optsDiv.querySelectorAll("button")[ansIdx].classList.add("correct");
+        fb.style.color = "#dc2626";
+        fb.textContent = `💡 الإجابة الصحيحة هي: ${opts[ansIdx]}` + (speakTarget ? ` (${speakTarget})` : "");
+        playSound('wrong');
+        wrongLog.push({ qText, opts, ansIdx, speakTarget });
+        markAnswered(false);
+      }
+    };
+    optsDiv.appendChild(btn);
+  });
+  qDiv.appendChild(optsDiv);
+  qDiv.appendChild(fb);
+  container.appendChild(qDiv);
+}
+
+function makeReorder(container, items, isLetters = false) {
+  items.forEach((item, idx) => {
+    const [clueOrWords, lettersOrCorrect, correctWord] = item;
+    const rawPool = isLetters ? lettersOrCorrect : clueOrWords;
+    const rawTarget = isLetters ? correctWord : lettersOrCorrect;
+
+    const cleanTarget = rawTarget.trim();
+    const targetNoPunct = !isLetters ? cleanTarget.replace(/[.?!]+$/, "").trim() : cleanTarget;
+    const firstWordTarget = !isLetters ? targetNoPunct.split(" ")[0] : null;
+
+    // Strip attached punctuation from words and provide standalone "." and "?" chips
+    const pool = !isLetters
+      ? [...rawPool.map(w => w.replace(/[.?!]+$/, "")), ".", "?"]
+      : rawPool;
+
+    const qDiv = document.createElement("div");
+    qDiv.className = "question";
+    if (isLetters) {
+      const parts = clueOrWords.split(" ");
+      const bigIcon = parts[0];
+      const arabicClue = parts.slice(1).join(" ");
+      qDiv.innerHTML = `
+        <div class="q-text">
+          <span>${idx + 1}.</span>
+          <div class="visual-picture-box">
+            <span class="big-emoji">${bigIcon}</span>
+            <span class="clue-label">${arabicClue}</span>
+          </div>
+        </div>`;
+    } else {
+      qDiv.innerHTML = `<div style="font-size:15px;color:#1e3a8a;font-weight:bold;margin-bottom:8px;">💡 رتّبي الكلمات (ابدئي بالكلمة الحمراء)، ثم اختاري علامة الترقيم المناسبة ( <span style="color:#d97706;">.</span> أو <span style="color:#d97706;">?</span> ) في النهاية:</div>`;
+    }
+
+    const ansArea = document.createElement("div");
+    ansArea.className = "answer-area";
+    const poolDiv = document.createElement("div");
+    poolDiv.className = "word-pool";
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+
+    let selected = [];
+    let solved = false;
+    let highlightedFirst = false;
+
+    const buttons = pool.map((ch, bIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "word-chip";
+      if (!isLetters && !highlightedFirst && ch === firstWordTarget) {
+        btn.classList.add("first-word");
+        highlightedFirst = true;
+      }
+      if (!isLetters && (ch === "." || ch === "?")) {
+        btn.classList.add("punct-chip");
+      }
+      btn.textContent = ch;
+      btn.onclick = () => {
+        if (solved) return;
+        btn.disabled = true;
+        selected.push({ text: ch, btnIdx: bIdx });
+        renderSelected();
+      };
+      poolDiv.appendChild(btn);
+      return btn;
+    });
+
+    function renderSelected() {
+      ansArea.innerHTML = "";
+      selected.forEach((obj, sIdx) => {
+        const span = document.createElement("span");
+        span.className = "placed-word";
+        if (obj.text === "." || obj.text === "?") {
+          span.classList.add("placed-punct");
+        }
+        span.textContent = obj.text;
+        span.title = "اضغطي لإزالة هذا العنصر";
+        span.onclick = () => {
+          if (solved) return;
+          buttons[obj.btnIdx].disabled = false;
+          selected.splice(sIdx, 1);
+          renderSelected();
+        };
+        ansArea.appendChild(span);
+      });
+    }
+
+    const actionsDiv = document.createElement("div");
+    actionsDiv.className = "reorder-actions";
+
+    const checkBtn = document.createElement("button");
+    checkBtn.type = "button";
+    checkBtn.className = "check-btn";
+    checkBtn.textContent = "تحقق ✔";
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "clear-btn";
+    clearBtn.textContent = "مسح الكل ⌫";
+
+    clearBtn.onclick = () => {
+      if (solved) return;
+      selected = [];
+      renderSelected();
+      buttons.forEach(b => { b.disabled = false; });
+    };
+
+    checkBtn.onclick = () => {
+      if (solved || selected.length === 0) return;
+      solved = true;
+      checkBtn.disabled = true;
+      clearBtn.disabled = true;
+      buttons.forEach(b => { b.disabled = true; });
+
+      let res = "";
+      if (isLetters) {
+        res = selected.map(o => o.text).join("");
+      } else {
+        res = selected.map(o => o.text).join(" ").replace(/\s+([.?!])/g, "$1").trim();
+      }
+
+      if (res === cleanTarget) {
+        ansArea.classList.add("correct-box");
+        fb.style.color = "#16a34a";
+        fb.textContent = `🌟 ممتازة! الإجابة وعلامة الترقيم صحيحة: ${cleanTarget}`;
+        playSound('correct');
+        speakText(cleanTarget);
+        markAnswered(true);
+      } else {
+        ansArea.classList.add("wrong-box");
+        fb.style.color = "#dc2626";
+        fb.textContent = `💡 الإجابة الصحيحة: ${cleanTarget}`;
+        playSound('wrong');
+        markAnswered(false);
+      }
+    };
+
+    actionsDiv.appendChild(checkBtn);
+    actionsDiv.appendChild(clearBtn);
+    qDiv.appendChild(ansArea);
+    qDiv.appendChild(poolDiv);
+    qDiv.appendChild(actionsDiv);
+    qDiv.appendChild(fb);
+    container.appendChild(qDiv);
+  });
+}
+
+function resetCurrentTest() {
+  score = 0; answeredCount = 0; wrongLog = [];
+  document.getElementById("score-display").textContent = `الدرجة: 0 / ${totalQuestions}`;
+  document.getElementById("star-display").textContent = "☆☆☆☆☆";
+  document.getElementById("progress-fill").style.width = "0%";
+  document.getElementById("cert-card").style.display = "none";
+  updateNavButtons();
+
+  const [title, listenList, mcqList, fillData, readData, letterList, reorderList, punctList, paraData] = allTests[currentTestIdx];
+  const content = document.getElementById("test-content");
+  content.innerHTML = "";
+
+  // 1. Listen
+  const sec1 = document.createElement("div");
+  sec1.className = "section-box";
+  sec1.innerHTML = `<div class="section-title">🎧 1. Listen and choose the missing letter(s)</div>`;
+  listenList.forEach(([fullWord, mask, opts, ansIdx], i) => {
+    makeMCQ(sec1, `${i + 1}. ${mask}`, opts, ansIdx, fullWord);
+  });
+  content.appendChild(sec1);
+
+  // 2. MCQ
+  const sec2 = document.createElement("div");
+  sec2.className = "section-box";
+  sec2.innerHTML = `<div class="section-title">🎯 2. Choose the correct answer from a, b or c</div>`;
+  mcqList.forEach(([qText, opts, ansIdx]) => makeMCQ(sec2, qText, opts, ansIdx));
+  content.appendChild(sec2);
+
+  // 3. Fill
+  const [bank, parts, fillOpts, fillAns] = fillData;
+  const sec3 = document.createElement("div");
+  sec3.className = "section-box";
+  sec3.innerHTML = `<div class="section-title">📝 3. Read and complete with the words below</div><br><div class="word-bank">الكلمات المساعدة: ${bank}</div>`;
+  const pFill = document.createElement("div");
+  pFill.className = "passage";
+  parts.forEach((part, idx) => {
+    pFill.appendChild(document.createTextNode(part));
+    if (idx < fillAns.length) {
+      const sel = document.createElement("select");
+      sel.className = "inline-select";
+      const defOpt = document.createElement("option");
+      defOpt.value = ""; defOpt.textContent = "-- اختر --";
+      sel.appendChild(defOpt);
+      fillOpts.forEach(w => {
+        const o = document.createElement("option");
+        o.value = w; o.textContent = w;
+        sel.appendChild(o);
+      });
+      sel.onchange = () => {
+        if (!sel.value) return;
+        sel.disabled = true;
+        if (sel.value === fillAns[idx]) {
+          sel.classList.add("correct");
+          playSound('correct'); markAnswered(true);
+        } else {
+          sel.classList.add("wrong");
+          playSound('wrong');
+          const hint = document.createElement("span");
+          hint.style.color = "#16a34a"; hint.style.fontWeight = "bold";
+          hint.textContent = ` (${fillAns[idx]}) `;
+          sel.after(hint);
+          markAnswered(false);
+        }
+      };
+      pFill.appendChild(sel);
+    }
+  });
+  sec3.appendChild(pFill);
+  content.appendChild(sec3);
+
+  // 4. Letters
+  const sec4 = document.createElement("div");
+  sec4.className = "section-box";
+  sec4.innerHTML = `<div class="section-title">🖼️ 4. Look at the picture and rearrange the letters</div>`;
+  makeReorder(sec4, letterList, true);
+  content.appendChild(sec4);
+
+  // 5. Reading
+  const [readText, readMCQ, readComp] = readData;
+  const sec5 = document.createElement("div");
+  sec5.className = "section-box";
+  sec5.innerHTML = `<div class="section-title">📖 5. Read the text and answer the questions</div>`;
+  const passDiv = document.createElement("div");
+  passDiv.className = "passage";
+  passDiv.innerHTML = `${readText} <br><button class="speak-btn" style="margin-top:8px;" onclick="speakText(\`${readText}\`)">🔊 استمع للقطعة كاملة</button>`;
+  sec5.appendChild(passDiv);
+  const subA = document.createElement("p");
+  subA.innerHTML = `<strong>A. Choose the correct answer:</strong>`;
+  sec5.appendChild(subA);
+  readMCQ.forEach(([qText, opts, ansIdx]) => makeMCQ(sec5, qText, opts, ansIdx));
+  const subB = document.createElement("p");
+  subB.innerHTML = `<strong>B. Answer the following questions:</strong>`;
+  sec5.appendChild(subB);
+  readComp.forEach(([qText, opts, ansIdx]) => makeMCQ(sec5, qText, opts, ansIdx));
+  content.appendChild(sec5);
+
+  // 6. Reorder Sentences
+  const sec6 = document.createElement("div");
+  sec6.className = "section-box";
+  sec6.innerHTML = `<div class="section-title">🧩 6. Reorder the words and choose the punctuation mark</div>`;
+  makeReorder(sec6, reorderList, false);
+  content.appendChild(sec6);
+
+  // 7. Punctuate
+  const sec7 = document.createElement("div");
+  sec7.className = "section-box";
+  sec7.innerHTML = `<div class="section-title">✏️ 7. Punctuate the following</div>`;
+  punctList.forEach(([rawSent, opts, ansIdx], i) => {
+    makeMCQ(sec7, `${i + 1}. "${rawSent}"`, opts, ansIdx);
+  });
+  content.appendChild(sec7);
+
+  // 8. Paragraph Builder
+  const [paraTitle, guideWords, paraSentences] = paraData;
+  const sec8 = document.createElement("div");
+  sec8.className = "section-box";
+  sec8.innerHTML = `
+    <div class="section-title">✍️ 8. Write a paragraph: "${paraTitle}"</div><br>
+    <div class="word-bank">Guiding words: ${guideWords}</div>
+    <p><strong>اضغطي على الجمل بالترتيب لتكوين الفقرة:</strong></p>
+  `;
+  const paraPool = document.createElement("div");
+  paraPool.className = "options";
+  const paraResult = document.createElement("div");
+  paraResult.className = "para-box";
+  paraResult.textContent = "الفقرة ستظهر هنا...";
+  let built = [];
+  const shuffled = [...paraSentences].sort(() => Math.random() - 0.5);
+  shuffled.forEach(sent => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = sent;
+    b.onclick = () => {
+      b.disabled = true;
+      b.classList.add("correct");
+      built.push(sent);
+      const fullPara = built.join(" ");
+      paraResult.textContent = fullPara;
+      playSound('correct');
+      speakText(sent);
+      if (built.length === 3) {
+        markAnswered(true);
+        const doneMsg = document.createElement("div");
+        doneMsg.className = "feedback";
+        doneMsg.style.color = "#16a34a";
+        doneMsg.textContent = "🌟 أحسنتِ! تم بناء الفقرة الإنشائية بنجاح (+1 درجة)";
+        sec8.appendChild(doneMsg);
+      }
+    };
+    paraPool.appendChild(b);
+  });
+  sec8.appendChild(paraPool);
+  sec8.appendChild(paraResult);
+  content.appendChild(sec8);
+}
+
+initApp();
+</script>
+</body>
+</html>

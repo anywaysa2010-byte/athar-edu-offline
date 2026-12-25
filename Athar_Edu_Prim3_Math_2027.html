@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة أَثَر للتعليم التفاعلي | الرياضيات - الصف الثالث الابتدائي (ترم 1 - 2027)</title>
+<style>
+  :root {
+    --pri: #0f766e; --pri-l: #14b8a6; --pri-d: #115e59;
+    --sec: #f59e0b; --sec-l: #fef3c7;
+    --acc: #2563eb; --acc-l: #dbeafe;
+    --pur: #7c3aed; --pur-l: #ede9fe;
+    --rose: #e11d48; --bg: #fffbeb; --card: #ffffff;
+    --txt: #1e293b; --mut: #64748b; --brd: #cbd5e1;
+    --ok: #16a34a; --no: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--txt); line-height: 1.65; padding-bottom: 50px; }
+
+  header {
+    background: linear-gradient(135deg, #d97706, #f59e0b 50%, #0f766e);
+    color: #fff; padding: 14px 18px; border-bottom: 5px solid #0f766e;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 999;
+  }
+  .h-in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand h1 { font-size: 1.22rem; font-weight: 900; }
+  .slogan { background: rgba(255,255,255,0.22); padding: 2px 11px; border-radius: 99px; font-size: 0.78rem; display: inline-block; margin-top: 2px; }
+
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill { background: #fff; color: var(--txt); padding: 5px 12px; border-radius: 99px; font-weight: 800; font-size: 0.86rem; }
+  .pill span { color: var(--pri); }
+  .snd-btn { background: var(--pri); color: #fff; border: none; padding: 6px 13px; border-radius: 99px; font-weight: 800; cursor: pointer; }
+
+  .wrap { max-width: 1240px; margin: 16px auto; padding: 0 14px; }
+  .hero {
+    background: #fff; border: 2px solid #fde68a; border-radius: 18px; padding: 16px 20px;
+    box-shadow: 0 8px 20px rgba(217,119,6,0.1); display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .hero h2 { color: #92400e; font-size: 1.28rem; }
+  .stu-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fefce8; padding: 8px 12px; border-radius: 12px; border: 1.5px dashed var(--sec); }
+  .stu-box input { padding: 7px 10px; border: 2px solid var(--brd); border-radius: 8px; font-size: 0.9rem; }
+
+  .prog-wrap { background: #e2e8f0; border-radius: 99px; height: 14px; overflow: hidden; margin-bottom: 12px; border: 1px solid #cbd5e1; }
+  .prog-fill { background: linear-gradient(90deg, var(--sec), var(--pri-l)); height: 100%; width: 0%; transition: width 0.4s ease; }
+  .stickers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .stk { background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 5px 12px; font-size: 0.85rem; font-weight: 800; color: #94a3b8; }
+  .stk.on { border-color: var(--sec); background: var(--sec-l); color: #92400e; }
+
+  nav.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .n-btn {
+    flex: 1 1 135px; background: #fff; border: 2px solid var(--brd); color: var(--txt);
+    padding: 11px 10px; border-radius: 13px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+  }
+  .n-btn.active { background: var(--pri); color: #fff; border-color: var(--pri-d); box-shadow: 0 5px 14px rgba(15,118,110,0.25); }
+
+  .sec { display: none; }
+  .sec.active { display: block; }
+  .card { background: var(--card); border-radius: 18px; padding: 18px; margin-bottom: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 22px rgba(0,0,0,0.05); }
+  .c-head { font-size: 1.15rem; font-weight: 900; color: var(--pri-d); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #f1f5f9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
+  .btn { background: var(--pri); color: #fff; border: none; padding: 8px 15px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .btn:hover { opacity: 0.92; }
+  .btn-sec { background: var(--sec); }
+  .btn-acc { background: var(--acc); }
+  .btn-pur { background: var(--pur); }
+  .btn-out { background: #fff; color: var(--pri); border: 2px solid var(--pri); }
+  .btn-out.active { background: var(--pri); color: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+  .sub-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+
+  .v-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .v-title { font-weight: 900; font-size: 1.02rem; color: #92400e; }
+  .v-desc { font-weight: 700; color: var(--txt); font-size: 0.9rem; margin-top: 2px; }
+  .spk { background: #fef3c7; color: #d97706; border: none; width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+
+  .zone { min-height: 58px; background: #fff; border: 2px dashed #94a3b8; border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .zone.drop { border-color: var(--pri); background: #f0fdfa; }
+  .chip { background: #fff; border: 2px solid var(--acc); color: #1e3a8a; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer; user-select: none; }
+  .chip.sel { background: var(--sec); border-color: #b45309; color: #fff; }
+
+  .baskets { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+  .basket { background: #fff; border: 3px solid var(--pri); border-radius: 14px; padding: 12px; min-height: 145px; cursor: pointer; text-align: center; }
+  .b-top { background: var(--pri); color: #fff; padding: 7px; border-radius: 8px; font-weight: 800; margin-bottom: 8px; }
+
+  .q-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 15px; margin-bottom: 13px; }
+  .q-card.ok { border-color: var(--ok); background: #f0fdf4; }
+  .q-card.no { border-color: var(--no); background: #fef2f2; }
+  .q-txt { font-size: 1.06rem; font-weight: 800; color: #0f172a; margin: 7px 0 11px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; padding: 9px 12px; border-radius: 10px; text-align: right; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+  .opt-btn.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: var(--no); color: #7f1d1d; }
+
+  .bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 2px dashed #cbd5e1; }
+  #cert-box { background: #fff; border: 12px double var(--sec); border-radius: 20px; padding: 30px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+  .cert-student { font-size: 1.8rem; color: var(--rose); font-weight: 900; border-bottom: 3px dashed var(--pri); display: inline-block; padding: 4px 25px; margin: 10px 0; }
+  @media print {
+    body * { visibility: hidden; }
+    #cert-box, #cert-box * { visibility: visible; }
+    #cert-box { position: fixed; left: 0; top: 0; width: 100%; }
+  }
+</style>
+</head>
+<body onclick="unlockAudioOnce()">
+
+<header>
+  <div class="h-in">
+    <div class="brand">
+      <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="30" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+        <path d="M16 42C22 38 28 38 32 42C36 38 42 38 48 42V22C42 18 36 18 32 22C28 18 22 18 16 22V42Z" fill="#d97706"/>
+        <path d="M32 22V42" stroke="#fef3c7" stroke-width="2.5"/>
+        <circle cx="32" cy="13" r="4" fill="#0f766e"/>
+      </svg>
+      <div>
+        <h1>مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</h1>
+        <span class="slogan">زكاةُ العِلمِ نَشرُهُ • رسالة علمية مجانية 100% بدون إنترنت</span>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="pill">⭐ النقاط: <span id="hud-pts">0</span></div>
+      <div class="pill">🏆 الإتقان: <span id="hud-pct">0%</span></div>
+      <button class="snd-btn" id="snd-btn" onclick="toggleSnd()">🔊 الصوت: يعمل</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h2>📐 الأداءات والتقييمات التفاعلية — الرياضيات (الصف الثالث الابتدائي • الترم الأول 2027)</h2>
+      <p style="color:var(--mut); font-size:0.9rem;">تغطية كاملة للفصول العشرة (1 – 10): الضرب، الوقت، القسمة، الجمع والطرح، الطول، البيانات، الحساب الذهني، الأعداد الكبيرة.</p>
+    </div>
+    <div class="stu-box">
+      <label style="font-weight:800; color:#92400e;">🎓 اسم البطل/ة:</label>
+      <input type="text" id="stu-inp" placeholder="اكتب اسمك هنا للشهادة..." oninput="saveName(this.value)">
+      <button class="btn btn-sec btn-sm" onclick="goSec(6)">🏅 الشهادة</button>
+    </div>
+  </div>
+
+  <div class="prog-wrap"><div class="prog-fill" id="prog-bar"></div></div>
+
+  <div class="stickers">
+    <div class="stk" id="stk-1">🌟 مستكشف الحساب (10 نقاط)</div>
+    <div class="stk" id="stk-2">📖 قارئ القوانين (5 مفاهيم)</div>
+    <div class="stk" id="stk-3">🧪 عبقري المعمل الرياضي</div>
+    <div class="stk" id="stk-4">🎮 بطل التصنيف والترتيب</div>
+    <div class="stk" id="stk-5">👑 وسام عبقري الرياضيات (100 نقطة)</div>
+  </div>
+
+  <nav class="nav">
+    <button class="n-btn active" onclick="goSec(0)">🗺️ 1. خريطة الفصول (1–10)</button>
+    <button class="n-btn" onclick="goSec(1)">🔊 2. قاموس المفاهيم والقوانين</button>
+    <button class="n-btn" onclick="goSec(2)">🧪 3. معمل المحاكيات الحسابية</button>
+    <button class="n-btn" onclick="goSec(3)">🎮 4. ألعاب التصنيف والترتيب</button>
+    <button class="n-btn" onclick="goSec(4)">📊 5. مسائل كلامية وجداول</button>
+    <button class="n-btn" onclick="goSec(5)">📝 6. بنك الأداءات والتقييمات</button>
+    <button class="n-btn" onclick="goSec(6)">🎓 7. شهادة التفوق</button>
+  </nav>
+
+  <!-- ==================== SECTION 0: CHAPTERS MAP (1-10) ==================== -->
+  <section class="sec active" id="sec-0">
+    <div class="card">
+      <div class="c-head"><span>🗺️ خريطة ملخص الفصول العشرة وقواعد الرياضيات (الفصول 1 – 10)</span></div>
+      <div class="sub-bar" id="chap-btns"></div>
+      <div id="chap-view"></div>
+      <div class="bottom-nav"><span></span><button class="btn btn-sec" onclick="goSec(1)">التالي: قاموس المفاهيم ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: TALKING MATH DICTIONARY ==================== -->
+  <section class="sec" id="sec-1">
+    <div class="card">
+      <div class="c-head"><span>🔊 قاموس المفاهيم والقوانين الرياضية بالصوت</span><span id="dict-badge" style="background:var(--sec); color:#fff; padding:3px 12px; border-radius:99px; font-size:0.84rem;">0</span></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <input type="text" id="dict-q" placeholder="🔍 ابحث عن مفهوم (مثال: المقسوم، الباقي، الساعة، الكيلومتر، مئات الألوف)..." onkeyup="renderDict()" style="flex:1 1 240px; padding:10px; border:2px solid var(--brd); border-radius:10px;">
+        <select id="dict-u" onchange="renderDict()" style="padding:10px; border:2px solid var(--brd); border-radius:10px; font-weight:800;">
+          <option value="all">📚 كل الفصول (1 – 10)</option>
+          <option value="1">الفصل 1: قواعد الضرب</option>
+          <option value="2">الفصل 2: الوقت والمدة</option>
+          <option value="3">الفصل 3: القسمة</option>
+          <option value="4">الفصل 4: الجمع والطرح</option>
+          <option value="5">الفصل 5: الطول والمسافة</option>
+          <option value="6">الفصل 6: تنظيم البيانات</option>
+          <option value="7">الفصل 7: الحساب الذهني</option>
+          <option value="8">الفصل 8: القسمة مع باقٍ</option>
+          <option value="9">الفصل 9: الأعداد الكبيرة</option>
+          <option value="10">الفصل 10: الضرب الرأسي</option>
+        </select>
+      </div>
+      <div class="grid-3" id="dict-grid"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(0)">➡️ السابق: الفصول</button><button class="btn btn-sec" onclick="goSec(2)">التالي: معمل المحاكيات ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: INTERACTIVE MATH SIMULATORS LAB ==================== -->
+  <section class="sec" id="sec-2">
+    <div class="card">
+      <div class="c-head"><span>🧪 معمل المحاكيات والتجارب الحسابية التفاعلية باللمس (6 معامل حية)</span></div>
+      <div class="grid-2">
+        <!-- Lab 1: Interactive Clock Simulator (Chapter 2) -->
+        <div style="background:#eff6ff; border:2px solid #3b82f6; border-radius:16px; padding:16px;">
+          <h3 style="color:#1d4ed8; margin-bottom:6px;">⏰ 1. محاكي الساعة التفاعلي (قبل وبعد - الفصل 2)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">ابدأ من الساعة <strong>8:00</strong> صباحاً وحرك عقرب الدقائق باللمس:</p>
+          <div style="font-size:1.7rem; font-weight:900; color:#1e3a8a; background:#fff; padding:8px 16px; border-radius:12px; display:inline-block; border:2px solid #93c5fd; margin-bottom:8px;" id="clk-display">08:00</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm btn-acc" onclick="moveClock(-45)">⏪ قبل 45 دقيقة</button>
+            <button class="btn btn-sm btn-acc" onclick="moveClock(-15)">◀️ قبل 15 دقيقة</button>
+            <button class="btn btn-sm" onclick="moveClock(15)">▶️ بعد 15 دقيقة</button>
+            <button class="btn btn-sm" onclick="moveClock(45)">⏩ بعد 45 دقيقة</button>
+            <button class="btn btn-sm btn-out" onclick="resetClock()">🔄 8:00</button>
+          </div>
+          <div id="clk-fb" style="font-weight:700; color:#1e40af; font-size:0.88rem;">جرّب تقديم وتأخير الوقت كما في نشاط «قبل وبعد»!</div>
+        </div>
+
+        <!-- Lab 2: Remainder Division Lab (Chapter 8) -->
+        <div style="background:#fefce8; border:2px solid #f59e0b; border-radius:16px; padding:16px;">
+          <h3 style="color:#92400e; margin-bottom:6px;">🍪 2. مختبر القسمة مع باقٍ (الفصل الثامن)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">اختر مسألة توزيع البسكويت أو الشموع وشاهد خارج القسمة والباقي بصرياً:</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm btn-sec" onclick="simRem(14,3,'قطعة بسكويت')">14 ÷ 3</button>
+            <button class="btn btn-sm btn-sec" onclick="simRem(23,5,'شمعة معطرة')">23 ÷ 5</button>
+            <button class="btn btn-sm btn-sec" onclick="simRem(31,5,'كرتونة أدوات')">31 ÷ 5</button>
+            <button class="btn btn-sm btn-sec" onclick="simRem(43,4,'كرة')">43 ÷ 4</button>
+          </div>
+          <div id="rem-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #f59e0b; font-weight:700;">اضغط على مسألة لبدء التوزيع!</div>
+        </div>
+
+        <!-- Lab 3: Length & Distance Map Simulator (Chapter 5) -->
+        <div style="background:#ecfdf5; border:2px solid #10b981; border-radius:16px; padding:16px;">
+          <h3 style="color:#065f46; margin-bottom:6px;">📏 3. مختبر المسافة وأقصر مسافة والتحويل (الفصل 5)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">خريطة البيت والأشجار (الطريق المتعرج: 470 م + 730 م | الطريق المستقيم: 910 م):</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm" onclick="simDist(1)">🛣️ احسب المسافة الكلية</button>
+            <button class="btn btn-sm btn-acc" onclick="simDist(2)">📏 حدد أقصر مسافة</button>
+            <button class="btn btn-sm btn-pur" onclick="simDist(3)">➖ احسب الفرق بالمتر</button>
+          </div>
+          <div id="dist-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #10b981; font-weight:700;">اضغط لاستكشاف الفرق بين المسافة وأقصر مسافة (الخط المستقيم)!</div>
+        </div>
+
+        <!-- Lab 4: Large Numbers Place Value Explorer (Chapter 9) -->
+        <div style="background:#f5f3ff; border:2px solid #8b5cf6; border-radius:16px; padding:16px;">
+          <h3 style="color:#5b21b6; margin-bottom:6px;">🧮 4. مختبر الأعداد الكبيرة والقيمة المكانية (الفصل 9)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">اضغط على أي عدد من الكتاب لتحليله إلى خانات (آحاد حتى مئات الألوف):</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm btn-pur" onclick="simPlace(527369)">527,369</button>
+            <button class="btn btn-sm btn-pur" onclick="simPlace(340256)">340,256</button>
+            <button class="btn btn-sm btn-pur" onclick="simPlace(203000)">203,000</button>
+            <button class="btn btn-sm btn-pur" onclick="simPlace(570600)">570,600</button>
+          </div>
+          <div id="place-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #8b5cf6; font-weight:700;">اختر عدداً لعرض خاناته وصيغته اللفظية!</div>
+        </div>
+
+        <!-- Lab 5: Interactive Bar Chart & Tally Marks (Chapter 6) -->
+        <div style="background:#fff1f2; border:2px solid #f43f5e; border-radius:16px; padding:16px;">
+          <h3 style="color:#be123c; margin-bottom:6px;">📊 5. معمل علامات العد والأعمدة البيانية (الفصل 6)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">استطلاع الرياضة المفضلة: السباحة (9) • الركض (8) • السلة (5) • تنس الطاولة (2):</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm" style="background:#e11d48;" onclick="simChart('total')">➕ إجمالي التلاميذ</button>
+            <button class="btn btn-sm" style="background:#be123c;" onclick="simChart('diff')">➖ الفرق (السباحة والركض)</button>
+            <button class="btn btn-sm" style="background:#9f1239;" onclick="simChart('tally')">|||| علامات العد للعدد 14</button>
+          </div>
+          <div id="chart-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #f43f5e; font-weight:700;">اضغط لتحليل بيانات الرسم البياني!</div>
+        </div>
+
+        <!-- Lab 6: Dart Game & League Points Simulator (Chapter 1) -->
+        <div style="background:#f0fdfa; border:2px solid #14b8a6; border-radius:16px; padding:16px;">
+          <h3 style="color:#115e59; margin-bottom:6px;">🎯 6. محاكي لعبة السهام والدوري (الضرب في 10 و 0)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">سجلت سلمى: 5 أسهم في (10 نقاط) + 0 سهم في (8 نقاط) + 2 سهم في (4 نقاط) + 3 أسهم في (0 نقطة):</p>
+          <button class="btn btn-sm" onclick="simDarts()">🎯 احسب مجموع نقاط سلمى</button>
+          <div id="dart-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #14b8a6; font-weight:700; margin-top:8px;">اضغط لحساب كل منطقة بالضرب ثم الجمع!</div>
+        </div>
+      </div>
+
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(1)">➡️ السابق: القاموس</button><button class="btn btn-sec" onclick="goSec(3)">التالي: ألعاب التصنيف والترتيب ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: TOUCH GAMES ==================== -->
+  <section class="sec" id="sec-3">
+    <div class="card">
+      <div class="c-head">
+        <span>🧺 1. لعبة سلال التصنيف الذكية باللمس (Touch Classification Baskets)</span>
+        <div>
+          <button class="btn btn-sm btn-out active" onclick="loadBasket(0,this)">جولة 1: وحدات القياس (كم / م / سم)</button>
+          <button class="btn btn-sm btn-out" onclick="loadBasket(1,this)">جولة 2: وحدات الزمن (ثانية / دقيقة / ساعة)</button>
+          <button class="btn btn-sm btn-out" onclick="loadBasket(2,this)">جولة 3: الضرب في 0 وفي 10</button>
+        </div>
+      </div>
+      <p style="font-size:0.88rem; color:var(--mut); margin-bottom:8px;">اضغط على البطاقة من الأعلى لتحديدها (ستتلون بالذهبي)، ثم اضغط على السلة المناسبة لها:</p>
+      <div class="zone" id="bsk-pool"></div>
+      <div class="baskets" id="bsk-grid"></div>
+      <div id="bsk-fb" style="margin-top:8px; font-weight:800;"></div>
+    </div>
+
+    <div class="card">
+      <div class="c-head">
+        <span>🔢 2. لعبة ترتيب الأعداد والخطوات باللمس</span>
+        <div>
+          <button class="btn btn-sm btn-sec" onclick="loadOrder(0)">ترتيب الأعداد الكبيرة من الأصغر للأكبر</button>
+          <button class="btn btn-sm btn-sec" onclick="loadOrder(1)">خطوات التحقق من القسمة مع باقٍ</button>
+        </div>
+      </div>
+      <div class="zone drop" id="ord-sel" style="flex-direction:column; align-items:stretch;"></div>
+      <div class="zone" id="ord-pool" style="flex-direction:column; align-items:stretch;"></div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn" onclick="checkOrder()">✅ تحقق من الترتيب</button>
+        <button class="btn btn-out" onclick="loadOrder(curOrd)">🔄 إعادة</button>
+      </div>
+      <div id="ord-fb" style="margin-top:8px; font-weight:800;"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(2)">➡️ السابق: المعمل</button><button class="btn btn-sec" onclick="goSec(4)">التالي: المسائل الكلامية ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: WORD PROBLEMS & TABLES ==================== -->
+  <section class="sec" id="sec-4">
+    <div class="card">
+      <div class="c-head"><span>📊 المسائل الكلامية المحلولة خطوة بخطوة من كتاب الأداءات (الفصول 1 – 10)</span></div>
+      <div id="wp-view"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(3)">➡️ السابق: الألعاب</button><button class="btn btn-sec" onclick="goSec(5)">التالي: بنك الأداءات والتقييمات ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: COMPREHENSIVE QUIZ BANK ==================== -->
+  <section class="sec" id="sec-5">
+    <div class="card">
+      <div class="c-head"><span>📝 بنك أسئلة الأداءات المنزلية والتقييمات الأسبوعية والشهور (شامل 100%)</span><span id="q-stat" style="background:var(--pur-l); color:var(--pur); padding:4px 12px; border-radius:99px; font-size:0.86rem;">0 / 0</span></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <select id="q-src" onchange="renderQuiz(false)" style="flex:1 1 250px; padding:9px 12px; border:2px solid var(--pri); border-radius:10px; font-weight:800;">
+          <option value="all">🌟 جميع أسئلة الكتاب والتقييمات الأسبوعية وتدريبات الشهور</option>
+          <option value="C1_2">الفصل 1 و 2: قواعد الضرب والوقت والمدة</option>
+          <option value="C3_4">الفصل 3 و 4: القسمة والجمع والطرح</option>
+          <option value="C5_6">الفصل 5 و 6: الطول والمسافة وتنظيم البيانات</option>
+          <option value="C7_8">الفصل 7 و 8: الحساب الذهني والقسمة مع باقٍ</option>
+          <option value="C9_10">الفصل 9 و 10: الأعداد الكبيرة والضرب الرأسي</option>
+          <option value="TF">أسئلة الصواب والخطأ واكتشف الخطأ (True / False)</option>
+        </select>
+        <button class="btn btn-sec" onclick="shuffleQuiz()">🔀 خلط الأسئلة والاختيارات</button>
+        <button class="btn btn-out" onclick="resetQuiz()">🗑️ تصفير الإجابات</button>
+      </div>
+      <div id="q-box"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(4)">➡️ السابق: المسائل الكلامية</button><button class="btn btn-sec" onclick="goSec(6)">التالي: شهادة التفوق ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: PRINTABLE CERTIFICATE ==================== -->
+  <section class="sec" id="sec-6">
+    <div class="card" style="text-align:center;">
+      <button class="btn btn-sec" style="margin-bottom:16px;" onclick="window.print()">🖨️ طباعة شهادة التفوق أو حفظها PDF</button>
+      <div id="cert-box">
+        <svg width="66" height="66" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="#d97706" stroke="#0f766e" stroke-width="3"/>
+          <path d="M16 42C22 38 28 38 32 42C36 38 42 38 48 42V22C42 18 36 18 32 22C28 18 22 18 16 22V42Z" fill="#fff"/>
+          <path d="M32 22V42" stroke="#d97706" stroke-width="2.5"/>
+          <circle cx="32" cy="13" r="4" fill="#0f766e"/>
+        </svg>
+        <div style="color:var(--pri); font-weight:900; font-size:1.1rem; margin-top:6px;">مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</div>
+        <div style="color:#b45309; font-size:0.84rem; font-weight:700;">زكاةُ العِلمِ نَشرُهُ • رسالة علمية مجانية 100% بدون إنترنت</div>
+        <h2 style="font-size:1.85rem; color:#92400e; margin:10px 0;">🏅 شَهَادَةُ تَفَوُّقٍ وَإِتْقَانٍ 🏅</h2>
+        <p>تمنح مؤسسة <strong>«أَثَر للتعليم التفاعلي»</strong> هذه الشهادة إلى الطالب/ة المتميز/ة:</p>
+        <div class="cert-student" id="cert-stu">بطل/ة الصف الثالث الابتدائي المتميز</div>
+        <p style="max-width:600px; margin:8px auto;">لاجتيازه بنجاح برنامج <strong>الأداءات والتقييمات التفاعلية في الرياضيات (الصف الثالث الابتدائي — الترم الأول 2027)</strong>.</p>
+        <div style="display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin:16px 0;">
+          <div style="background:#f0fdfa; border:2px solid var(--pri); padding:8px 16px; border-radius:10px;">النقاط: <strong id="cert-pts">0</strong></div>
+          <div style="background:#fef3c7; border:2px solid var(--sec); padding:8px 16px; border-radius:10px;">الإتقان: <strong id="cert-pct">0%</strong></div>
+          <div style="background:#eff6ff; border:2px solid var(--acc); padding:8px 16px; border-radius:10px;">التقدير: <strong id="cert-grd">ممتاز</strong></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:20px; padding-top:12px; border-top:1px solid #cbd5e1; font-size:0.88rem;">
+          <div>📅 التاريخ: <span id="cert-dt"></span></div>
+          <div>✍️ التوقيع: <strong>مؤسسة أَثَر للتعليم التفاعلي</strong></div>
+        </div>
+      </div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(5)">➡️ السابق: بنك التقييمات</button><button class="btn" onclick="goSec(0)">🏠 العودة للبداية</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+
+var APP = { pts: 0, snd: true, unlocked: false, name: "", spoken: 0, lab: false, game: false, ans: {} };
+
+function unlockAudioOnce() {
+  if (APP.unlocked) return;
+  APP.unlocked = true;
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) { var c = new Ctx(); c.resume(); }
+  } catch (e) {}
+}
+
+function loadApp() {
+  try {
+    var raw = localStorage.getItem("athar_prim3_math_2027");
+    if (raw) {
+      var d = JSON.parse(raw);
+      for (var k in d) { APP[k] = d[k]; }
+    }
+  } catch (e) {}
+  var inp = document.getElementById("stu-inp");
+  if (inp) inp.value = APP.name || "";
+  updateHUD();
+}
+
+function saveApp() {
+  try { localStorage.setItem("athar_prim3_math_2027", JSON.stringify(APP)); } catch (e) {}
+  updateHUD();
+}
+
+function saveName(v) { APP.name = v.trim(); saveApp(); }
+
+function toggleSnd() {
+  APP.snd = !APP.snd;
+  document.getElementById("snd-btn").textContent = APP.snd ? "🔊 الصوت: يعمل" : "🔇 الصوت: مكتوم";
+  saveApp();
+}
+
+function playFx(type) {
+  if (!APP.snd) return;
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    var ctx = new Ctx();
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.connect(g); g.connect(ctx.destination);
+    osc.frequency.value = type === "ok" ? 660 : (type === "no" ? 210 : 440);
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+    osc.start(); osc.stop(ctx.currentTime + 0.21);
+  } catch (e) {}
+}
+
+function sayAr(txt) {
+  if (!APP.snd) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = "ar-EG";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+    APP.spoken = (APP.spoken || 0) + 1;
+    saveApp();
+  } catch (e) {}
+}
+
+function updateHUD() {
+  document.getElementById("hud-pts").textContent = APP.pts;
+  var total = (typeof QUIZ_DATA !== "undefined" && QUIZ_DATA.length) ? QUIZ_DATA.length : 1;
+  var done = Object.keys(APP.ans).length;
+  var pct = Math.min(100, Math.round((done / total) * 100));
+  document.getElementById("hud-pct").textContent = pct + "%";
+  document.getElementById("prog-bar").style.width = pct + "%";
+
+  if (APP.pts >= 10) document.getElementById("stk-1").classList.add("on");
+  if (APP.spoken >= 5) document.getElementById("stk-2").classList.add("on");
+  if (APP.lab) document.getElementById("stk-3").classList.add("on");
+  if (APP.game) document.getElementById("stk-4").classList.add("on");
+  if (APP.pts >= 100) document.getElementById("stk-5").classList.add("on");
+
+  document.getElementById("cert-stu").textContent = APP.name || "بطل/ة الصف الثالث الابتدائي المتميز";
+  document.getElementById("cert-pts").textContent = APP.pts + " نقطة";
+  document.getElementById("cert-pct").textContent = pct + "%";
+  document.getElementById("cert-grd").textContent = APP.pts >= 120 ? "عبقري الرياضيات بامتياز" : (APP.pts >= 60 ? "متفوق جداً" : "بطل مجتهد");
+  document.getElementById("cert-dt").textContent = new Date().toLocaleDateString("ar-EG");
+}
+
+function goSec(idx) {
+  playFx("clk");
+  var secs = document.querySelectorAll(".sec");
+  var btns = document.querySelectorAll(".n-btn");
+  for (var i = 0; i < secs.length; i++) {
+    secs[i].classList.remove("active");
+    btns[i].classList.remove("active");
+  }
+  secs[idx].classList.add("active");
+  btns[idx].classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+/* ==================== ALL 10 CHAPTERS SUMMARY & RULES ==================== */
+var CHAPTERS = {
+  1: {
+    t: "الفصل الأول: قواعد الضرب (خواص الضرب، الضرب في 10 و 0، إيجاد العدد المجهول)",
+    pts: [
+      "الدرس 1 (خواص الضرب - يقل أم يزيد): عند زيادة المضروب فيه بمقدار 1، يزيد الناتج بمقدار المضروب (مثال: 4 × 7 تزيد عن 4 × 6 بمقدار 4). وعند نقصه بمقدار 1، يقل الناتج بمقدار المضروب (مثال: 4 × 5 تقل عن 4 × 6 بمقدار 4).",
+      "الدرس 2 (خاصية التوزيع - مكونات المضروب والمضروب فيه): يمكن تقسيم أحد العددين إلى مجموع عددين لتسهيل الضرب، مثل: 7 × 6 = (7 × 4) + (7 × 2) = 28 + 14 = 42.",
+      "الدرس 3 و 4 (الضرب في 10 وفي 0): أي عدد يُضرب في 0 يساوي 0 دائماً (6 × 0 = 0). وعند ضرب أي عدد في 10 نضع صفراً على يمين العدد (6 × 10 = 60).",
+      "الدرس 5 (إيجاد العدد المجهول): لإيجاد العدد المجهول في جملة الضرب (مثل 3 × ؟ = 24)، نبحث عن العدد الذي إذا ضُرب في 3 يعطي 24 وهو 8."
+    ],
+    rule: "المضروب × المضروب فيه = حاصل الضرب  |  أي عدد × 0 = 0  |  أي عدد × 10 = نضع 0 على يمين العدد"
+  },
+  2: {
+    t: "الفصل الثاني: الوقت والمدة (إيجاد الوقت قبل وبعد، المدة الزمنية، وحدات زمنية أقصر)",
+    pts: [
+      "الدرس 1 (إيجاد الوقت قبل وبعد): نستخدم خط الأعداد أو الساعة لحساب الوقت. مثلاً: الساعة 3:20 قبل 45 دقيقة تكون 2:35 (أو 2:45 حسب النشاط)، وبعد 45 دقيقة تكون 4:05.",
+      "الدرس 2 (المدة الزمنية): لحساب المدة بين وقتين مثل 2:50 مساءً و 3:15 مساءً: من 2:50 إلى 3:00 (10 دقائق) + 15 دقيقة = 25 دقيقة.",
+      "الدرس 3 (وحدات زمنية أقصر): 1 ساعة = 60 دقيقة، و 1 دقيقة = 60 ثانية. مثال: 75 ثانية = 1 دقيقة و 15 ثانية. و 105 دقيقة = 1 ساعة و 45 دقيقة."
+    ],
+    rule: "1 ساعة = 60 دقيقة  |  1 دقيقة = 60 ثانية  |  نصف ساعة = 30 دقيقة  |  ربع ساعة = 15 دقيقة"
+  },
+  3: {
+    t: "الفصل الثالث: القسمة (التوزيع والقسمة، حالات استخدام القسمة، كم ضعف؟)",
+    pts: [
+      "الدرس 1 و 2 (القسمة والتوزيع بالتساوي): تتكون جملة القسمة من: المقسوم ÷ المقسوم عليه = خارج القسمة (مثال: 48 ÷ 8 = 6 قطع حلوى).",
+      "الدرس 3 (حالات استخدام القسمة): تُستخدم القسمة عند توزيع أشياء بالتساوي على مجموعات أو أشخاص (مثل: 18 برتقالة ÷ 9 تلاميذ = 2 برتقالة لكل تلميذ).",
+      "الدرس 4 (القسمة للمقارنة - كم ضعف؟): لمعرفة كم ضعفاً يساوي عدد بالنسبة لعدد آخر نقسم الكبير على الصغير: 42 جنيه ÷ 7 جنيهات = 6 أضعاف."
+    ],
+    rule: "المقسوم ÷ المقسوم عليه = خارج القسمة  |  كم ضعف = العدد الأكبر ÷ العدد الأصغر"
+  },
+  4: {
+    t: "الفصل الرابع: الجمع والطرح للأعداد المكونة من 3 و 4 أرقام",
+    pts: [
+      "الدرس 1 (تكوين الأعداد والجمع الرأسي): من الأرقام (9، 5، 6) أكبر عدد هو 965 وأصغر عدد هو 569، ومجموعهما 965 + 569 = 1534.",
+      "الدرس 2 و 3 (الطرح الرأسي واكتشف الخطأ): عند الطرح الرأسي نبدأ من خانة الآحاد ونعيد التسمية (الاستلاف) عند الحاجة. احذر أن تطرح الرقم الأصغر من الأكبر دون استلاف كما أخطأت يارا في 402 - 275 = 127!",
+      "الدرس 4 (مسائل كلامية): كلمات تدل على الجمع (مجموع، إجمالي، معاً)، وكلمات تدل على الطرح (الفرق بين، كم تبقى)."
+    ],
+    rule: "نرتب الآحاد تحت الآحاد، والعشرات تحت العشرات، والمئات تحت المئات، والألوف تحت الألوف"
+  },
+  5: {
+    t: "الفصل الخامس: الطول (وحدات الطول الأكبر، المسافة وأقصر مسافة)",
+    pts: [
+      "الدرس 1 (وحدات الطول): الكيلومتر (كم) لقياس المسافات الطويلة بين المدن (1 كم = 1000 متر). والمتر (م) لقياس طول الباب أو السبورة (1 م = 100 سم). والسنتيمتر (سم) لقياس طول المسطرة أو القلم.",
+      "الدرس 2 (المسافة وأقصر مسافة): المسافة هي طول المسار الفعلي الذي نسلكه، أما أقصر مسافة بين نقطتين فهي دائماً «الخط المستقيم» الواصل بينهما."
+    ],
+    rule: "1 كيلومتر (كم) = 1000 متر (م)  |  1 متر (م) = 100 سنتيمتر (سم)  |  أقصر مسافة = الخط المستقيم"
+  },
+  6: {
+    t: "الفصل السادس: تنظيم البيانات (علامات العد، قراءة ورسم الأعمدة البيانية، الجداول)",
+    pts: [
+      "الدرس 1 (علامات العد Tally Marks): كل 4 شرطات رأسية تقطعها شرطة مائلة تُكوّن حزمة من (5). مثلاً: حزمتان وشرطتان = 5 + 5 + 2 = 12.",
+      "الدرس 2 و 3 (قراءة ورسم الأعمدة البيانية): يجب كتابة عنوان للرسم البياني، وتحديد الوحدة، وقيمة كل علامة على المقياس (مثلاً: القفز بمقدار 1 أو 2).",
+      "الدرس 4 (تنظيم البيانات في جداول): نجمع الصفوف والأعمدة للتأكد من صحة الإجمالي الكلي."
+    ],
+    rule: "كل حزمة من علامات العد = 5  |  الفرق بين عمودين = القيمة الكبرى - القيمة الصغرى"
+  },
+  7: {
+    t: "الفصل السابع: الحساب الذهني للجمع والطرح بدون ورقة وقلم",
+    pts: [
+      "الدرس 1 (الحساب الذهني للجمع): نحلل العدد الثاني إلى عشرات وآحاد، ثم نجمع العشرات أولاً ثم الآحاد. مثال: 45 + 24 ← 45 + 20 = 65 ثم 65 + 4 = 69.",
+      "الدرس 2 (الحساب الذهني للطرح): نطرح العشرات أولاً ثم نطرح الآحاد. مثال: 49 - 23 ← 49 - 20 = 29 ثم 29 - 3 = 26."
+    ],
+    rule: "في الحساب الذهني: اجمع أو اطرح العشرات أولاً لتصل لرقم سهل، ثم أضف أو اطرح الآحاد"
+  },
+  8: {
+    t: "الفصل الثامن: القسمة مع باقٍ والتحقق من الإجابة",
+    pts: [
+      "الدرس 1 (القسمة مع باقٍ): عندما لا يقبل المقسوم القسمة بالتساوي على المقسوم عليه يتبقى «باقٍ». مثال: 14 ÷ 3 = 4 والباقي 2 (لأن 3 × 4 = 12 ويتبقى 2).",
+      "الدرس 2 (التحقق من صحة الإجابة): الباقي يجب أن يكون دائماً أصغر من المقسوم عليه! وللتحقق نضرب: (المقسوم عليه × خارج القسمة) + الباقي = المقسوم.",
+      "الدرس 3 و 4 (تطبيقات القسمة مع الباقي): عند قسمة أي عدد على 1 يكون الناتج نفس العدد والباقي صفر."
+    ],
+    rule: "المقسوم = (المقسوم عليه × خارج القسمة) + الباقي  |  الباقي دائماً أصغر من المقسوم عليه"
+  },
+  9: {
+    t: "الفصل التاسع: الأعداد الأكبر من 10,000 حتى مئات الألوف",
+    pts: [
+      "الدرس 1 (كتابة الأعداد الكبيرة): الخانات بالترتيب من اليمين: آحاد، عشرات، مئات، ألوف، عشرات الألوف، مئات الألوف. مثال: 570,600 تُقرأ: خمسمائة وسبعون ألفاً وستمائة.",
+      "الدرس 2 و 3 (خط الأعداد ومقارنة الأعداد الكبيرة): للمقارنة بين عددين نعدّ أرقام كل عدد أولاً، وإذا تساوت نبدأ المقارنة من أقصى اليسار (خانة مئات الألوف).",
+      "الدرس 4 (الضرب في 10 و 100 والقسمة عليهما): عند الضرب في 100 نضيف صفرين (340 × 100 = 34,000)، وعند القسمة على 100 نحذف صفرين (3600 ÷ 100 = 36)."
+    ],
+    rule: "100,000 = مائة ألف (أصغر عدد مكون من 6 أرقام)  |  عند القسمة على 10 نحذف صفراً، وعلى 100 نحذف صفرين"
+  },
+  10: {
+    t: "الفصل العاشر: الضرب الرأسي وخاصية التجميع في الضرب",
+    pts: [
+      "الدرس 1 (الضرب في العشرات والمئات): نضع الأصفار أولاً ثم نضرب الأرقام المتبقية. مثال: 700 × 3 = 2100، و 40 × 100 = 4000.",
+      "الدرس 2 و 3 (الضرب الرأسي لعدد من رقمين أو 3 أرقام في رقم واحد): نضرب الآحاد أولاً ونرفع العشرات فوق الخانة التالية، ولا ننسى جمع الرقم المرفوع بعد الضرب!",
+      "الدرس 4 و 5 (خاصية التجميع في الضرب): تغيير مكان الأقواس عند ضرب ثلاثة أعداد لا يغير ناتج الضرب: (30 × 5) × 4 = 30 × (5 × 4) = 600."
+    ],
+    rule: "خاصية التجميع: (أ × ب) × ج = أ × (ب × ج)  |  تغيير مكان الأقواس لا يغير ناتج الضرب"
+  }
+};
+
+function buildChapButtons() {
+  var h = "";
+  for (var i = 1; i <= 10; i++) {
+    h += '<button class="btn btn-sm btn-out' + (i === 1 ? ' active' : '') + '" onclick="renderChap(' + i + ',this)">الفصل ' + i + '</button>';
+  }
+  document.getElementById("chap-btns").innerHTML = h;
+}
+
+function renderChap(n, btn) {
+  if (btn) {
+    var all = document.querySelectorAll("#chap-btns .btn");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+  }
+  var c = CHAPTERS[n];
+  var html = '<div style="background:#fffbeb; padding:15px; border-radius:14px; border:2px solid #f59e0b; margin-bottom:12px;">';
+  html += '<h3 style="color:#92400e; margin-bottom:8px;">📘 ' + c.t + '</h3><ul style="padding-right:18px;">';
+  for (var j = 0; j < c.pts.length; j++) html += '<li style="margin-bottom:7px;">' + c.pts[j] + '</li>';
+  html += '</ul></div>';
+  html += '<div style="background:#f0fdfa; border-right:5px solid #0f766e; padding:14px; border-radius:12px;">';
+  html += '<strong style="color:#115e59;">📐 القانون الذهبي للفصل:</strong><div style="font-weight:900; color:#0f766e; margin-top:4px;">' + c.rule + '</div>';
+  html += '<button class="btn btn-sm btn-out" style="margin-top:8px;" onclick="sayAr(\'' + c.rule.replace(/\|/g, "،") + '\')">🔊 استمع للقاعدة</button></div>';
+  document.getElementById("chap-view").innerHTML = html;
+}
+
+/* ==================== TALKING MATH DICTIONARY ==================== */
+var DICT = [
+  { u: "1", t: "المضروب والمضروب فيه", d: "العددان اللذان نضربهما معاً للحصول على حاصل الضرب." },
+  { u: "1", t: "خاصية التوزيع في الضرب", d: "تقسيم أحد العددين إلى مكوناته لتسهيل الضرب: 7 × 6 = (7 × 4) + (7 × 2)." },
+  { u: "1", t: "خاصية الضرب في صفر", d: "حاصل ضرب أي عدد في صفر يساوي صفراً دائماً." },
+  { u: "2", t: "المدة الزمنية", d: "الفترة المحصورة بين وقت البداية ووقت النهاية وتُقاس بالساعات والدقائق." },
+  { u: "2", t: "الساعة والدقيقة والثانية", d: "1 ساعة = 60 دقيقة، و 1 دقيقة = 60 ثانية." },
+  { u: "3", t: "المقسوم والمقسوم عليه", d: "المقسوم هو العدد الكبير الذي نوزعه، والمقسوم عليه هو عدد المجموعات." },
+  { u: "3", t: "القسمة للمقارنة (كم ضعف؟)", d: "قسمة الكمية الكبرى على الكمية الصغرى لمعرفة عدد الأضعاف." },
+  { u: "4", t: "إعادة التسمية (الاستلاف)", d: "أخذ 1 من الخانة المجاورة بقيمة 10 عند الطرح عندما يكون الرقم العلوي أصغر." },
+  { u: "5", t: "الكيلومتر (كم)", d: "وحدة قياس المسافات الطويلة بين المدن ويساوي 1000 متر." },
+  { u: "5", t: "أقصر مسافة", d: "هي الخط المستقيم الواصل مباشرة بين نقطتين." },
+  { u: "6", t: "علامات العد (Tally Marks)", d: "طريقة لتسجيل البيانات حيث تمثل كل 4 خطوط وخط مائل العدد 5." },
+  { u: "7", t: "الحساب الذهني", d: "إجراء الجمع أو الطرح في العقل بتحليل الأعداد إلى عشرات وآحاد بدون ورقة وقلم." },
+  { u: "8", t: "باقي القسمة (Remainder)", d: "العدد المتبقي بعد التوزيع بالتساوي ويكون دائماً أصغر من المقسوم عليه." },
+  { u: "9", t: "خانة مئات الألوف", d: "الخانة السادسة من اليمين وقيمة الرقم 1 فيها تساوي 100,000." },
+  { u: "10", t: "خاصية التجميع في الضرب", d: "تجميع أي عددين بين قوسين عند ضرب 3 أعداد لا يغير الناتج النهائي." }
+];
+
+function renderDict() {
+  var q = document.getElementById("dict-q").value.trim();
+  var u = document.getElementById("dict-u").value;
+  var out = [];
+  for (var i = 0; i < DICT.length; i++) {
+    if ((u === "all" || DICT[i].u === u) && (!q || DICT[i].t.indexOf(q) !== -1 || DICT[i].d.indexOf(q) !== -1)) {
+      out.push(DICT[i]);
+    }
+  }
+  document.getElementById("dict-badge").textContent = out.length + " مفهوم";
+  var html = "";
+  for (var j = 0; j < out.length; j++) {
+    html += '<div class="v-card"><div><div class="v-title">' + out[j].t + ' <span style="font-size:0.75rem; color:#64748b;">(فصل ' + out[j].u + ')</span></div>';
+    html += '<div class="v-desc">' + out[j].d + '</div></div>';
+    html += '<button class="spk" onclick="sayAr(\'' + out[j].t + ': ' + out[j].d + '\')">🔊</button></div>';
+  }
+  document.getElementById("dict-grid").innerHTML = html;
+}
+/* ==================== 6 INTERACTIVE MATH SIMULATORS ==================== */
+var clkMins = 480; // 8:00 AM
+function formatTime(m) {
+  while (m < 0) m += 720;
+  var hh = Math.floor(m / 60) % 12;
+  if (hh === 0) hh = 12;
+  var mm = m % 60;
+  return (hh < 10 ? "0" + hh : hh) + ":" + (mm < 10 ? "0" + mm : mm);
+}
+function moveClock(delta) {
+  APP.lab = true;
+  playFx("ok");
+  clkMins += delta;
+  var tStr = formatTime(clkMins);
+  document.getElementById("clk-display").textContent = tStr;
+  document.getElementById("clk-fb").textContent = (delta > 0 ? "⏩ بعد " + delta + " دقيقة" : "⏪ قبل " + Math.abs(delta) + " دقيقة") + " أصبحت الساعة: " + tStr + " (+3 نقاط)";
+  APP.pts += 3; saveApp();
+}
+function resetClock() {
+  clkMins = 480;
+  document.getElementById("clk-display").textContent = "08:00";
+  document.getElementById("clk-fb").textContent = "تمت إعادة الساعة إلى 08:00 صباحاً.";
+}
+
+function simRem(dividend, divisor, itemName) {
+  APP.lab = true;
+  playFx("ok");
+  var q = Math.floor(dividend / divisor);
+  var r = dividend % divisor;
+  var html = "📦 توزيع <strong>" + dividend + " " + itemName + "</strong> على <strong>" + divisor + " مجموعات</strong>:<br>";
+  html += "✅ خارج القسمة = <strong>" + q + "</strong> لكل مجموعة، و <strong>الباقي = " + r + "</strong> (لأن " + divisor + " × " + q + " + " + r + " = " + dividend + ")! (+5 نقاط)";
+  document.getElementById("rem-out").innerHTML = html;
+  APP.pts += 5; saveApp();
+}
+
+function simDist(mode) {
+  APP.lab = true;
+  playFx("ok");
+  var out = document.getElementById("dist-out");
+  if (mode === 1) {
+    out.innerHTML = "🛣️ <strong>المسافة الكلية (الطريق المتعرج):</strong> 470 م + 730 م = <strong>1200 متر</strong> (1 كم و 200 م).";
+  } else if (mode === 2) {
+    out.innerHTML = "📏 <strong>أقصر مسافة (الخط المستقيم):</strong> <strong>910 متر</strong> مباشرة من البيت للأشجار.";
+  } else {
+    APP.pts += 5;
+    out.innerHTML = "➖ <strong>الفرق بين المسافة وأقصر مسافة:</strong> 1200 م - 910 م = <strong>290 متراً</strong>! (+5 نقاط)";
+  }
+  saveApp();
+}
+
+function simPlace(num) {
+  APP.lab = true;
+  playFx("ok");
+  var str = String(num);
+  while (str.length < 6) str = "0" + str;
+  var names = ["مئات الألوف", "عشرات الألوف", "الألوف", "المئات", "العشرات", "الآحاد"];
+  var html = "🔢 تحليل العدد <strong>" + num.toLocaleString() + "</strong>:<br>";
+  for (var i = 0; i < 6; i++) {
+    html += "<span style='display:inline-block; background:#ede9fe; border:1px solid #8b5cf6; padding:3px 8px; border-radius:6px; margin:2px;'>" + names[i] + ": <strong>" + str[i] + "</strong></span> ";
+  }
+  document.getElementById("place-out").innerHTML = html + "<br>✅ أحسنت يا بطل القيمة المكانية! (+3 نقاط)";
+  APP.pts += 3; saveApp();
+}
+
+function simChart(mode) {
+  APP.lab = true;
+  playFx("ok");
+  var out = document.getElementById("chart-out");
+  if (mode === "total") {
+    out.innerHTML = "➕ <strong>إجمالي التلاميذ في الاستطلاع:</strong> 9 + 8 + 5 + 2 = <strong>24 تلميذاً</strong>.";
+  } else if (mode === "diff") {
+    out.innerHTML = "➖ <strong>الفرق بين السباحة (9) والركض (8):</strong> 9 - 8 = <strong>1 تلميذ واحد</strong>.";
+  } else {
+    APP.pts += 5;
+    out.innerHTML = "|||| <strong>تمثيل العدد 14 بعلامات العد:</strong> حزمتان كاملتان (5 + 5) + 4 شرطات مفردة = 14! (+5 نقاط)";
+  }
+  saveApp();
+}
+
+function simDarts() {
+  APP.lab = true;
+  playFx("ok");
+  APP.pts += 5;
+  document.getElementById("dart-out").innerHTML =
+    "🎯 <strong>تفصيل نقاط سلمى (صفحة 8):</strong><br>" +
+    "• منطقة الـ 10 نقاط: 5 × 10 = <strong>50 نقطة</strong><br>" +
+    "• منطقة الـ 8 نقاط: 0 × 8 = <strong>0 نقطة</strong><br>" +
+    "• منطقة الـ 4 نقاط: 2 × 4 = <strong>8 نقاط</strong><br>" +
+    "• منطقة الصفر: 3 × 0 = <strong>0 نقطة</strong><br>" +
+    "🏆 <strong>المجموع الكلي:</strong> 50 + 0 + 8 + 0 = <strong>58 نقطة</strong>! (+5 نقاط)";
+  saveApp();
+}
+
+/* ==================== TOUCH CLASSIFICATION BASKETS GAME ==================== */
+var BASKETS = [
+  {
+    bs: [{ id: "km", t: "🛣️ الكيلومتر (كم)" }, { id: "m", t: "🚪 المتر (م)" }, { id: "cm", t: "📏 السنتيمتر (سم)" }],
+    it: [
+      { txt: "البعد بين مدينتين", c: "km" }, { txt: "البعد بين بلدين", c: "km" },
+      { txt: "عرض السبورة في الفصل", c: "m" }, { txt: "طول الباب أو ملعب كرة القدم", c: "m" },
+      { txt: "طول المسطرة", c: "cm" }, { txt: "طول القلم الرصاص", c: "cm" }
+    ]
+  },
+  {
+    bs: [{ id: "sec", t: "⏱️ بالثانية" }, { id: "min", t: "⏳ بالدقيقة" }, { id: "hr", t: "🕰️ بالساعة" }],
+    it: [
+      { txt: "الجري لمسافة 50 متر (12)", c: "sec" }, { txt: "العد من 1 إلى 10", c: "sec" },
+      { txt: "شوط مباراة كرة قدم (45)", c: "min" }, { txt: "الذهاب لشراء الإفطار (15)", c: "min" },
+      { txt: "النوم ليلاً (8)", c: "hr" }, { txt: "اليوم الدراسي في المدرسة (6)", c: "hr" }
+    ]
+  },
+  {
+    bs: [{ id: "z", t: "0️⃣ الناتج يساوي صفر" }, { id: "t", t: "🔟 الضرب في 10" }, { id: "h", t: "💯 الضرب في 100" }],
+    it: [
+      { txt: "16 × 0", c: "z" }, { txt: "0 × 15", c: "z" },
+      { txt: "47 × 10 = 470", c: "t" }, { txt: "321 × 10 = 3210", c: "t" },
+      { txt: "40 × 100 = 4000", c: "h" }, { txt: "340 × 100 = 34000", c: "h" }
+    ]
+  }
+];
+var curBsk = 0, bPool = [], selBskItem = null;
+
+function loadBasket(idx, btn) {
+  if (btn) {
+    var all = document.querySelectorAll("#sec-3 .card:first-child .btn-out");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+  }
+  curBsk = idx; selBskItem = null;
+  bPool = [];
+  var src = BASKETS[idx].it;
+  for (var j = 0; j < src.length; j++) bPool.push({ id: j, txt: src[j].txt, c: src[j].c });
+  bPool.sort(function() { return Math.random() - 0.5; });
+  document.getElementById("bsk-fb").textContent = "";
+  drawBasket();
+}
+
+function drawBasket() {
+  var pHtml = "";
+  for (var i = 0; i < bPool.length; i++) {
+    var s = (selBskItem && selBskItem.id === bPool[i].id) ? " sel" : "";
+    pHtml += '<span class="chip' + s + '" onclick="pickBskItem(' + bPool[i].id + ')">' + bPool[i].txt + '</span>';
+  }
+  document.getElementById("bsk-pool").innerHTML = pHtml || '<strong style="color:#16a34a;">🎉 رائع! تم تصنيف جميع البطاقات بنجاح!</strong>';
+
+  var bs = BASKETS[curBsk].bs;
+  var gHtml = "";
+  for (var j = 0; j < bs.length; j++) {
+    gHtml += '<div class="basket" onclick="dropBsk(\'' + bs[j].id + '\')"><div class="b-top">' + bs[j].t + '</div><div id="bcol-' + bs[j].id + '"></div></div>';
+  }
+  document.getElementById("bsk-grid").innerHTML = gHtml;
+}
+
+function pickBskItem(id) {
+  playFx("clk");
+  for (var i = 0; i < bPool.length; i++) { if (bPool[i].id === id) selBskItem = bPool[i]; }
+  drawBasket();
+}
+
+function dropBsk(bid) {
+  var fb = document.getElementById("bsk-fb");
+  if (!selBskItem) { fb.style.color = "#b45309"; fb.textContent = "⚠️ اضغط على بطاقة من الأعلى أولاً لتحديدها!"; return; }
+  if (selBskItem.c === bid) {
+    playFx("ok");
+    var savedTxt = selBskItem.txt;
+    var nextPool = [];
+    for (var i = 0; i < bPool.length; i++) { if (bPool[i].id !== selBskItem.id) nextPool.push(bPool[i]); }
+    bPool = nextPool;
+    selBskItem = null;
+    drawBasket();
+    var col = document.getElementById("bcol-" + bid);
+    if (col) col.innerHTML += '<div style="background:#dcfce7; padding:4px 8px; border-radius:6px; margin-top:4px; font-weight:700;">✅ ' + savedTxt + '</div>';
+    fb.style.color = "#16a34a"; fb.textContent = "✅ تصنيف صحيح! (+5 نقاط)";
+    APP.pts += 5; APP.game = true; saveApp();
+  } else {
+    playFx("no");
+    fb.style.color = "#dc2626"; fb.textContent = "❌ هذه السلة غير مناسبة، جرب سلة أخرى!";
+  }
+}
+
+/* ==================== SEQUENCE ORDERING GAME ==================== */
+var ORDERS = [
+  {
+    steps: [
+      "1. العدد الأصغر: 87,000 (خمسة أرقام فقط)",
+      "2. يليه: 203,000 (مائتان وثلاثة آلاف)",
+      "3. يليه: 280,000 (مائتان وثمانون ألفاً)",
+      "4. يليه: 340,256 (ثلاثمائة وأربعون ألفاً ومائتان وستة وخمسون)",
+      "5. العدد الأكبر: 570,600 (خمسمائة وسبعون ألفاً وستمائة)"
+    ]
+  },
+  {
+    steps: [
+      "1. نحدد المقسوم والمقسوم عليه (مثال: 31 ÷ 5)",
+      "2. نبحث عن أقرب ناتج ضرب أصغر من المقسوم (5 × 6 = 30)",
+      "3. نطرح ناتج الضرب من المقسوم لإيجاد الباقي (31 - 30 = 1)",
+      "4. نتأكد أن الباقي (1) أصغر من المقسوم عليه (5)",
+      "5. نتحقق بالضرب والجمع: (5 × 6) + 1 = 31"
+    ]
+  }
+];
+var curOrd = 0, oPool = [], oSel = [];
+
+function loadOrder(idx) {
+  curOrd = idx; oSel = [];
+  oPool = [];
+  for (var i = 0; i < ORDERS[idx].steps.length; i++) {
+    oPool.push(ORDERS[idx].steps[i].replace(/^\d+\.\s*/, ""));
+  }
+  oPool.sort(function() { return Math.random() - 0.5; });
+  document.getElementById("ord-fb").textContent = "";
+  drawOrder();
+}
+
+function drawOrder() {
+  var sHtml = "", pHtml = "";
+  for (var i = 0; i < oSel.length; i++) {
+    sHtml += '<div class="chip" style="background:#dbeafe;" onclick="unpickOrd(' + i + ')"><strong>' + (i + 1) + '.</strong> ' + oSel[i] + '</div>';
+  }
+  for (var j = 0; j < oPool.length; j++) {
+    pHtml += '<div class="chip" onclick="pickOrd(' + j + ')">' + oPool[j] + '</div>';
+  }
+  document.getElementById("ord-sel").innerHTML = sHtml || '<span style="color:#64748b;">اضغط على الخطوات بالأسفل بالترتيب الصحيح...</span>';
+  document.getElementById("ord-pool").innerHTML = pHtml;
+}
+
+function pickOrd(i) { playFx("clk"); oSel.push(oPool[i]); oPool.splice(i, 1); drawOrder(); }
+function unpickOrd(i) { playFx("clk"); oPool.push(oSel[i]); oSel.splice(i, 1); drawOrder(); }
+
+function checkOrder() {
+  var fb = document.getElementById("ord-fb");
+  var correct = ORDERS[curOrd].steps;
+  if (oSel.length < correct.length) { fb.style.color = "#b45309"; fb.textContent = "⚠️ اختر جميع الخطوات أولاً!"; return; }
+  var ok = true;
+  for (var i = 0; i < correct.length; i++) {
+    if (oSel[i] !== correct[i].replace(/^\d+\.\s*/, "")) ok = false;
+  }
+  if (ok) {
+    playFx("ok");
+    fb.style.color = "#16a34a"; fb.textContent = "🎉 ترتيب ممتاز وصحيح 100%! (+15 نقطة)";
+    APP.pts += 15; APP.game = true; saveApp();
+  } else {
+    playFx("no");
+    fb.style.color = "#dc2626"; fb.textContent = "❌ يوجد خطأ في الترتيب، اضغط على أي خطوة لإعادتها.";
+  }
+}
+
+/* ==================== WORD PROBLEMS SECTION ==================== */
+var WORD_PROBLEMS = [
+  { ch: "الفصل 1", q: "اشترى حازم 4 كراسات سعر الكراسة 10 جنيهات. ما إجمالي المبلغ؟", sol: "4 × 10 = 40 جنيهاً." },
+  { ch: "الفصل 2", q: "ركب أحمد الحافلة لمدة 40 دقيقة والمترو لمدة 45 دقيقة. كم ساعة ودقيقة قضاها في المواصلات؟", sol: "40 + 45 = 85 دقيقة = 1 ساعة و 25 دقيقة." },
+  { ch: "الفصل 3", q: "مع نسرين 48 قطعة حلوى تريد توزيعها بالتساوي على 8 من أصدقائها. فكم قطعة يحصل عليها كل شخص؟", sol: "48 ÷ 8 = 6 قطع من الحلوى." },
+  { ch: "الفصل 3", q: "ادخرت سلمى 42 جنيهاً وادخرت سارة 7 جنيهات. فبكم ضعف تساوي مدخرات سلمى مدخرات سارة؟", sol: "42 ÷ 7 = 6 أضعاف." },
+  { ch: "الفصل 4", q: "تبرع والد سيف بـ 245 كتاباً وتبرع والد هاجر بـ 192 كتاباً. كم عدد الكتب التي تم التبرع بها؟", sol: "245 + 192 = 437 كتاباً." },
+  { ch: "الفصل 4", q: "لدى مزارع 512 شتلة، زرع منها 187 شتلة. كم شتلة بقيت لم تُزرع؟", sol: "512 - 187 = 325 شتلة." },
+  { ch: "الفصل 8", q: "معك 62 وجبة طعام لتوزيعها على المحتاجين. إذا أعطيت كل أسرة 7 وجبات، فكم أسرة تساعد وكم وجبة تتبقى؟", sol: "62 ÷ 7 = 8 أسر، والباقي 6 وجبات." },
+  { ch: "الفصل 10", q: "اشترى رجل باقتين من الزهور، كل باقة بها 6 وردات، سعر الوردة 14 جنيهاً. فكم يدفع الرجل؟", sol: "(2 × 6) × 14 = 12 × 14 = 168 جنيهاً." },
+  { ch: "الفصل 10", q: "يوجد 240 ورقة ملونة في كل رزمة، في كل صندوق 5 رزم. إذا اشتريت صندوقين، ما إجمالي الورق الملون؟", sol: "240 × (5 × 2) = 240 × 10 = 2400 ورقة." }
+];
+
+function renderWordProblems() {
+  var html = '<div class="grid-2">';
+  for (var i = 0; i < WORD_PROBLEMS.length; i++) {
+    html += '<div style="background:#f8fafc; padding:14px; border-radius:12px; border:1.5px solid #cbd5e1;">';
+    html += '<span style="background:#0f766e; color:#fff; padding:2px 9px; border-radius:7px; font-size:0.78rem; font-weight:800;">' + WORD_PROBLEMS[i].ch + '</span>';
+    html += '<div style="font-weight:800; margin:6px 0; color:#0f172a;">' + WORD_PROBLEMS[i].q + '</div>';
+    html += '<div style="background:#dcfce7; color:#14532d; padding:8px 12px; border-radius:8px; font-weight:800;">✅ الحل: ' + WORD_PROBLEMS[i].sol + '</div></div>';
+  }
+  html += '</div>';
+  document.getElementById("wp-view").innerHTML = html;
+}
+
+/* ==================== COMPREHENSIVE MATH QUIZ BANK (PART 1: CHAPTERS 1 TO 5) ==================== */
+var QUIZ_DATA = [
+  // الفصل الأول: قواعد الضرب
+  { id: 1, s: "C1_2", tag: "الفصل 1 • الأداء المنزلي", q: "3 × 5 تزيد عن 3 × 4 بمقدار .........", o: ["3", "4", "5", "1"], a: 0, e: "المضروب هو 3، فعند زيادة المضروب فيه بمقدار 1 يزيد الناتج بمقدار 3." },
+  { id: 2, s: "C1_2", tag: "الفصل 1 • الأداء المنزلي", q: "4 × 7 تقل عن 4 × 8 بمقدار .........", o: ["4", "7", "8", "1"], a: 0, e: "المضروب هو 4، فعند نقص المضروب فيه بمقدار 1 يقل الناتج بمقدار 4." },
+  { id: 3, s: "C1_2", tag: "الفصل 1 • الأداء المنزلي", q: "8 × 8 = 8 × ......... + 8", o: ["7", "8", "9", "6"], a: 0, e: "8 × 8 تزيد عن 8 × 7 بمقدار 8." },
+  { id: 4, s: "C1_2", tag: "الفصل 1 • الأداء المنزلي", q: "7 × 8 = 4 × ......... + 3 × 8", o: ["8", "7", "4", "3"], a: 0, e: "خاصية التوزيع: قسمنا 7 إلى (4 + 3) وكلاهما يُضرب في 8." },
+  { id: 5, s: "C1_2", tag: "الفصل 1 • الضرب في 10 و 0", q: "16 × 0 = .........", o: ["0", "16", "1", "160"], a: 0, e: "أي عدد × 0 = 0 دائماً." },
+  { id: 6, s: "C1_2", tag: "الفصل 1 • الضرب في 10 و 0", q: "4 × 10 = .........", o: ["40", "4", "14", "400"], a: 0, e: "4 × 10 = 40." },
+  { id: 7, s: "C1_2", tag: "الفصل 1 • إيجاد العدد المجهول", q: "3 × ......... = 24", o: ["8", "7", "6", "9"], a: 0, e: "3 × 8 = 24." },
+  { id: 8, s: "C1_2", tag: "الفصل 1 • إيجاد العدد المجهول", q: "7 × ......... = 42", o: ["6", "7", "8", "5"], a: 0, e: "7 × 6 = 42." },
+  { id: 9, s: "C1_2", tag: "الفصل 1 • التقييم الأسبوعي", q: "ما إجمالي عدد النقاط لـ 6 أسهم أصابت منطقة الـ 10 نقاط؟", o: ["60 نقطة", "16 نقطة", "6 نقاط", "10 نقاط"], a: 0, e: "6 × 10 = 60 نقطة." },
+
+  // الفصل الثاني: الوقت والمدة
+  { id: 10, s: "C1_2", tag: "الفصل 2 • الأداء المنزلي", q: "كم ستكون الساعة بعد 30 دقيقة من الساعة 3:10 ؟", o: ["3:40", "2:40", "4:10", "3:30"], a: 0, e: "3:10 + 30 دقيقة = 3:40." },
+  { id: 11, s: "C1_2", tag: "الفصل 2 • الأداء المنزلي", q: "وصل عمر إلى المدرسة الساعة 8:00 صباحاً، واستغرق 15 دقيقة للوصول. متى خرج من المنزل؟", o: ["7:45", "8:15", "7:30", "7:15"], a: 0, e: "قبل 15 دقيقة من الساعة 8:00 هو 7:45." },
+  { id: 12, s: "C1_2", tag: "الفصل 2 • الأداء المنزلي", q: "كم كانت الساعة قبل 20 دقيقة من الساعة 9:15 ؟", o: ["8:55", "9:35", "8:45", "9:05"], a: 0, e: "نرجع 15 دقيقة لنصل 9:00 ثم 5 دقائق لنصل 8:55." },
+  { id: 13, s: "C1_2", tag: "الفصل 2 • المدة الزمنية", q: "المدة الزمنية من 7:40 صباحاً إلى 8:45 صباحاً تساوي .........", o: ["65 دقيقة", "45 دقيقة", "60 دقيقة", "55 دقيقة"], a: 0, e: "من 7:40 إلى 8:40 (60 دقيقة) + 5 دقائق = 65 دقيقة." },
+  { id: 14, s: "C1_2", tag: "الفصل 2 • وحدات زمنية أقصر", q: "75 ثانية = 1 دقيقة و ......... ثانية.", o: ["15", "25", "10", "5"], a: 0, e: "75 - 60 = 15 ثانية." },
+  { id: 15, s: "C1_2", tag: "الفصل 2 • التقييم الأسبوعي", q: "كم دقيقة في 1 ساعة و 25 دقيقة؟", o: ["85 دقيقة", "75 دقيقة", "95 دقيقة", "65 دقيقة"], a: 0, e: "60 + 25 = 85 دقيقة." },
+
+  // الفصل الثالث: القسمة
+  { id: 16, s: "C3_4", tag: "الفصل 3 • الأداء المنزلي", q: "16 ÷ 8 = .........", o: ["2", "4", "8", "3"], a: 0, e: "2 × 8 = 16." },
+  { id: 17, s: "C3_4", tag: "الفصل 3 • الأداء المنزلي", q: "0 ÷ 5 = .........", o: ["0", "5", "1", "10"], a: 0, e: "صفر ÷ أي عدد = صفر." },
+  { id: 18, s: "C3_4", tag: "الفصل 3 • التوزيع والقسمة", q: "مع هيثم شريط طوله 72 سم، يريد تقطيعه إلى 8 قطع متساوية. ما طول كل قطعة؟", o: ["9 سم", "8 سم", "7 سم", "6 سم"], a: 0, e: "72 ÷ 8 = 9 سم." },
+  { id: 19, s: "C3_4", tag: "الفصل 3 • كم ضعف؟", q: "رمى حازم القرص مسافة 48 متراً، ورمى أخوه الصغير 6 أمتار. بكم ضعف يفوق حازم أخاه؟", o: ["8 أضعاف", "6 أضعاف", "7 أضعاف", "9 أضعاف"], a: 0, e: "48 ÷ 6 = 8 أضعاف." },
+  { id: 20, s: "C3_4", tag: "الفصل 3 • التقييم الأسبوعي", q: "وزعت 27 قطعة جاتوه بالتساوي على 9 أشخاص. كم قطعة يحصل عليها كل شخص؟", o: ["3 قطع", "9 قطع", "4 قطع", "6 قطع"], a: 0, e: "27 ÷ 9 = 3 قطع." },
+
+  // الفصل الرابع: الجمع والطرح
+  { id: 21, s: "C3_4", tag: "الفصل 4 • الجمع الرأسي", q: "1234 + 6789 = .........", o: ["8023", "7913", "8123", "7023"], a: 0, e: "4+9=13، 1+3+8=12، 1+2+7=10، 1+1+6=8 ← 8023." },
+  { id: 22, s: "C3_4", tag: "الفصل 4 • الطرح الرأسي", q: "578 - 432 = .........", o: ["146", "136", "246", "144"], a: 0, e: "8-2=6، 7-3=4، 5-4=1 ← 146." },
+  { id: 23, s: "C3_4", tag: "الفصل 4 • مسائل كلامية", q: "في معرض الفنون 478 لوحة، باع المعرض 169 لوحة. كم لوحة بقيت في المعرض؟", o: ["309 لوحات", "319 لوحة", "409 لوحات", "647 لوحة"], a: 0, e: "478 - 169 = 309 لوحات." },
+  { id: 24, s: "C3_4", tag: "الفصل 4 • مسائل كلامية", q: "في مصنع الألعاب، أنتج العمال 326 لعبة صباحاً و 214 لعبة مساءً. كم لعبة صنع المصنع؟", o: ["540 لعبة", "530 لعبة", "112 لعبة", "640 لعبة"], a: 0, e: "326 + 214 = 540 لعبة." },
+
+  // الفصل الخامس: الطول والمسافة
+  { id: 25, s: "C5_6", tag: "الفصل 5 • وحدات الطول", q: "4 كم = ......... م", o: ["4000", "400", "40", "40000"], a: 0, e: "1 كم = 1000 م، إذن 4 كم = 4000 م." },
+  { id: 26, s: "C5_6", tag: "الفصل 5 • وحدات الطول", q: "3 كم و 40 م = ......... م", o: ["3040", "340", "3400", "3004"], a: 0, e: "3000 + 40 = 3040 متراً." },
+  { id: 27, s: "C5_6", tag: "الفصل 5 • وحدات الطول", q: "2340 م = ......... كم و 340 م", o: ["2", "23", "3", "20"], a: 0, e: "2000 م = 2 كم، ويتبقى 340 م." },
+  { id: 28, s: "C5_6", tag: "الفصل 5 • التقييم الأسبوعي", q: "المسافة التي تجريها أثناء لعب مباراة كرة قدم كاملة هي 3 .........", o: ["كم", "سم", "مم", "م"], a: 0, e: "المسافات الطويلة تُقاس بالكيلومتر (كم)." }
+];
+
+/* ==================== COMPREHENSIVE MATH QUIZ BANK (PART 2: CHAPTERS 6 TO 10 & TRUE/FALSE) ==================== */
+var QUIZ_PART2 = [
+  // الفصل السادس: تنظيم البيانات
+  { id: 29, s: "C5_6", tag: "الفصل 6 • علامات العد", q: "حزمتان من علامات العد وشرطتان مفردتان (|| + 5 + 5) تمثل العدد .........", o: ["12", "10", "7", "14"], a: 0, e: "5 + 5 + 2 = 12." },
+  { id: 30, s: "C5_6", tag: "الفصل 6 • الأعمدة البيانية", q: "في استطلاع الرياضة: السباحة (9)، الركض (8)، السلة (5)، تنس الطاولة (2). كم تلميذاً يفضل السباحة والسلة معاً؟", o: ["14 تلميذاً", "17 تلميذاً", "4 تلاميذ", "11 تلميذاً"], a: 0, e: "9 + 5 = 14 تلميذاً." },
+  { id: 31, s: "C5_6", tag: "الفصل 6 • الجداول", q: "في جدول الفاكهة: الموز (45)، البرتقال (36)، التفاح (30). ما إجمالي عدد التلاميذ في الصفوف الثلاثة؟", o: ["111 تلميذاً", "101 تلميذ", "81 تلميذاً", "91 تلميذاً"], a: 0, e: "45 + 36 + 30 = 111 تلميذاً." },
+
+  // الفصل السابع: الحساب الذهني
+  { id: 32, s: "C7_8", tag: "الفصل 7 • الحساب الذهني للجمع", q: "أوجد ناتج الجمع ذهنياً: 49 + 43 = .........", o: ["92", "82", "91", "89"], a: 0, e: "49 + 40 = 89، ثم 89 + 3 = 92." },
+  { id: 33, s: "C7_8", tag: "الفصل 7 • الحساب الذهني للطرح", q: "أوجد ناتج الطرح ذهنياً: 66 - 37 = .........", o: ["29", "39", "31", "27"], a: 0, e: "66 - 30 = 36، ثم 36 - 7 = 29." },
+  { id: 34, s: "C7_8", tag: "الفصل 7 • التقييم الأسبوعي", q: "في الجدول: بنين فصل 1 (34)، فصل 2 (24)، فصل 3 (40). ما إجمالي عدد البنين؟", o: ["98", "88", "94", "74"], a: 0, e: "34 + 24 + 40 = 98." },
+
+  // الفصل الثامن: القسمة مع باقٍ
+  { id: 35, s: "C7_8", tag: "الفصل 8 • القسمة مع باقٍ", q: "50 ÷ 7 = .........", o: ["7 والباقي 1", "6 والباقي 8", "7 والباقي 2", "8 والباقي 0"], a: 0, e: "7 × 7 = 49، ويتبقى 1." },
+  { id: 36, s: "C7_8", tag: "الفصل 8 • التحقق من الإجابة", q: "إذا كان 46 ÷ 6 = 7 والباقي 4، فما قيمة (6 × 7) + 4 ؟", o: ["46", "42", "50", "44"], a: 0, e: "(6 × 7) + 4 = 42 + 4 = 46 (المقسوم)." },
+  { id: 37, s: "C7_8", tag: "الفصل 8 • الأداء المنزلي", q: "ما العدد الذي إذا قُسم على 7 كان الناتج 3 والباقي 2 ؟", o: ["23", "21", "19", "25"], a: 0, e: "(7 × 3) + 2 = 21 + 2 = 23." },
+  { id: 38, s: "C7_8", tag: "الفصل 8 • الأداء المنزلي", q: "تبرع فصلك بمبلغ يكفي لشراء 72 كتاباً وُزعت على كل فصل 9 كتب. كم فصلاً يستفيد وكم كتاباً يتبقى؟", o: ["8 فصول والباقي صفر", "7 فصول والباقي 9", "8 فصول والباقي 1", "9 فصول والباقي صفر"], a: 0, e: "72 ÷ 9 = 8 فصول بالضبط بدون باقٍ." },
+  { id: 39, s: "C7_8", tag: "الفصل 8 • تدريبات الشهر الثاني", q: "تضع 43 كرة في صناديق بواقع 4 كرات في كل صندوق. كم صندوقاً يمتلئ وكم كرة تتبقى؟", o: ["10 صناديق والباقي 3", "9 صناديق والباقي 7", "11 صندوقاً والباقي 0", "10 صناديق والباقي 1"], a: 0, e: "4 × 10 = 40، ويتبقى 3 كرات." },
+
+  // الفصل التاسع: الأعداد الكبيرة
+  { id: 40, s: "C9_10", tag: "الفصل 9 • القيمة المكانية", q: "ما الرقم الموجود في خانة عشرات الألوف في العدد 340,256 ؟", o: ["4", "3", "2", "5"], a: 0, e: "آحاد (6)، عشرات (5)، مئات (2)، ألوف (0)، عشرات الألوف (4)." },
+  { id: 41, s: "C9_10", tag: "الفصل 9 • كتابة الأعداد الكبيرة", q: "خمسمائة وسبعة وعشرون ألفاً وثلاثمائة وتسعة وستون تُكتب بالأرقام .........", o: ["527,369", "572,369", "527,639", "507,369"], a: 0, e: "527 ألفاً و 369 ← 527,369." },
+  { id: 42, s: "C9_10", tag: "الفصل 9 • خط الأعداد", q: "400,000 + 900,000 = ......... (أو 900,000 - 260,000)", o: ["640,000", "740,000", "540,000", "660,000"], a: 0, e: "900,000 - 260,000 = 640,000." },
+  { id: 43, s: "C9_10", tag: "الفصل 9 • مقارنة الأعداد الكبيرة", q: "ضع الرمز المناسب: 87,000 ......... 280,000", o: ["<", ">", "="], a: 0, e: "87,000 مكون من 5 أرقام، بينما 280,000 مكون من 6 أرقام فهو الأكبر." },
+  { id: 44, s: "C9_10", tag: "الفصل 9 • الضرب والقسمة على 10 و 100", q: "ناتج ضرب 340 في 100 = .........", o: ["34,000", "3,400", "340,000", "34"], a: 0, e: "نضيف صفرين إلى 340 فيصبح 34,000." },
+  { id: 45, s: "C9_10", tag: "الفصل 9 • الضرب والقسمة على 10 و 100", q: "خارج قسمة 3600 على 100 = .........", o: ["36", "360", "3", "3600"], a: 0, e: "نحذف صفرين من 3600 فيكون الناتج 36." },
+
+  // الفصل العاشر: الضرب الرأسي والتجميع
+  { id: 46, s: "C9_10", tag: "الفصل 10 • الضرب في العشرات والمئات", q: "8 × 900 = .........", o: ["7200", "720", "72000", "8900"], a: 0, e: "نضع الصفرين ثم 8 × 9 = 72 ← 7200." },
+  { id: 47, s: "C9_10", tag: "الفصل 10 • الضرب الرأسي", q: "45 × 5 = .........", o: ["225", "205", "245", "215"], a: 0, e: "5×5=25 (نكتب 5 ونرفع 2)، ثم 5×4=20 + 2 = 22 ← 225." },
+  { id: 48, s: "C9_10", tag: "الفصل 10 • الضرب الرأسي", q: "804 × 4 = .........", o: ["3216", "3206", "3246", "3214"], a: 0, e: "4×4=16، 4×0+1=1، 4×8=32 ← 3216." },
+  { id: 49, s: "C9_10", tag: "الفصل 10 • خاصية التجميع", q: "(30 × 5) × 4 = 30 × (......... × 4)", o: ["5", "30", "4", "150"], a: 0, e: "خاصية التجميع في الضرب: (30 × 5) × 4 = 30 × (5 × 4)." },
+
+  // أسئلة الصواب والخطأ واكتشف الخطأ (True / False)
+  { id: 50, s: "TF", tag: "صواب أم خطأ • الفصل 8", q: "[صواب أم خطأ] عند قسمة 14 ÷ 3 يكون الناتج 5 والباقي 1 كما قال أيمن.", o: ["خطأ (False)", "صواب (True)"], a: 0, e: "خطأ! لأن 3 × 5 = 15 أكبر من 14، والصحيح 14 ÷ 3 = 4 والباقي 2." },
+  { id: 51, s: "TF", tag: "صواب أم خطأ • الفصل 8", q: "[صواب أم خطأ] عند قسمة أي عدد على 1 يكون الناتج نفس العدد والباقي صفر.", o: ["صواب (True)", "خطأ (False)"], a: 0, e: "صواب! مثال: 7 ÷ 1 = 7 والباقي 0." },
+  { id: 52, s: "TF", tag: "صواب أم خطأ • الفصل 10", q: "[صواب أم خطأ] تغيير مكان الأقواس عند ضرب ثلاثة أعداد لا يغير ناتج الضرب.", o: ["صواب (True)", "خطأ (False)"], a: 0, e: "صواب! هذه هي خاصية التجميع في الضرب." }
+];
+for (var qp = 0; qp < QUIZ_PART2.length; qp++) { QUIZ_DATA.push(QUIZ_PART2[qp]); }
+
+/* ==================== QUIZ ENGINE WITH OPTION SHUFFLING ==================== */
+var curQuiz = QUIZ_DATA.slice();
+
+function shuffleQuiz() {
+  playFx("clk");
+  curQuiz = QUIZ_DATA.slice().sort(function() { return Math.random() - 0.5; });
+  renderQuiz(true);
+}
+
+function resetQuiz() {
+  APP.ans = {};
+  saveApp();
+  renderQuiz(false);
+}
+
+function renderQuiz(shufOpts) {
+  var f = document.getElementById("q-src").value;
+  var list = [];
+  for (var i = 0; i < curQuiz.length; i++) {
+    if (f === "all" || curQuiz[i].s === f) list.push(curQuiz[i]);
+  }
+  document.getElementById("q-stat").textContent = Object.keys(APP.ans).length + " / " + QUIZ_DATA.length;
+  var html = "";
+  for (var j = 0; j < list.length; j++) {
+    var q = list[j];
+    var done = APP.ans[q.id];
+    var opts = [];
+    for (var k = 0; k < q.o.length; k++) opts.push({ t: q.o[k], ok: k === q.a });
+    if (shufOpts) opts.sort(function() { return Math.random() - 0.5; });
+
+    var cls = "q-card" + (done !== undefined ? (done ? " ok" : " no") : "");
+    html += '<div class="' + cls + '" id="qc-' + q.id + '">';
+    html += '<div style="font-size:0.82rem; color:#64748b; font-weight:700;">سؤال #' + (j + 1) + ' • ' + q.tag + '</div>';
+    html += '<div class="q-txt">' + q.q + '</div><div class="opts">';
+    var letters = ["أ", "ب", "ج", "د"];
+    for (var m = 0; m < opts.length; m++) {
+      var bCls = "opt-btn" + (done !== undefined && opts[m].ok ? " correct" : "");
+      var dis = done !== undefined ? " disabled" : "";
+      html += '<button class="' + bCls + '"' + dis + ' onclick="ansQ(' + q.id + ',' + opts[m].ok + ',this)">' + letters[m] + '. ' + opts[m].t + '</button>';
+    }
+    html += '</div><div id="qfb-' + q.id + '" style="margin-top:8px; font-weight:800;">';
+    if (done !== undefined) html += done ? "✅ إجابة صحيحة! " + q.e : "❌ إجابة خاطئة. " + q.e;
+    html += '</div></div>';
+  }
+  document.getElementById("q-box").innerHTML = html;
+}
+
+function ansQ(id, isOk, btn) {
+  if (APP.ans[id] !== undefined) return;
+  APP.ans[id] = isOk;
+  var card = document.getElementById("qc-" + id);
+  var btns = card.querySelectorAll(".opt-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+  var fb = document.getElementById("qfb-" + id);
+  var qObj = null;
+  for (var j = 0; j < QUIZ_DATA.length; j++) { if (QUIZ_DATA[j].id === id) qObj = QUIZ_DATA[j]; }
+
+  if (isOk) {
+    playFx("ok");
+    btn.classList.add("correct");
+    card.classList.add("ok");
+    APP.pts += 5;
+    fb.style.color = "#16a34a";
+    fb.textContent = "✅ أحسنت يا بطل! (+5 نقاط) — " + qObj.e;
+  } else {
+    playFx("no");
+    btn.classList.add("wrong");
+    card.classList.add("no");
+    fb.style.color = "#dc2626";
+    fb.textContent = "❌ حاول التركيز! — " + qObj.e;
+  }
+  saveApp();
+  document.getElementById("q-stat").textContent = Object.keys(APP.ans).length + " / " + QUIZ_DATA.length;
+}
+
+/* ==================== ATHAR MULTI-SUBJECT PORTAL SWITCHER ==================== */
+function initAtharPortalBar() {
+  var headerInner = document.querySelector("header .h-in");
+  if (!headerInner || document.getElementById("athar-portal-switcher")) return;
+
+  var ATHAR_CURRICULUM = {
+    "prim3": {
+      label: "الصف الثالث الابتدائي (ترم 1)",
+      subjects: [
+        { name: "📐 الرياضيات (الأداءات والتقييمات)", file: "Athar_Edu_Prim3_Math_2027.html" },
+        { name: "🇬🇧 اللغة الإنجليزية (Connect 3)", file: "Athar_Edu_Prim3_English_2027.html" },
+        { name: "📖 اللغة العربية", file: "Athar_Edu_Prim3_Arabic_2027.html" }
+      ]
+    },
+    "prep1": {
+      label: "الصف الأول الإعدادي (ترم 1)",
+      subjects: [
+        { name: "🇬🇧 اللغة الإنجليزية (المراجعة النهائية)", file: "Athar_Edu_Prep1_English_100Percent_Complete_2027.html" },
+        { name: "📖 اللغة العربية", file: "Athar_Edu_Prep1_Arabic_2027.html" },
+        { name: "🔬 العلوم (Science)", file: "Athar_Edu_Prep1_Science_2027.html" },
+        { name: "📐 الرياضيات (Math)", file: "Athar_Edu_Prep1_Math_2027.html" },
+        { name: "🌍 الدراسات الاجتماعية", file: "Athar_Edu_Prep1_Social_2027.html" }
+      ]
+    }
+  };
+
+  var bar = document.createElement("div");
+  bar.id = "athar-portal-switcher";
+  bar.style.cssText = "width:100%; background:rgba(0,0,0,0.22); padding:8px 14px; border-radius:12px; margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border:1px solid rgba(255,255,255,0.25);";
+  bar.innerHTML =
+    '<div style="font-weight:800; font-size:0.88rem; color:#fef3c7;">🏫 بوابة أَثَر للمناهج الدراسية:</div>' +
+    '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+      '<select id="athar-grade-sel" style="padding:6px 12px; border-radius:8px; border:none; font-weight:800; color:#0f172a; cursor:pointer;"></select>' +
+      '<select id="athar-subj-sel" style="padding:6px 12px; border-radius:8px; border:2px solid #f59e0b; font-weight:800; color:#0f766e; cursor:pointer;"></select>' +
+      '<button id="athar-go-subj" style="background:#0f766e; color:#fff; border:none; padding:6px 14px; border-radius:8px; font-weight:900; cursor:pointer;">انتقل للمادة ⬅️</button>' +
+    '</div>';
+  headerInner.appendChild(bar);
+
+  var gradeSel = document.getElementById("athar-grade-sel");
+  var subjSel = document.getElementById("athar-subj-sel");
+  var goBtn = document.getElementById("athar-go-subj");
+  var currentFile = decodeURIComponent(window.location.pathname.split("/").pop());
+
+  for (var gKey in ATHAR_CURRICULUM) {
+    var opt = document.createElement("option");
+    opt.value = gKey;
+    opt.textContent = ATHAR_CURRICULUM[gKey].label;
+    gradeSel.appendChild(opt);
+  }
+
+  function populateSubjects(gKey) {
+    subjSel.innerHTML = "";
+    var list = ATHAR_CURRICULUM[gKey].subjects;
+    for (var i = 0; i < list.length; i++) {
+      var o = document.createElement("option");
+      o.value = list[i].file;
+      o.textContent = list[i].name;
+      if (list[i].file === currentFile) o.selected = true;
+      subjSel.appendChild(o);
+    }
+  }
+
+  for (var gk in ATHAR_CURRICULUM) {
+    var subs = ATHAR_CURRICULUM[gk].subjects;
+    for (var s = 0; s < subs.length; s++) {
+      if (subs[s].file === currentFile) gradeSel.value = gk;
+    }
+  }
+  populateSubjects(gradeSel.value);
+
+  gradeSel.onchange = function() { populateSubjects(this.value); };
+  function navigateToSubject() {
+    var targetFile = subjSel.value;
+    if (targetFile && targetFile !== currentFile) window.location.href = targetFile;
+  }
+  subjSel.onchange = navigateToSubject;
+  goBtn.onclick = navigateToSubject;
+}
+
+/* ==================== BOOTSTRAP ==================== */
+window.onload = function() {
+  loadApp();
+  buildChapButtons();
+  renderChap(1);
+  renderDict();
+  loadBasket(0);
+  loadOrder(0);
+  renderWordProblems();
+  curQuiz = QUIZ_DATA.slice();
+  renderQuiz(true);
+  initAtharPortalBar();
+};
+</script>
+</body>
+</html>
+

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة أَثَر للتعليم التفاعلي | اللغة العربية - الصف الثالث الابتدائي (ترم 1 - 2027)</title>
+<style>
+  :root {
+    --pri: #0f766e; --pri-l: #14b8a6; --pri-d: #115e59;
+    --sec: #f59e0b; --sec-l: #fef3c7;
+    --acc: #2563eb; --acc-l: #dbeafe;
+    --pur: #7c3aed; --pur-l: #ede9fe;
+    --rose: #e11d48; --bg: #f0fdfa; --card: #ffffff;
+    --txt: #1e293b; --mut: #64748b; --brd: #cbd5e1;
+    --ok: #16a34a; --no: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--txt); line-height: 1.7; padding-bottom: 50px; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e, #0d9488 55%, #e11d48);
+    color: #fff; padding: 14px 18px; border-bottom: 5px solid var(--sec);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 999;
+  }
+  .h-in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand h1 { font-size: 1.2rem; font-weight: 900; }
+  .slogan { background: rgba(255,255,255,0.22); padding: 2px 11px; border-radius: 99px; font-size: 0.78rem; display: inline-block; margin-top: 2px; }
+
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill { background: #fff; color: var(--txt); padding: 5px 12px; border-radius: 99px; font-weight: 800; font-size: 0.86rem; }
+  .pill span { color: var(--pri); }
+  .snd-btn { background: var(--sec); color: #fff; border: none; padding: 6px 13px; border-radius: 99px; font-weight: 800; cursor: pointer; }
+
+  .wrap { max-width: 1240px; margin: 16px auto; padding: 0 14px; }
+  .hero {
+    background: #fff; border: 2px solid #99f6e4; border-radius: 18px; padding: 16px 20px;
+    box-shadow: 0 8px 20px rgba(15,118,110,0.08); display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .hero h2 { color: var(--pri-d); font-size: 1.26rem; }
+  .stu-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #f8fafc; padding: 8px 12px; border-radius: 12px; border: 1.5px dashed var(--pri); }
+  .stu-box input { padding: 7px 10px; border: 2px solid var(--brd); border-radius: 8px; font-size: 0.9rem; }
+
+  .prog-wrap { background: #e2e8f0; border-radius: 99px; height: 14px; overflow: hidden; margin-bottom: 12px; border: 1px solid #cbd5e1; }
+  .prog-fill { background: linear-gradient(90deg, var(--pri-l), var(--sec)); height: 100%; width: 0%; transition: width 0.4s ease; }
+  .stickers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .stk { background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 5px 12px; font-size: 0.84rem; font-weight: 800; color: #94a3b8; }
+  .stk.on { border-color: var(--sec); background: var(--sec-l); color: #92400e; }
+
+  nav.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .n-btn {
+    flex: 1 1 135px; background: #fff; border: 2px solid var(--brd); color: var(--txt);
+    padding: 11px 10px; border-radius: 13px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+  }
+  .n-btn.active { background: var(--pri); color: #fff; border-color: var(--pri-d); box-shadow: 0 5px 14px rgba(15,118,110,0.25); }
+
+  .sec { display: none; }
+  .sec.active { display: block; }
+  .card { background: var(--card); border-radius: 18px; padding: 18px; margin-bottom: 16px; border: 1px solid #e2e8f0; box-shadow: 0 8px 22px rgba(0,0,0,0.05); }
+  .c-head { font-size: 1.15rem; font-weight: 900; color: var(--pri-d); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #f1f5f9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+
+  .btn { background: var(--pri); color: #fff; border: none; padding: 8px 15px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .btn:hover { opacity: 0.92; }
+  .btn-sec { background: var(--sec); }
+  .btn-acc { background: var(--acc); }
+  .btn-pur { background: var(--pur); }
+  .btn-rose { background: var(--rose); }
+  .btn-out { background: #fff; color: var(--pri); border: 2px solid var(--pri); }
+  .btn-out.active { background: var(--pri); color: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+  .sub-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px; }
+
+  .v-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .v-word { font-weight: 900; font-size: 1.05rem; color: #0f766e; }
+  .v-mean { font-weight: 700; color: var(--txt); font-size: 0.9rem; }
+  .spk { background: #e0f2fe; color: #0284c7; border: none; width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+
+  .poem-box { background: linear-gradient(135deg, #fefce8, #fffbeb); border: 2px solid #f59e0b; border-radius: 14px; padding: 16px; text-align: center; font-size: 1.1rem; font-weight: 800; color: #78350f; margin-bottom: 12px; }
+  .syllable-chip { display: inline-block; background: #dbeafe; border: 2px solid #2563eb; color: #1e3a8a; padding: 6px 14px; border-radius: 10px; font-weight: 900; font-size: 1.1rem; margin: 4px; }
+
+  .zone { min-height: 58px; background: #fff; border: 2px dashed #94a3b8; border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .zone.drop { border-color: var(--pri); background: #f0fdfa; }
+  .chip { background: #fff; border: 2px solid var(--acc); color: #1e3a8a; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer; user-select: none; }
+  .chip.sel { background: var(--sec); border-color: #b45309; color: #fff; }
+
+  .baskets { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+  .basket { background: #fff; border: 3px solid var(--pri); border-radius: 14px; padding: 12px; min-height: 145px; cursor: pointer; text-align: center; }
+  .b-top { background: var(--pri); color: #fff; padding: 7px; border-radius: 8px; font-weight: 800; margin-bottom: 8px; }
+
+  .q-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 15px; margin-bottom: 13px; }
+  .q-card.ok { border-color: var(--ok); background: #f0fdf4; }
+  .q-card.no { border-color: var(--no); background: #fef2f2; }
+  .q-txt { font-size: 1.06rem; font-weight: 800; color: #0f172a; margin: 7px 0 11px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; padding: 9px 12px; border-radius: 10px; text-align: right; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+  .opt-btn.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: var(--no); color: #7f1d1d; }
+
+  .bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 2px dashed #cbd5e1; }
+  #cert-box { background: #fff; border: 12px double var(--pri); border-radius: 20px; padding: 30px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+  .cert-student { font-size: 1.8rem; color: var(--rose); font-weight: 900; border-bottom: 3px dashed var(--sec); display: inline-block; padding: 4px 25px; margin: 10px 0; }
+  @media print {
+    body * { visibility: hidden; }
+    #cert-box, #cert-box * { visibility: visible; }
+    #cert-box { position: fixed; left: 0; top: 0; width: 100%; }
+  }
+</style>
+</head>
+<body onclick="unlockAudioOnce()">
+
+<header>
+  <div class="h-in">
+    <div class="brand">
+      <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="30" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M16 42C22 38 28 38 32 42C36 38 42 38 48 42V22C42 18 36 18 32 22C28 18 22 18 16 22V42Z" fill="#0f766e"/>
+        <path d="M32 22V42" stroke="#fef3c7" stroke-width="2.5"/>
+        <circle cx="32" cy="13" r="4" fill="#f59e0b"/>
+      </svg>
+      <div>
+        <h1>مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</h1>
+        <span class="slogan">زكاةُ العِلمِ نَشرُهُ • رسالة علمية مجانية 100% بدون إنترنت</span>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="pill">⭐ النقاط: <span id="hud-pts">0</span></div>
+      <div class="pill">🏆 الإتقان: <span id="hud-pct">0%</span></div>
+      <button class="snd-btn" id="snd-btn" onclick="toggleSnd()">🔊 الصوت: يعمل</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h2>📖 الأداءات والتقييمات التفاعلية — اللغة العربية (الصف الثالث الابتدائي • الترم الأول 2027)</h2>
+      <p style="color:var(--mut); font-size:0.9rem;">تغطية كاملة 100% للوحدات الثلاث (العمل والأمل، صفاتي الجميلة، أحب بلدي) + الأناشيد + الأساليب + التقييمات والمراجعة العامة.</p>
+    </div>
+    <div class="stu-box">
+      <label style="font-weight:800; color:var(--pri-d);">🎓 اسم البطل/ة:</label>
+      <input type="text" id="stu-inp" placeholder="اكتب اسمك هنا للشهادة..." oninput="saveName(this.value)">
+      <button class="btn btn-sec btn-sm" onclick="goSec(6)">🏅 الشهادة</button>
+    </div>
+  </div>
+
+  <div class="prog-wrap"><div class="prog-fill" id="prog-bar"></div></div>
+
+  <div class="stickers">
+    <div class="stk" id="stk-1">🌱 زارع الأمل (10 نقاط)</div>
+    <div class="stk" id="stk-2">🗣️ قارئ طليق (5 مفردات)</div>
+    <div class="stk" id="stk-3">🧪 عبقري النحو والإملاء</div>
+    <div class="stk" id="stk-4">🎮 بطل التصنيف والترتيب</div>
+    <div class="stk" id="stk-5">👑 وسام أديب أَثَر (100 نقطة)</div>
+  </div>
+
+  <nav class="nav">
+    <button class="n-btn active" onclick="goSec(0)">🗺️ 1. خريطة الوحدات والأساليب</button>
+    <button class="n-btn" onclick="goSec(1)">🔊 2. قاموس المفردات والظواهر</button>
+    <button class="n-btn" onclick="goSec(2)">🧪 3. معمل النحو والإملاء (6 معامل)</button>
+    <button class="n-btn" onclick="goSec(3)">🎮 4. ألعاب التصنيف والترتيب</button>
+    <button class="n-btn" onclick="goSec(4)">📜 5. الأناشيد والتعبير الكتابي</button>
+    <button class="n-btn" onclick="goSec(5)">📝 6. بنك التقييمات والمراجعة</button>
+    <button class="n-btn" onclick="goSec(6)">🎓 7. شهادة التفوق</button>
+  </nav>
+  <!-- ==================== SECTION 0: UNITS SUMMARY MAP ==================== -->
+  <section class="sec active" id="sec-0">
+    <div class="card">
+      <div class="c-head"><span>🗺️ خريطة ملخص الوحدات الثلاث والدروس والأساليب اللغوية (الوحدات 1 – 3)</span></div>
+      <div class="sub-bar" id="unit-btns">
+        <button class="btn btn-out active" onclick="renderUnit(1,this)">الوحدة الأولى: «العمل والأمل»</button>
+        <button class="btn btn-out" onclick="renderUnit(2,this)">الوحدة الثانية: «صفاتي الجميلة»</button>
+        <button class="btn btn-out" onclick="renderUnit(3,this)">الوحدة الثالثة: «أحب بلدي»</button>
+      </div>
+      <div id="unit-view"></div>
+      <div class="bottom-nav"><span></span><button class="btn btn-sec" onclick="goSec(1)">التالي: قاموس المفردات ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: TALKING DICTIONARY ==================== -->
+  <section class="sec" id="sec-1">
+    <div class="card">
+      <div class="c-head"><span>🔊 قاموس المفردات والمعاني والمضاد والمفرد والجمع بالصوت</span><span id="dict-badge" style="background:var(--pri); color:#fff; padding:3px 12px; border-radius:99px; font-size:0.84rem;">0</span></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <input type="text" id="dict-q" placeholder="🔍 ابحث عن كلمة أو معنى (مثال: تحكي، فناء، بادرت، ينصتون، النقش)..." onkeyup="renderDict()" style="flex:1 1 240px; padding:10px; border:2px solid var(--brd); border-radius:10px;">
+        <select id="dict-u" onchange="renderDict()" style="padding:10px; border:2px solid var(--brd); border-radius:10px; font-weight:800;">
+          <option value="all">📚 كل الوحدات (1 – 3)</option>
+          <option value="1">الوحدة الأولى: العمل والأمل</option>
+          <option value="2">الوحدة الثانية: صفاتي الجميلة</option>
+          <option value="3">الوحدة الثالثة: أحب بلدي</option>
+        </select>
+      </div>
+      <div class="grid-3" id="dict-grid"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(0)">➡️ السابق: الوحدات</button><button class="btn btn-sec" onclick="goSec(2)">التالي: معمل النحو والإملاء ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: INTERACTIVE GRAMMAR & SPELLING LAB (6 LABS) ==================== -->
+  <section class="sec" id="sec-2">
+    <div class="card">
+      <div class="c-head"><span>🧪 معمل النحو والإملاء التفاعلي باللمس (6 معامل بصرية حية)</span></div>
+      <div class="grid-2">
+        <!-- Lab 1: Syllable Analyzer & Merger -->
+        <div style="background:#eff6ff; border:2px solid #3b82f6; border-radius:16px; padding:16px;">
+          <h3 style="color:#1d4ed8; margin-bottom:6px;">✂️ 1. معمل تحليل ودمج المقاطع الصوتية باللمس</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">اضغط على الكلمة لتقطيعها إلى مقاطع صوتية بالصوت والألوان:</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm btn-acc" onclick="simSyllable('الطِّفْلُ','الطِّ / طِفْ / لُ')">الطِّفْلُ</button>
+            <button class="btn btn-sm btn-acc" onclick="simSyllable('الْمُنْفَعَةُ','الْـ / مَنْ / فَـ / عَـ / ةُ')">الْمَنْفَعَةُ</button>
+            <button class="btn btn-sm btn-acc" onclick="simSyllable('الشَّجَاعَةُ','الشَّـ / شَـ / جَا / عَـ / ةُ')">الشَّجَاعَةُ</button>
+            <button class="btn btn-sm btn-acc" onclick="simSyllable('الْمُسْتَعْمَلَةُ','الْـ / مُسْ / تَعْـ / مَـ / لَـ / ةُ')">الْمُسْتَعْمَلَةُ</button>
+            <button class="btn btn-sm btn-acc" onclick="simSyllable('التَّارِيخُ','التَّـ / تَا / رِيـ / خُ')">التَّارِيخُ</button>
+          </div>
+          <div id="syl-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #3b82f6; min-height:64px; text-align:center;">اختر كلمة أعلاه لمشاهدة مقاطعها الصوتية!</div>
+        </div>
+
+        <!-- Lab 2: Negation Lab (لن للمستقبل vs لم للماضي) -->
+        <div style="background:#fefce8; border:2px solid #f59e0b; border-radius:16px; padding:16px;">
+          <h3 style="color:#92400e; margin-bottom:6px;">🚫 2. مختبر أسلوب النفي (لَنْ للمستقبل / لَمْ للماضي)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">جرّب وضع أداة النفي المناسبة بحسب زمن الجملة (أمس / غدًا):</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm btn-sec" onclick="simNeg('future')">⏳ أسافر غدًا</button>
+            <button class="btn btn-sm btn-sec" onclick="simNeg('past')">⏮️ ألعب أمس</button>
+            <button class="btn btn-sm btn-sec" onclick="simNeg('never')">🛡️ ألوث ماء النيل</button>
+          </div>
+          <div id="neg-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #f59e0b; font-weight:700; min-height:64px;">اختر جملة لاكتشاف الفرق بين (لَنْ) و (لَمْ)!</div>
+        </div>
+
+        <!-- Lab 3: Singular, Dual, Plural Transformer -->
+        <div style="background:#ecfdf5; border:2px solid #10b981; border-radius:16px; padding:16px;">
+          <h3 style="color:#065f46; margin-bottom:6px;">🔄 3. مصنع المفرد والمثنى والجمع التفاعلي</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">اضغط على الكلمة المفردة لتحويلها فوراً إلى مثنى وجمع:</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm" onclick="simNumber('تلميذة','تلميذتان','تلميذات')">تلميذة</button>
+            <button class="btn btn-sm" onclick="simNumber('جندي','جنديان','جنود')">جندي</button>
+            <button class="btn btn-sm" onclick="simNumber('مقلمة','مقلمتان','مقلمات')">مقلمة</button>
+            <button class="btn btn-sm" onclick="simNumber('طبيب','طبيبان','أطباء')">طبيب</button>
+          </div>
+          <div id="num-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #10b981; font-weight:700; min-height:64px;">اختر اسماً لمشاهدة المفرد والمثنى والجمع!</div>
+        </div>
+
+        <!-- Lab 4: Demonstratives Explorer (القريب والبعيد) -->
+        <div style="background:#f5f3ff; border:2px solid #8b5cf6; border-radius:16px; padding:16px;">
+          <h3 style="color:#5b21b6; margin-bottom:6px;">👉 4. مختبر أسماء الإشارة (للقريب والبعيد)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">اكتشف اسم الإشارة الصحيح حسب القرب والبعد والنوع:</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm btn-pur" onclick="simDemo('هذا','مفرد مذكر قريب: هذا مهندس ماهر.')">هذا</button>
+            <button class="btn btn-sm btn-pur" onclick="simDemo('هؤلاء','جمع عاقل قريب: هؤلاء المعلمات في الفصل.')">هؤلاء</button>
+            <button class="btn btn-sm btn-pur" onclick="simDemo('تلك','مفرد مؤنث بعيد أو جمع غير عاقل: تلك طائرة / تلك نجوم.')">تلك</button>
+            <button class="btn btn-sm btn-pur" onclick="simDemo('أولئك','جمع عاقل بعيد: أولئك تلاميذ مجتهدون.')">أولئك</button>
+          </div>
+          <div id="demo-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #8b5cf6; font-weight:700; min-height:64px;">اضغط على اسم الإشارة لمشاهدة قاعدته ومثاله!</div>
+        </div>
+
+        <!-- Lab 5: Tanween & Forbidden from Tanween Lab -->
+        <div style="background:#fff1f2; border:2px solid #f43f5e; border-radius:16px; padding:16px;">
+          <h3 style="color:#be123c; margin-bottom:6px;">🔔 5. مختبر التنوين والممنوع من الصرف (ص 32)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">شاهد كيف تتغير الكلمة مع أنواع التنوين الثلاثة، ولماذا كلمة (تلاميذ) لا تُنوَّن:</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm btn-rose" onclick="simTanween('قلم')">كلمة: قلم</button>
+            <button class="btn btn-sm btn-rose" onclick="simTanween('سماء')">كلمة: سماء</button>
+            <button class="btn btn-sm btn-rose" onclick="simTanween('تلاميذ')">⚠️ كلمة: تلاميذ</button>
+          </div>
+          <div id="tan-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #f43f5e; font-weight:700; min-height:64px;">اختر كلمة لتجربة التنوين!</div>
+        </div>
+
+        <!-- Lab 6: Taa Marbouta, Maftouha & Haa Lab -->
+        <div style="background:#f0fdfa; border:2px solid #14b8a6; border-radius:16px; padding:16px;">
+          <h3 style="color:#115e59; margin-bottom:6px;">✍️ 6. مختبر التاء المفتوحة (ت) والمربوطة (ة) والهاء (هـ)</h3>
+          <p style="font-size:0.86rem; margin-bottom:8px;">اضغط لاختبار نطق الحرف عند الوقف (السكون) وعند الوصل (الحركة):</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm" onclick="simTaa('ت')">التاء المفتوحة (جلستُ / بيتٌ)</button>
+            <button class="btn btn-sm btn-acc" onclick="simTaa('ة')">التاء المربوطة (حديقةٌ / شجرةٌ)</button>
+            <button class="btn btn-sm btn-sec" onclick="simTaa('ه')">الهاء المربوطة (وجهٌ / مياهٌ)</button>
+          </div>
+          <div id="taa-out" style="background:#fff; padding:10px; border-radius:10px; border:1.5px dashed #14b8a6; font-weight:700; min-height:64px;">اختر نوع الحرف لتتعلم القاعدة الإملائية!</div>
+        </div>
+      </div>
+
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(1)">➡️ السابق: القاموس</button><button class="btn btn-sec" onclick="goSec(3)">التالي: ألعاب التصنيف والترتيب ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: TOUCH GAMES ==================== -->
+  <section class="sec" id="sec-3">
+    <div class="card">
+      <div class="c-head">
+        <span>🧺 1. لعبة سلال التصنيف الذكية باللمس (Touch Classification Baskets)</span>
+        <div>
+          <button class="btn btn-sm btn-out active" onclick="loadBasket(0,this)">جولة 1: المفرد والمثنى والجمع</button>
+          <button class="btn btn-sm btn-out" onclick="loadBasket(1,this)">جولة 2: أنواع التنوين الثلاثة</button>
+          <button class="btn btn-sm btn-out" onclick="loadBasket(2,this)">جولة 3: التاء المفتوحة والمربوطة والهاء</button>
+        </div>
+      </div>
+      <p style="font-size:0.88rem; color:var(--mut); margin-bottom:8px;">اضغط على البطاقة من الأعلى لتحديدها (ستتلون بالذهبي)، ثم اضغط على السلة المناسبة لها:</p>
+      <div class="zone" id="bsk-pool"></div>
+      <div class="baskets" id="bsk-grid"></div>
+      <div id="bsk-fb" style="margin-top:8px; font-weight:800;"></div>
+    </div>
+
+    <div class="card">
+      <div class="c-head">
+        <span>🔢 2. لعبة ترتيب الجمل وعناصر القصة باللمس</span>
+        <div>
+          <button class="btn btn-sm btn-sec" onclick="loadOrder(0)">عناصر كتابة القصة بالترتيب</button>
+          <button class="btn btn-sm btn-sec" onclick="loadOrder(1)">ترتيب جملة النفي (لم يهمل التلميذ)</button>
+          <button class="btn btn-sm btn-sec" onclick="loadOrder(2)">ترتيب جملة النفي (لن نلقي القمامة)</button>
+        </div>
+      </div>
+      <div class="zone drop" id="ord-sel" style="flex-direction:column; align-items:stretch;"></div>
+      <div class="zone" id="ord-pool" style="flex-direction:column; align-items:stretch;"></div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn" onclick="checkOrder()">✅ تحقق من الترتيب</button>
+        <button class="btn btn-out" onclick="loadOrder(curOrd)">🔄 إعادة</button>
+      </div>
+      <div id="ord-fb" style="margin-top:8px; font-weight:800;"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(2)">➡️ السابق: المعمل</button><button class="btn btn-sec" onclick="goSec(4)">التالي: الأناشيد والتعبير ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: POEMS & WRITING EXPRESSIONS ==================== -->
+  <section class="sec" id="sec-4">
+    <div class="card">
+      <div class="c-head"><span>📜 الأناشيد المقررة بالصوت + نماذج التعبير الكتابي (القصة المصورة ونهاية جديدة لقصة)</span></div>
+      <div class="sub-bar">
+        <button class="btn btn-out active" onclick="renderPoemsTab(this)">🎵 الأناشيد الثلاثة (أسرار النجاح • أخلاقنا • وطني)</button>
+        <button class="btn btn-out" onclick="renderWritingTab(this)">✍️ نماذج القصة المصورة وتغيير نهاية القصة</button>
+      </div>
+      <div id="pw-view"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(3)">➡️ السابق: الألعاب</button><button class="btn btn-sec" onclick="goSec(5)">التالي: بنك التقييمات والمراجعة ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: COMPREHENSIVE QUIZ BANK ==================== -->
+  <section class="sec" id="sec-5">
+    <div class="card">
+      <div class="c-head"><span>📝 بنك أسئلة الأداءات والتقييمات الأسبوعية (أ، ب، ج) والمراجعة العامة</span><span id="q-stat" style="background:var(--pur-l); color:var(--pur); padding:4px 12px; border-radius:99px; font-size:0.86rem;">0 / 0</span></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <select id="q-src" onchange="renderQuiz(false)" style="flex:1 1 250px; padding:9px 12px; border:2px solid var(--pri); border-radius:10px; font-weight:800;">
+          <option value="all">🌟 جميع أسئلة الكتاب والتقييمات الأسبوعية والمراجعة العامة</option>
+          <option value="U1">الوحدة الأولى: العمل والأمل (ازرع نبتة • كرر المحاولة • البطل الخفي)</option>
+          <option value="U2">الوحدة الثانية: صفاتي الجميلة (الزهرة والصبار • السعادة في المساعدة • أسرار النجاح)</option>
+          <option value="U3">الوحدة الثالثة: أحب بلدي (العصفور الجريء • صندوق الابتكار • ورقة من التاريخ)</option>
+          <option value="GRAM">الأساليب والتراكيب والإملاء (الاستفهام • الإشارة • النفي • حروف الجر والعطف • التاء)</option>
+          <option value="REV">المراجعة العامة على الوحدة الثالثة والفصل الدراسي (ص 72 – 80)</option>
+        </select>
+        <button class="btn btn-sec" onclick="shuffleQuiz()">🔀 خلط الأسئلة والاختيارات</button>
+        <button class="btn btn-out" onclick="resetQuiz()">🗑️ تصفير الإجابات</button>
+      </div>
+      <div id="q-box"></div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(4)">➡️ السابق: الأناشيد والتعبير</button><button class="btn btn-sec" onclick="goSec(6)">التالي: شهادة التفوق ⬅️</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: CERTIFICATE ==================== -->
+  <section class="sec" id="sec-6">
+    <div class="card" style="text-align:center;">
+      <button class="btn btn-sec" style="margin-bottom:16px;" onclick="window.print()">🖨️ طباعة شهادة التفوق أو حفظها PDF</button>
+      <div id="cert-box">
+        <svg width="66" height="66" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" fill="#0f766e" stroke="#f59e0b" stroke-width="3"/>
+          <path d="M16 42C22 38 28 38 32 42C36 38 42 38 48 42V22C42 18 36 18 32 22C28 18 22 18 16 22V42Z" fill="#fff"/>
+          <path d="M32 22V42" stroke="#0f766e" stroke-width="2.5"/>
+          <circle cx="32" cy="13" r="4" fill="#f59e0b"/>
+        </svg>
+        <div style="color:var(--pri); font-weight:900; font-size:1.1rem; margin-top:6px;">مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</div>
+        <div style="color:#b45309; font-size:0.84rem; font-weight:700;">زكاةُ العِلمِ نَشرُهُ • رسالة علمية مجانية 100% بدون إنترنت</div>
+        <h2 style="font-size:1.85rem; color:var(--pri-d); margin:10px 0;">🏅 شَهَادَةُ تَفَوُّقٍ وَإِتْقَانٍ 🏅</h2>
+        <p>تمنح مؤسسة <strong>«أَثَر للتعليم التفاعلي»</strong> هذه الشهادة إلى الطالب/ة المتميز/ة:</p>
+        <div class="cert-student" id="cert-stu">بطل/ة الصف الثالث الابتدائي المتميز</div>
+        <p style="max-width:600px; margin:8px auto;">لاجتيازه بنجاح برنامج <strong>الأداءات والتقييمات التفاعلية في اللغة العربية (الصف الثالث الابتدائي — الترم الأول 2027)</strong>.</p>
+        <div style="display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin:16px 0;">
+          <div style="background:#f0fdfa; border:2px solid var(--pri); padding:8px 16px; border-radius:10px;">النقاط: <strong id="cert-pts">0</strong></div>
+          <div style="background:#fef3c7; border:2px solid var(--sec); padding:8px 16px; border-radius:10px;">الإتقان: <strong id="cert-pct">0%</strong></div>
+          <div style="background:#eff6ff; border:2px solid var(--acc); padding:8px 16px; border-radius:10px;">التقدير: <strong id="cert-grd">ممتاز</strong></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:20px; padding-top:12px; border-top:1px solid #cbd5e1; font-size:0.88rem;">
+          <div>📅 التاريخ: <span id="cert-dt"></span></div>
+          <div>✍️ التوقيع: <strong>مؤسسة أَثَر للتعليم التفاعلي</strong></div>
+        </div>
+      </div>
+      <div class="bottom-nav"><button class="btn btn-out" onclick="goSec(5)">➡️ السابق: بنك التقييمات</button><button class="btn" onclick="goSec(0)">🏠 العودة للبداية</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+var APP = { pts: 0, snd: true, unlocked: false, name: "", spoken: 0, lab: false, game: false, ans: {} };
+
+function unlockAudioOnce() {
+  if (APP.unlocked) return;
+  APP.unlocked = true;
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) { var c = new Ctx(); c.resume(); }
+  } catch (e) {}
+}
+
+function loadApp() {
+  try {
+    var raw = localStorage.getItem("athar_prim3_arabic_2027");
+    if (raw) {
+      var d = JSON.parse(raw);
+      for (var k in d) { APP[k] = d[k]; }
+    }
+  } catch (e) {}
+  var inp = document.getElementById("stu-inp");
+  if (inp) inp.value = APP.name || "";
+  updateHUD();
+}
+
+function saveApp() {
+  try { localStorage.setItem("athar_prim3_arabic_2027", JSON.stringify(APP)); } catch (e) {}
+  updateHUD();
+}
+
+function saveName(v) { APP.name = v.trim(); saveApp(); }
+
+function toggleSnd() {
+  APP.snd = !APP.snd;
+  document.getElementById("snd-btn").textContent = APP.snd ? "🔊 الصوت: يعمل" : "🔇 الصوت: مكتوم";
+  saveApp();
+}
+
+function playFx(type) {
+  if (!APP.snd) return;
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    var ctx = new Ctx();
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.connect(g); g.connect(ctx.destination);
+    osc.frequency.value = type === "ok" ? 660 : (type === "no" ? 210 : 440);
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+    osc.start(); osc.stop(ctx.currentTime + 0.21);
+  } catch (e) {}
+}
+
+function sayAr(txt) {
+  if (!APP.snd) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = "ar-EG";
+    u.rate = 0.94;
+    window.speechSynthesis.speak(u);
+    APP.spoken = (APP.spoken || 0) + 1;
+    saveApp();
+  } catch (e) {}
+}
+
+function updateHUD() {
+  document.getElementById("hud-pts").textContent = APP.pts;
+  var total = (typeof QUIZ_DATA !== "undefined" && QUIZ_DATA.length) ? QUIZ_DATA.length : 1;
+  var done = Object.keys(APP.ans).length;
+  var pct = Math.min(100, Math.round((done / total) * 100));
+  document.getElementById("hud-pct").textContent = pct + "%";
+  document.getElementById("prog-bar").style.width = pct + "%";
+
+  if (APP.pts >= 10) document.getElementById("stk-1").classList.add("on");
+  if (APP.spoken >= 5) document.getElementById("stk-2").classList.add("on");
+  if (APP.lab) document.getElementById("stk-3").classList.add("on");
+  if (APP.game) document.getElementById("stk-4").classList.add("on");
+  if (APP.pts >= 100) document.getElementById("stk-5").classList.add("on");
+
+  document.getElementById("cert-stu").textContent = APP.name || "بطل/ة الصف الثالث الابتدائي المتميز";
+  document.getElementById("cert-pts").textContent = APP.pts + " نقطة";
+  document.getElementById("cert-pct").textContent = pct + "%";
+  document.getElementById("cert-grd").textContent = APP.pts >= 120 ? "أديب متفوق بامتياز" : (APP.pts >= 60 ? "متفوق جداً" : "بطل مجتهد");
+  document.getElementById("cert-dt").textContent = new Date().toLocaleDateString("ar-EG");
+}
+
+function goSec(idx) {
+  playFx("clk");
+  var secs = document.querySelectorAll(".sec");
+  var btns = document.querySelectorAll(".n-btn");
+  for (var i = 0; i < secs.length; i++) {
+    secs[i].classList.remove("active");
+    btns[i].classList.remove("active");
+  }
+  secs[idx].classList.add("active");
+  btns[idx].classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+/* ==================== ALL 3 UNITS SUMMARY & GRAMMAR RULES ==================== */
+var UNITS = {
+  1: {
+    t: "الوحدة الأولى: «الْعَمَلُ وَالْأَمَلُ» (الدروس 1 – 3 + الأساليب)",
+    lessons: [
+      "نص الاستماع (ازْرَعْ نَبْتَةً): تحب مريم النباتات والورد، وطلبت من والدها شراء بذور لتزرعها في أصيص بالمنزل (يوم العطلة). في البداية لم تنبت البذور لأنها كانت غير صالحة فحزنت، ثم شجعها والدها على تكرار المحاولة وعدم اليأس حتى نجحت وفرحت برؤية الوردة.",
+      "درس القراءة (مِنْ فَضْلِكَ.. كَرِّرِ الْمُحَاوَلَةَ): تحب هبة الرسم كثيراً، وتخيلت نفسها طبيبة تعالج المرضى لتشترك في مسابقة (ارسم حلمك) التي تُعلَّق لوحاتها الفائزة على جدار المدرسة. مزقت ورقتها في اليوم الأول ليأسها، فشجعها والدها وأعطاها كراسة جديدة وكتب عليها: «من فضلك كرري محاولاتك» فتعلمت عدم الاستسلام وفازت.",
+      "درس القراءة (الْبَطَلُ الْخَفِيُّ): دخل الأستاذ أحمد معلم اللغة العربية الفصل مبتسماً وقدم لغزاً عن بطل ليس معلماً ولا مديراً، إذا غاب نشعر بنقص وبدونه لا نلعب في فناء المدرسة؛ إنه (العم أمين) حارس المدرسة الأمين الذي يحرس الطلاب وينظف الفناء، وتعلمنا أن البطل الحقيقي هو من يساعد الآخرين."
+    ],
+    gTitle: "الأساليب والتراكيب: 1. أدوات الاستفهام  |  2. المقاطع الصوتية  |  3. أسماء الإشارة (للقريب والبعيد)",
+    gRule: "أدوات الاستفهام: (مَنْ: للعاقل) • (ما/ماذا: لغير العاقل) • (هل: للإثبات أو النفي بنعم/لا) • (لماذا: للسبب)\nأسماء الإشارة: للقريب (هذا، هذه، هذان، هاتان، هؤلاء) | للبعيد (ذلك، تلك، أولئك)"
+  },
+  2: {
+    t: "الوحدة الثانية: «صِفَاتِي الْجَمِيلَةُ» (الدروس + نشيد أسرار النجاح + الأساليب)",
+    lessons: [
+      "نص الاستماع (الزَّهْرَةُ وَالصَّبَّارُ): كانت الزهرة مغرورة بجمالها وتقلل من شأن الصبار، لكن الصبار كان يخزن الماء لفصل الصيف. وعندما قلت الأمطار جفت أوراق الزهرة وضعفت بينما بقي الصبار قوياً وسقى الطائر العطشان؛ فاعترفت الزهرة بخطئها بشجاعة وسامحها الصبار، وتعلمنا التواضع وأن لكل منا ما يميزه.",
+      "درس القراءة (السَّعَادَةُ فِي الْمُسَاعَدَةِ): بادرت أميرة لمساعدة جارتها العجوز في حمل الأكياس الثقيلة دون أن يُطلب منها، وباسم يساعد جدته يوم الجمعة، ولين تساعد جارتها المريضة؛ فالسعادة الحقيقية في مساعدة الآخرين.",
+      "نشيد (أَسْرَارُ النَّجَاحِ) + درس (أَوَّلُ مَنْ رَفَعَ يَدَهُ): الإنسان الناجح يتصف بالأمل ويعمل بنشاط كالنحلة، يصون وقته ويتقن عمله ويطيع ربه. وفي حصة الرياضيات كانت (إيمان) أول من رفع يده بشجاعة لحل المسألة رغم وجود خطأ بسيط، فوصفها المعلم بالشجاعة وشجعها."
+    ],
+    gTitle: "الأساليب والتراكيب: 1. المفرد والمثنى والجمع  |  2. التنوين (الفتح والضم والكسر)  |  3. أسلوب النفي (لن - لم)",
+    gRule: "التنوين: بالضم (ٌ) • بالكسر (ٍ) • بالفتح (ً) [تنبيه: كلمة تلاميذ ممنوعة من الصرف فلا تُنوَّن!]\nأسلوب النفي: (لَنْ + فعل مضارع = لنفي المستقبل مثل: لن أسافر غدًا)  |  (لَمْ + فعل مضارع = لنفي الماضي مثل: لم ألعب أمس)"
+  },
+  3: {
+    t: "الوحدة الثالثة: «أُحِبُّ بَلَدِي» (الدروس + نشيد أخلاقنا ونشيد وطني + الأساليب)",
+    lessons: [
+      "نص الاستماع (الْعُصْفُورُ الْجَرِيءُ): بنى العصفور عشه فوق شجرة أمام بيت بطل القصة، ودافع عن عشه بكل قوة ضد الطائر الغريب حتى هرب؛ لأن كل الكائنات تدافع عن أوطانها مهما كانت صغيرة.",
+      "درس القراءة (صُنْدُوقُ الابْتِكَارِ): صنعت سلمى مقلمة جميلة من أشياء قديمة (علبة فارغة وألوان ولاصق) بمعاونة أمها، فأعجب زملاؤها بالفكرة وتعاونوا لصنع صندوق كبير من الورق المستعمل وكتبوا عليه (صندوق الابتكار) لإعادة استخدام الأشياء القديمة.",
+      "درس القراءة (وَرَقَةٌ مِنَ التَّارِيخِ): يأتي السائحون لمصر لمشاهدة الأهرام وأبي الهول والمتاحف. وبدأت الكتابة قديماً بالنقش على الحجارة، ثم صنع المصريون القدماء الورق من نبات البردي لتدوين تاريخهم."
+    ],
+    gTitle: "الأساليب والتراكيب: 1. حروف الجر (عن - على - في - إلى)  |  2. حروف العطف (ثم - فـ)  |  3. التاء المفتوحة والمربوطة والهاء",
+    gRule: "حروف العطف: (فـ: للترتيب والتعقيب السريع مثل: دق جرس الباب ففتحت) • (ثم: للترتيب والتراخي مثل: يزرع الفلاح البذور ثم يحصد الثمار)\nالتاء المربوطة (ة): تُنطق هاءً عند الوقف وتاءً عند الوصل (شجرة) | التاء المفتوحة (ت): تُنطق تاءً دائماً (جلست) | الهاء (هـ): تُنطق هاءً دائماً (وجه)"
+  }
+};
+
+function renderUnit(n, btn) {
+  if (btn) {
+    var all = document.querySelectorAll("#unit-btns .btn");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+  }
+  var u = UNITS[n];
+  var html = '<div style="background:#f0fdfa; padding:15px; border-radius:14px; border:2px solid #5eead4; margin-bottom:12px;">';
+  html += '<h3 style="color:#115e59; margin-bottom:8px;">📘 ' + u.t + '</h3><ul style="padding-right:18px;">';
+  for (var j = 0; j < u.lessons.length; j++) html += '<li style="margin-bottom:8px;">' + u.lessons[j] + '</li>';
+  html += '</ul></div>';
+  html += '<div style="background:#fefce8; border-right:5px solid #f59e0b; padding:14px; border-radius:12px;">';
+  html += '<h4 style="color:#92400e;">📐 القواعد والأساليب اللغوية: ' + u.gTitle + '</h4>';
+  html += '<div style="background:#fff; padding:10px 14px; border-radius:8px; font-weight:800; color:#78350f; margin-top:6px; white-space:pre-line;">' + u.gRule + '</div>';
+  html += '<button class="btn btn-sm btn-out" style="margin-top:8px;" onclick="sayAr(\'' + u.gTitle.replace(/\|/g, "،") + '\')">🔊 استمع للقاعدة</button></div>';
+  document.getElementById("unit-view").innerHTML = html;
+}
+
+/* ==================== COMPREHENSIVE TALKING DICTIONARY (ALL UNITS 1-3) ==================== */
+var DICT = [
+  { u: "1", w: "تحكي", m: "معناها: تروي أو تقص" },
+  { u: "1", w: "جدار", m: "معناها: حائط (والجمع: جُدُر)" },
+  { u: "1", w: "نجاحها", m: "معناها: تفوقها (والمضاد: فشلها)" },
+  { u: "1", w: "أفوز", m: "مضادها: أخسر" },
+  { u: "1", w: "بجواري", m: "معناها: بجانبي / بقربي" },
+  { u: "1", w: "ينجح", m: "مضادها: يفشل" },
+  { u: "1", w: "فناء", m: "معناها: ساحة واسعة" },
+  { u: "1", w: "حارس", m: "جمعها: حُرَّاس" },
+  { u: "1", w: "يحرسنا", m: "معناها: يحمينا" },
+  { u: "1", w: "غاب", m: "مضادها: حضر" },
+  { u: "1", w: "قبيحة", m: "مضادها: جميلة" },
+  { u: "1", w: "يخشى", m: "مرادفها: يخاف" },
+  { u: "2", w: "الناجح", m: "مضادها: الفاشل" },
+  { u: "2", w: "رفيقه", m: "مرادفها: صاحبه (والجمع: رفاقه)" },
+  { u: "2", w: "يصون", m: "مرادفها: يحفظ" },
+  { u: "2", w: "يتقن", m: "مرادفها: يجيد" },
+  { u: "2", w: "عائقًا", m: "معناها: مانعًا / حاجزًا" },
+  { u: "2", w: "تمضي", m: "معناها: تمر" },
+  { u: "2", w: "بادرت", m: "مرادفها: أسرعت" },
+  { u: "2", w: "ثقيلة", m: "مضادها: خفيفة" },
+  { u: "2", w: "المنفعة", m: "معناها: الفائدة" },
+  { u: "2", w: "السعادة", m: "مرادفها: السرور" },
+  { u: "2", w: "توجه", m: "مرادفها: ذهب" },
+  { u: "2", w: "أصمت", m: "مرادفها: أسكت (والمضاد: أتحدث)" },
+  { u: "2", w: "أتم", m: "مرادفها: أكمل" },
+  { u: "2", w: "الجرأة", m: "مرادفها: الشجاعة (والمضاد: الجبن)" },
+  { u: "3", w: "ينصتون", m: "مرادفها: يستمعون باهتمام (والمضاد: يتحدثون)" },
+  { u: "3", w: "الملائمة", m: "معناها: المناسبة" },
+  { u: "3", w: "بمعاونة", m: "معناها: بمساعدة" },
+  { u: "3", w: "تُبَيِّن", m: "معناها: توضح (والمضاد: تُخفي)" },
+  { u: "3", w: "الابتكار", m: "معناها: الاختراع" },
+  { u: "3", w: "النقش", m: "معناها: النحت / الحفر" },
+  { u: "3", w: "بالرعاية", m: "معناها: بالاهتمام" },
+  { u: "3", w: "لديه", m: "معناها: عنده" },
+  { u: "3", w: "تضيء", m: "مرادفها: تنير" },
+  { u: "3", w: "أهواه", m: "معناها: أحبه (والمضاد: أكرهه)" },
+  { u: "3", w: "أرعاه", m: "معناها: أحفظه" },
+  { u: "3", w: "أنساه", m: "مضادها: أتذكره" },
+  { u: "3", w: "الغالي", m: "معناها: العزيز" }
+];
+
+function renderDict() {
+  var q = document.getElementById("dict-q").value.trim();
+  var u = document.getElementById("dict-u").value;
+  var out = [];
+  for (var i = 0; i < DICT.length; i++) {
+    if ((u === "all" || DICT[i].u === u) && (!q || DICT[i].w.indexOf(q) !== -1 || DICT[i].m.indexOf(q) !== -1)) out.push(DICT[i]);
+  }
+  document.getElementById("dict-badge").textContent = out.length + " مفردة";
+  var html = "";
+  for (var j = 0; j < out.length; j++) {
+    html += '<div class="v-card"><div><div class="v-word">' + out[j].w + ' <span style="font-size:0.75rem; color:#64748b;">(وحدة ' + out[j].u + ')</span></div>';
+    html += '<div class="v-mean">' + out[j].m + '</div></div>';
+    html += '<button class="spk" onclick="sayAr(\'' + out[j].w + '، ' + out[j].m + '\')">🔊</button></div>';
+  }
+  document.getElementById("dict-grid").innerHTML = html;
+}
+/* ==================== 6 INTERACTIVE GRAMMAR & SPELLING SIMULATORS ==================== */
+function simSyllable(word, parts) {
+  APP.lab = true;
+  playFx("ok");
+  var arr = parts.split("/");
+  var html = '<div style="margin-bottom:6px; font-weight:800; color:#1e3a8a;">تحليل كلمة: <strong>' + word + '</strong></div>';
+  for (var i = 0; i < arr.length; i++) {
+    html += '<span class="syllable-chip">' + arr[i].trim() + '</span>';
+  }
+  html += '<div style="margin-top:6px; font-size:0.85rem; color:#16a34a; font-weight:800;">✅ قاعدة التقطيع: الساكن مع ما قبله، والمد مع الممدود، والحرف المشدد يُفك لحرفين! (+3 نقاط)</div>';
+  document.getElementById("syl-out").innerHTML = html;
+  APP.pts += 3; saveApp();
+  sayAr(word);
+}
+
+function simNeg(type) {
+  APP.lab = true;
+  playFx("ok");
+  var out = document.getElementById("neg-out");
+  if (type === "future") {
+    out.innerHTML = "⏳ <strong>لَنْ أُسَافِرَ غَدًا:</strong> استخدمنا (لَنْ) لأن الجملة تدل على <strong>المستقبل (غدًا)</strong>! (+3 نقاط)";
+    sayAr("لن أسافر غداً");
+  } else if (type === "past") {
+    out.innerHTML = "⏮️ <strong>لَمْ يَلْعَبْ فَرِيقِي أَمْسِ:</strong> استخدمنا (لَمْ) لأن الجملة تدل على <strong>الماضي (أمس)</strong>! (+3 نقاط)";
+    sayAr("لم يلعب فريقي أمس");
+  } else {
+    out.innerHTML = "🛡️ <strong>أَنَا لَمْ أُلَوِّثْ مَاءَ النِّيلِ:</strong> نفي حدوث الفعل في الماضي باستخدام (لَمْ)! (+3 نقاط)";
+    sayAr("أنا لم ألوث ماء النيل");
+  }
+  APP.pts += 3; saveApp();
+}
+
+function simNumber(sg, du, pl) {
+  APP.lab = true;
+  playFx("ok");
+  document.getElementById("num-out").innerHTML =
+    "🔹 <strong>المفرد (واحد):</strong> " + sg + "<br>" +
+    "🔸 <strong>المثنى (اثنان):</strong> " + du + "<br>" +
+    "🔶 <strong>الجمع (أكثر من اثنين):</strong> " + pl + " (+3 نقاط)";
+  APP.pts += 3; saveApp();
+  sayAr(sg + "، " + du + "، " + pl);
+}
+
+function simDemo(word, desc) {
+  APP.lab = true;
+  playFx("ok");
+  document.getElementById("demo-out").innerHTML = "👉 <strong>" + word + ":</strong> " + desc + " (+3 نقاط)";
+  APP.pts += 3; saveApp();
+  sayAr(desc);
+}
+
+function simTanween(w) {
+  APP.lab = true;
+  playFx("ok");
+  var out = document.getElementById("tan-out");
+  if (w === "تلاميذ") {
+    out.innerHTML = "⚠️ <strong>تنبيه هام (صفحة 32):</strong> كلمة <strong>(تلاميذ)</strong> ممنوعة من الصرف، لذلك <strong>لا تُنوَّن أبداً</strong> (نقول: هؤلاء تلاميذُ متفوقون)! (+5 نقاط)";
+    APP.pts += 5;
+  } else if (w === "قلم") {
+    out.innerHTML = "🔔 <strong>تنوين كلمة (قلم):</strong><br>• بالضم: <strong>قلمٌ</strong> • بالكسر: <strong>قلمٍ</strong> • بالفتح: <strong>قلمًا</strong> (تُزاد ألف بعد تنوين الفتح) (+3 نقاط)";
+    APP.pts += 3;
+  } else {
+    out.innerHTML = "🔔 <strong>تنوين كلمة (سماء):</strong><br>• بالضم: <strong>سماءٌ</strong> • بالكسر: <strong>سماءٍ</strong> • بالفتح: <strong>سماءً</strong> (لا تُزاد ألف بعد الهمزة المسبوقة بألف مد!) (+3 نقاط)";
+    APP.pts += 3;
+  }
+  saveApp();
+}
+
+function simTaa(t) {
+  APP.lab = true;
+  playFx("ok");
+  var out = document.getElementById("taa-out");
+  if (t === "ت") {
+    out.innerHTML = "✅ <strong>التاء المفتوحة (ت):</strong> تُنطق (تاءً) عند الوقف وعند الوصل، مثل: <strong>جلستُ، رأيتُ، بيتٌ، معلوماتٌ، خضراواتٌ</strong>. (+3 نقاط)";
+  } else if (t === "ة") {
+    out.innerHTML = "✅ <strong>التاء المربوطة (ة):</strong> تُنطق (هاءً) عند الوقف و(تاءً) عند الوصل، مثل: <strong>حديقةٌ، شجرةٌ، معلمةٌ، زهرةٌ</strong>. (+3 نقاط)";
+  } else {
+    out.innerHTML = "✅ <strong>الهاء المربوطة (هـ):</strong> تُنطق (هاءً) دائماً عند الوقف وعند الوصل، مثل: <strong>وجهٌ، مياهٌ، جنيهٌ، فواكهُ</strong>. (+3 نقاط)";
+  }
+  APP.pts += 3; saveApp();
+}
+
+/* ==================== TOUCH CLASSIFICATION BASKETS GAME ==================== */
+var BASKETS = [
+  {
+    bs: [{ id: "sg", t: "1️⃣ المفرد" }, { id: "du", t: "2️⃣ المثنى" }, { id: "pl", t: "3️⃣ الجمع" }],
+    it: [
+      { txt: "زهرة", c: "sg" }, { txt: "قلم", c: "sg" },
+      { txt: "ولدان", c: "du" }, { txt: "صورتان", c: "du" },
+      { txt: "معلمون", c: "pl" }, { txt: "رحلات", c: "pl" }
+    ]
+  },
+  {
+    bs: [{ id: "td", t: "🔔 تنوين الضم (ٌ)" }, { id: "tk", t: "🔔 تنوين الكسر (ٍ)" }, { id: "tf", t: "🔔 تنوين الفتح (ً)" }],
+    it: [
+      { txt: "مدرسةٌ", c: "td" }, { txt: "علمٌ", c: "td" },
+      { txt: "كتابٍ", c: "tk" }, { txt: "جيرانٍ", c: "tk" },
+      { txt: "قلمًا", c: "tf" }, { txt: "سماءً", c: "tf" }
+    ]
+  },
+  {
+    bs: [{ id: "tm", t: "تاء مفتوحة (ت)" }, { id: "tr", t: "تاء مربوطة (ة)" }, { id: "ha", t: "هاء مربوطة (هـ)" }],
+    it: [
+      { txt: "جلست", c: "tm" }, { txt: "بيت", c: "tm" },
+      { txt: "حديقة", c: "tr" }, { txt: "صديقة", c: "tr" },
+      { txt: "وجه", c: "ha" }, { txt: "مياه", c: "ha" }
+    ]
+  }
+];
+var curBsk = 0, bPool = [], selBskItem = null;
+
+function loadBasket(idx, btn) {
+  if (btn) {
+    var all = document.querySelectorAll("#sec-3 .card:first-child .btn-out");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+  }
+  curBsk = idx; selBskItem = null;
+  bPool = [];
+  var src = BASKETS[idx].it;
+  for (var j = 0; j < src.length; j++) bPool.push({ id: j, txt: src[j].txt, c: src[j].c });
+  bPool.sort(function() { return Math.random() - 0.5; });
+  document.getElementById("bsk-fb").textContent = "";
+  drawBasket();
+}
+
+function drawBasket() {
+  var pHtml = "";
+  for (var i = 0; i < bPool.length; i++) {
+    var s = (selBskItem && selBskItem.id === bPool[i].id) ? " sel" : "";
+    pHtml += '<span class="chip' + s + '" onclick="pickBskItem(' + bPool[i].id + ')">' + bPool[i].txt + '</span>';
+  }
+  document.getElementById("bsk-pool").innerHTML = pHtml || '<strong style="color:#16a34a;">🎉 أحسنت! تم تصنيف جميع الكلمات بنجاح!</strong>';
+
+  var bs = BASKETS[curBsk].bs;
+  var gHtml = "";
+  for (var j = 0; j < bs.length; j++) {
+    gHtml += '<div class="basket" onclick="dropBsk(\'' + bs[j].id + '\')"><div class="b-top">' + bs[j].t + '</div><div id="bcol-' + bs[j].id + '"></div></div>';
+  }
+  document.getElementById("bsk-grid").innerHTML = gHtml;
+}
+
+function pickBskItem(id) {
+  playFx("clk");
+  for (var i = 0; i < bPool.length; i++) { if (bPool[i].id === id) selBskItem = bPool[i]; }
+  drawBasket();
+}
+
+function dropBsk(bid) {
+  var fb = document.getElementById("bsk-fb");
+  if (!selBskItem) { fb.style.color = "#b45309"; fb.textContent = "⚠️ اضغط على بطاقة من الأعلى أولاً لتحديدها!"; return; }
+  if (selBskItem.c === bid) {
+    playFx("ok");
+    var savedTxt = selBskItem.txt;
+    var nextPool = [];
+    for (var i = 0; i < bPool.length; i++) { if (bPool[i].id !== selBskItem.id) nextPool.push(bPool[i]); }
+    bPool = nextPool;
+    selBskItem = null;
+    drawBasket();
+    var col = document.getElementById("bcol-" + bid);
+    if (col) col.innerHTML += '<div style="background:#dcfce7; padding:4px 8px; border-radius:6px; margin-top:4px; font-weight:700;">✅ ' + savedTxt + '</div>';
+    fb.style.color = "#16a34a"; fb.textContent = "✅ تصنيف صحيح! (+5 نقاط)";
+    APP.pts += 5; APP.game = true; saveApp();
+  } else {
+    playFx("no");
+    fb.style.color = "#dc2626"; fb.textContent = "❌ سلة خاطئة، حاول مرة أخرى!";
+  }
+}
+
+/* ==================== SEQUENCE ORDERING GAME ==================== */
+var ORDERS = [
+  { steps: ["1. العنوان", "2. البداية", "3. الشخصيات", "4. الأحداث", "5. النهاية"] },
+  { steps: ["1. لم", "2. يهمل", "3. التلميذ", "4. المجتهد", "5. دروسه."] },
+  { steps: ["1. لن", "2. نلقي", "3. القمامة", "4. في", "5. الشارع."] }
+];
+var curOrd = 0, oPool = [], oSel = [];
+
+function loadOrder(idx) {
+  curOrd = idx; oSel = [];
+  oPool = [];
+  for (var i = 0; i < ORDERS[idx].steps.length; i++) {
+    oPool.push(ORDERS[idx].steps[i].replace(/^\d+\.\s*/, ""));
+  }
+  oPool.sort(function() { return Math.random() - 0.5; });
+  document.getElementById("ord-fb").textContent = "";
+  drawOrder();
+}
+
+function drawOrder() {
+  var sHtml = "", pHtml = "";
+  for (var i = 0; i < oSel.length; i++) {
+    sHtml += '<div class="chip" style="background:#dbeafe;" onclick="unpickOrd(' + i + ')"><strong>' + (i + 1) + '.</strong> ' + oSel[i] + '</div>';
+  }
+  for (var j = 0; j < oPool.length; j++) {
+    pHtml += '<div class="chip" onclick="pickOrd(' + j + ')">' + oPool[j] + '</div>';
+  }
+  document.getElementById("ord-sel").innerHTML = sHtml || '<span style="color:#64748b;">اضغط على البطاقات بالأسفل بالترتيب الصحيح...</span>';
+  document.getElementById("ord-pool").innerHTML = pHtml;
+}
+
+function pickOrd(i) { playFx("clk"); oSel.push(oPool[i]); oPool.splice(i, 1); drawOrder(); }
+function unpickOrd(i) { playFx("clk"); oPool.push(oSel[i]); oSel.splice(i, 1); drawOrder(); }
+
+function checkOrder() {
+  var fb = document.getElementById("ord-fb");
+  var correct = ORDERS[curOrd].steps;
+  if (oSel.length < correct.length) { fb.style.color = "#b45309"; fb.textContent = "⚠️ اختر جميع البطاقات أولاً!"; return; }
+  var ok = true;
+  for (var i = 0; i < correct.length; i++) {
+    if (oSel[i] !== correct[i].replace(/^\d+\.\s*/, "")) ok = false;
+  }
+  if (ok) {
+    playFx("ok");
+    fb.style.color = "#16a34a"; fb.textContent = "🎉 ترتيب ممتاز وصحيح 100%! (+15 نقطة)";
+    APP.pts += 15; APP.game = true; saveApp();
+  } else {
+    playFx("no");
+    fb.style.color = "#dc2626"; fb.textContent = "❌ يوجد خطأ في الترتيب، اضغط على أي بطاقة لإعادتها.";
+  }
+}
+
+/* ==================== POEMS & WRITING SECTION ==================== */
+var POEMS_LIST = [
+  {
+    t: "1. نشيد: (أَسْرَارُ النَّجَاحِ) - الوحدة الثانية",
+    lines: "النَّاجِحُ الْبَطَلْ   رَفِيقُهُ الْأَمَلْ\nيَعِيشُ يَوْمَهُ   كَنَحْلَةِ الْعَسَلْ\nلِحُلْمِهِ سَعَى   لَمْ يَعْرِفِ الْكَسَلْ\nيَصُونُ وَقْتَهُ   وَيُتْقِنُ الْعَمَلْ\nيُطِيعُ رَبَّهُ   إِنْ قَالَ أَوْ فَعَلْ",
+    exp: "الشرح: الإنسان الناجح يتفائل بالأمل، ويعمل بنشاط كالنحلة، ولا يعرف الكسل، ويحافظ على وقته، ويتقن عمله، ويطيع الله في أقواله وأفعاله."
+  },
+  {
+    t: "2. نشيد: (أَخْلَاقُنَا) - الوحدة الثالثة",
+    lines: "أَخْلَاقُنَا جَمِيلَةٌ   كَالشَّمْسِ فِي السَّمَاءِ\nتُضِيءُ كُلَّ شَيْءٍ   بِالصِّدْقِ وَالْوَفَاءِ\nلِلْخَيْرِ نَحْيَا دَوْمًا   وَالْحُبِّ وَالْإِخَاءِ\nأَخْلَاقُنَا كُنُوزٌ   تَزِيدُ بِالْعَطَاءِ",
+    exp: "الشرح: شبه الشاعر الأخلاق الجميلة بالشمس التي تضيء الكون بالصدق والوفاء، وشبهها بالكنوز التي تزيد بالعطاء وحب الخير."
+  },
+  {
+    t: "3. نشيد: (وَطَنِي) - الوحدة الثالثة",
+    lines: "وَطَنِي وَطَنِي   مَا أَغْلَاهُ\nهُوَ فِي قَلْبِي   لَا أَنْسَاهُ\nأَنَا أَبْنِيهِ   أَنَا أَرْعَاهُ\nوَطَنِي الْغَالِي   أَنَا أَهْوَاهُ",
+    exp: "الشرح: يعبر الشاعر عن حبه الشديد لوطنه الغالي الذي يسكن في قلبه ولا ينساه أبداً، وواجبه أن يبنيه ويرعاه ويحافظ عليه."
+  }
+];
+
+function renderPoemsTab(btn) {
+  if (btn) {
+    var all = document.querySelectorAll("#sec-4 .sub-bar .btn");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+  }
+  var html = "";
+  for (var i = 0; i < POEMS_LIST.length; i++) {
+    html += '<div class="poem-box"><h3 style="color:#115e59; margin-bottom:8px;">🎵 ' + POEMS_LIST[i].t + '</h3>';
+    html += '<div style="white-space:pre-line; line-height:2; font-size:1.15rem; margin-bottom:10px;">' + POEMS_LIST[i].lines + '</div>';
+    html += '<div style="background:#fff; padding:10px; border-radius:10px; font-size:0.92rem; color:#1e293b; text-align:right;">💡 ' + POEMS_LIST[i].exp + '</div>';
+    html += '<button class="btn btn-sm btn-sec" style="margin-top:8px;" onclick="sayPoem(' + i + ')">🔊 استمع للنشيد</button></div>';
+  }
+  document.getElementById("pw-view").innerHTML = html;
+}
+function sayPoem(i) { sayAr(POEMS_LIST[i].lines.replace(/\n/g, "، ")); }
+
+function renderWritingTab(btn) {
+  if (btn) {
+    var all = document.querySelectorAll("#sec-4 .sub-bar .btn");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    btn.classList.add("active");
+  }
+  var stories = [
+    { t: "1. القصة المصورة: مسابقة السباحة (ص 12)", p: "أراد الطفل أن يتعلم السباحة؛ ليفوز بالمركز الأول في مسابقة السباحة التي أعلنت عنها المدرسة، فاشترك في نادي السباحة وظل المدرب يساعده حتى تمكن منها بمهارة، وعندما جاء وقت المسابقة فاز بالمركز الأول وحقق هدفه، وصار سعيدًا." },
+    { t: "2. القصة المصورة: يوم في حياة طالب (ص 20)", p: "يستيقظ الطفل مبكرًا وهو يشعر بالحماس، ثم ينهض ويغسل وجهه ويتناول الطعام قبل أن يذهب إلى المدرسة، ثم يذهب إلى مدرسته بكل نشاط؛ ليتعلم معلومات جديدة." },
+    { t: "3. القصة المصورة: العصفور الحر (ص 53)", p: "وجد الطفل طائرًا جريحًا، فأخذه وعالجه واعتنى به، ثم وضعه في قفص، ولكنه لاحظ أن العصفور حزين، فأطلق سراحه وأخذ العصفور يغرد سعيدًا." },
+    { t: "4. تغيير نهاية قصة: مالك والقطة الجائعة (ص 33)", p: "النهاية الجديدة المبتكرة: قرر مالك أن يعود إلى منزله ويستأذن والدته ليطعم القطة؛ فساعدته أمه ووضعا الطعام للقطة، فأكلت وهي سعيدة." },
+    { t: "5. تغيير نهاية قصة: سباق الجري (خالد ويوسف) (ص 33)", p: "النهاية الجديدة المبتكرة: انتبه خالد الذي كان خلفه بمسافة بعيدة، فشجعه قائلاً: «انهض يا يوسف ولا تستسلم» فنهض يوسف وأكملا السباق سويًّا." },
+    { t: "6. تغيير نهاية قصة: صالح والرجل العجوز (ص 73)", p: "النهاية الجديدة المبتكرة: توقف صالح عن اللعب وأسرع إلى الرجل وساعده على النهوض والذهاب إلى الطبيب؛ واعتذر له، فسامحه الرجل." }
+  ];
+  var html = '<div class="grid-2">';
+  for (var i = 0; i < stories.length; i++) {
+    html += '<div style="background:#f8fafc; padding:14px; border-radius:12px; border:1.5px solid #cbd5e1;">';
+    html += '<h4 style="color:#115e59; margin-bottom:6px;">✍️ ' + stories[i].t + '</h4>';
+    html += '<p style="background:#fff; padding:10px; border-radius:8px; font-size:0.92rem;">' + stories[i].p + '</p></div>';
+  }
+  html += '</div>';
+  document.getElementById("pw-view").innerHTML = html;
+}
+/* ==================== COMPREHENSIVE ARABIC QUIZ BANK (PART 1: UNITS 1 & 2) ==================== */
+var QUIZ_DATA = [
+  // الوحدة الأولى: ازرع نبتة + من فضلك كرر المحاولة + البطل الخفي
+  { id: 1, s: "U1", tag: "الوحدة 1 • ازرع نبتة (ص 2)", q: "[صواب أم خطأ] طلبت مريم من والدها أن يشتري لها بعض البذور.", o: ["صواب (✓)", "خطأ (✗)"], a: 0, e: "صواب! طلبت مريم من والدها شراء بعض البذور لتزرعها في أصيص." },
+  { id: 2, s: "U1", tag: "الوحدة 1 • ازرع نبتة (ص 2)", q: "لماذا لم تنجح مريم في زراعة الورد في أول الأمر؟", o: ["لأن البذور كانت غير صالحة", "لأنها لم تسقها بالماء", "لأن الجو كان باردًا جدًا", "لأنها نسيتها في المكتبة"], a: 0, e: "لم تنبت البذور في البداية لأنها كانت غير صالحة." },
+  { id: 3, s: "U1", tag: "الوحدة 1 • كرر المحاولة (ص 3)", q: "هواية هبة التي تحبها هي .........", o: ["الرسم", "القراءة", "السباحة", "الجري"], a: 0, e: "تحب هبة الرسم كثيرًا واشتركت في مسابقة (ارسم حلمك)." },
+  { id: 4, s: "U1", tag: "الوحدة 1 • كرر المحاولة (ص 4)", q: "تخيلت هبة نفسها ......... تعالج المرضى.", o: ["طبيبة", "معلمة", "كاتبة", "مهندسة"], a: 0, e: "تخيلت هبة نفسها طبيبة تعالج المرضى." },
+  { id: 5, s: "U1", tag: "الوحدة 1 • التقييم الأسبوعي (أ)", q: "معنى كلمة (تحكي) في قولنا: وقفت هبة تحكي لزملائها رحلة نجاحها .........", o: ["تروي أو تقص", "تكتب", "ترسم", "تسمع"], a: 0, e: "تحكي معناها تروي أو تقص." },
+  { id: 6, s: "U1", tag: "الوحدة 1 • التقييم الأسبوعي (ب)", q: "معنى كلمة (جدار) في قولنا: ستُعلَّق على جدار المدرسة .........", o: ["حائط", "باب", "نافذة", "فناء"], a: 0, e: "جدار معناها حائط." },
+  { id: 7, s: "U1", tag: "الوحدة 1 • التقييم الأسبوعي (ج)", q: "معنى كلمة (نجاحها) في قولنا: تحكي لزملائها رحلة نجاحها .........", o: ["تفوقها", "تعبها", "سفرها", "لعبها"], a: 0, e: "نجاحها معناها تفوقها." },
+  { id: 8, s: "U1", tag: "الوحدة 1 • كرر المحاولة (ص 7)", q: "مضاد كلمة (أخسر) .........", o: ["أفوز", "أحاول", "أرسم", "أنجح"], a: 0, e: "مضاد أخسر: أفوز." },
+  { id: 9, s: "U1", tag: "الوحدة 1 • التقييم الأسبوعي (ص 9)", q: "معنى كلمة (بجواري) في قولنا: جلس والدي بجواري .........", o: ["بجانبي", "أمامي", "خلفي", "فوقي"], a: 0, e: "بجواري معناها بجانبي." },
+  { id: 10, s: "U1", tag: "الوحدة 1 • البطل الخفي (ص 13)", q: "[صواب أم خطأ] الأستاذ أحمد معلم مادة اللغة الإنجليزية بالمدرسة.", o: ["خطأ (✗)", "صواب (✓)"], a: 0, e: "خطأ! الأستاذ أحمد معلم مادة اللغة العربية." },
+  { id: 11, s: "U1", tag: "الوحدة 1 • البطل الخفي (ص 13)", q: "مرادف كلمة (فناء) .........", o: ["ساحة واسعة", "مزرعة", "حديقة", "فصل"], a: 0, e: "فناء معناها ساحة واسعة." },
+  { id: 12, s: "U1", tag: "الوحدة 1 • البطل الخفي (ص 13)", q: "جمع كلمة (حارس) .........", o: ["حُرَّاس", "حورس", "حرسوا", "محارس"], a: 0, e: "جمع حارس: حُرَّاس." },
+  { id: 13, s: "U1", tag: "الوحدة 1 • التقييم الأسبوعي (ص 16)", q: "مرادف كلمة (يحمينا) في الفقرة .........", o: ["يحرسنا", "ينظفنا", "يخافنا", "يضحكنا"], a: 0, e: "يحرسنا معناها يحمينا." },
+  { id: 14, s: "U1", tag: "الوحدة 1 • التقييم الأسبوعي (ص 21)", q: "من البطل الحقيقي كما فهمت من درس (البطل الخفي)؟", o: ["الشخص الذي يساعد الآخرين ويكون له دور في حياتهم", "الممثل المشهور فقط", "اللاعب الذي يفوز بالكأس فقط", "من يجلس في بيته"], a: 0, e: "البطل الحقيقي هو الشخص الذي يساعد الآخرين ويكون له دور في حياتهم." },
+
+  // الوحدة الثانية: أسرار النجاح + الزهرة والصبار + السعادة في المساعدة + أول من رفع يده
+  { id: 15, s: "U2", tag: "الوحدة 2 • نشيد أسرار النجاح (ص 23)", q: "مضاد كلمة (الناجح) .........", o: ["الفاشل", "المجتهد", "النشيط", "المتفوق"], a: 0, e: "مضاد الناجح: الفاشل." },
+  { id: 16, s: "U2", tag: "الوحدة 2 • نشيد أسرار النجاح (ص 23)", q: "(يعيش يومه كنحلة العسل) هذه العبارة تعبير .........", o: ["غير حقيقي (مجازي)", "حقيقي"], a: 0, e: "تعبير غير حقيقي شبه فيه الشاعر الإنسان النشيط بالنحلة." },
+  { id: 17, s: "U2", tag: "الوحدة 2 • نشيد أسرار النجاح (ص 24)", q: "مرادف كلمة (يصون) في البيت: يصون وقته ويتقن العمل .........", o: ["يحفظ", "يضيع", "ينسى", "يترك"], a: 0, e: "يصون معناها يحفظ." },
+  { id: 18, s: "U2", tag: "الوحدة 2 • نشيد أسرار النجاح (ص 24)", q: "مرادف كلمة (يتقن) .........", o: ["يجيد", "يهمل", "يكسل", "يؤجل"], a: 0, e: "يتقن معناها يجيد." },
+  { id: 19, s: "U2", tag: "الوحدة 2 • الزهرة والصبار (ص 28)", q: "[صواب أم خطأ] نبات الصبار يخزن الماء لفصل الصيف.", o: ["صواب (✓)", "خطأ (✗)"], a: 0, e: "صواب! نبات الصبار يخزن الماء لفصل الصيف." },
+  { id: 20, s: "U2", tag: "الوحدة 2 • الزهرة والصبار (ص 29)", q: "لماذا وصف الصبار الزهرة بأنها شجاعة؟", o: ["لأنها اعترفت بخطئها", "لأنها سقت الطائر", "لأنها خزنت الماء", "لأنها هربت من الحديقة"], a: 0, e: "وصفها بالشجاعة لأنها اعترفت بخطئها واعتذرت." },
+  { id: 21, s: "U2", tag: "الوحدة 2 • السعادة في المساعدة (ص 31)", q: "مرادف كلمة (بادرت) في قول أميرة: فبادرت ناحيتها وساعدتها .........", o: ["أسرعت", "تأخرت", "جلست", "تراجعت"], a: 0, e: "بادرت معناها أسرعت." },
+  { id: 22, s: "U2", tag: "الوحدة 2 • السعادة في المساعدة (ص 31)", q: "معنى كلمة (عائق) في قولنا: الصخرة عائق أمام السيارات .........", o: ["مانع / حاجز", "طريق", "مساعدة", "سرعة"], a: 0, e: "عائق معناها مانع أو حاجز." },
+  { id: 23, s: "U2", tag: "الوحدة 2 • التقييم الأسبوعي (ص 34)", q: "معنى كلمة (المنفعة) في قول المعلمة: نحقق المنفعة لهم ولنا أيضًا .........", o: ["الفائدة", "الخسارة", "التعب", "الحزن"], a: 0, e: "المنفعة معناها الفائدة." },
+  { id: 24, s: "U2", tag: "الوحدة 2 • أول من رفع يده (ص 36)", q: "مرادف كلمة (توجه) في قولنا: توجه السائح لمشاهدة الأهرامات .........", o: ["ذهب", "عاد", "وقف", "جلس"], a: 0, e: "توجه معناها ذهب." },
+  { id: 25, s: "U2", tag: "الوحدة 2 • أول من رفع يده (ص 36)", q: "من أول من رفع يده في الفصل لحل مسألة الرياضيات؟", o: ["إيمان", "هبة", "أميرة", "سلمى"], a: 0, e: "كانت إيمان أول من رفعت يدها بشجاعة." },
+  { id: 26, s: "U2", tag: "الوحدة 2 • التقييم الأسبوعي (ص 39)", q: "مرادف كلمة (الجرأة) .........", o: ["الشجاعة", "الجبن", "الخوف", "الكسل"], a: 0, e: "الجرأة معناها الشجاعة ومضادها الجبن." }
+];
+/* ==================== COMPREHENSIVE ARABIC QUIZ BANK (PART 2: UNIT 3, GRAMMAR & FINAL REVISION) ==================== */
+var QUIZ_PART2 = [
+  // الوحدة الثالثة: العصفور الجريء + صندوق الابتكار + ورقة من التاريخ + نشيد أخلاقنا + نشيد وطني
+  { id: 27, s: "U3", tag: "الوحدة 3 • العصفور الجريء (ص 51)", q: "أين بنى العصفور عشه؟", o: ["فوق شجرة أمام بيت بطل القصة", "داخل قفص في المدرسة", "على سطح المنزل", "فوق جبل بعيد"], a: 0, e: "بنى العصفور عشه فوق شجرة أمام بيت بطل القصة." },
+  { id: 28, s: "U3", tag: "الوحدة 3 • العصفور الجريء (ص 51)", q: "كيف تقف الفيلة حول صغارها؟ ولماذا؟", o: ["تقف في شكل دائرة؛ لتدافع عنها", "تقف في صف واحد؛ لتنام", "تجري بعيدًا؛ لتلعب", "تقف تحت الأشجار؛ لتأكل"], a: 0, e: "تقف الفيلة في شكل دائرة حول صغارها؛ لتدافع عنها." },
+  { id: 29, s: "U3", tag: "الوحدة 3 • صندوق الابتكار (ص 52)", q: "مرادف كلمة (ينصتون) في قولنا: كان الأطفال ينصتون لسلمى بإعجاب شديد .........", o: ["يستمعون باهتمام", "يتحدثون بصوت عالٍ", "يلعبون بالورق", "ينظرون من النافذة"], a: 0, e: "ينصتون معناها يستمعون باهتمام." },
+  { id: 30, s: "U3", tag: "الوحدة 3 • صندوق الابتكار (ص 52)", q: "ماذا صنع زملاء سلمى من الورق المستعمل؟", o: ["صندوقًا كبيرًا وكتبوا عليه (صندوق الابتكار)", "طائرة ورقية", "مقلمة صغيرة", "لوحة فنية"], a: 0, e: "تعاونوا وصنعوا من الورق المستعمل صندوقًا كبيرًا وكتبوا عليه (صندوق الابتكار)." },
+  { id: 31, s: "U3", tag: "الوحدة 3 • التقييم الأسبوعي (ص 54)", q: "معنى كلمة (معاونة) في قول سلمى: صنعتها بمعاونة أمي .........", o: ["مساعدة", "مراقبة", "منافسة", "مخالفة"], a: 0, e: "معاونة معناها مساعدة." },
+  { id: 32, s: "U3", tag: "الوحدة 3 • صندوق الابتكار (ص 56)", q: "يعرض التلاميذ فكرهم في حصة .........", o: ["النشاط", "التربية الفنية", "العلوم", "الرياضيات"], a: 0, e: "وعدتهم المعلمة أن تجعل حصة النشاط القادمة لشرح كيفية تنفيذ فكرهم." },
+  { id: 33, s: "U3", tag: "الوحدة 3 • ورقة من التاريخ (ص 61)", q: "معنى كلمة (النقش) في قولنا: تعلمت النقش على الخشب .........", o: ["النحت / الحفر", "التلوين", "الطي", "القص"], a: 0, e: "النقش معناه النحت والحفر." },
+  { id: 34, s: "U3", tag: "الوحدة 3 • ورقة من التاريخ (ص 61)", q: "ممَّ صنع المصري القديم الورق؟", o: ["من نبات البردي", "من شجر التفاح", "من الصخور", "من القطن"], a: 0, e: "صنع المصريون القدماء الورق من نبات البردي." },
+  { id: 35, s: "U3", tag: "الوحدة 3 • نشيد أخلاقنا (ص 40)", q: "[صواب أم خطأ] صوَّر الشاعر الأخلاق الجميلة بالقمر المنير.", o: ["خطأ (✗)", "صواب (✓)"], a: 0, e: "خطأ! صوَّر الشاعر الأخلاق الجميلة بالشمس في السماء وبالكنوز." },
+  { id: 36, s: "U3", tag: "الوحدة 3 • نشيد وطني (ص 66)", q: "معنى كلمة (أرعاه) في البيت: أنا أبنيه.. أنا أرعاه .........", o: ["أحفظه", "أنساه", "أتركه", "أهجره"], a: 0, e: "أرعاه معناها أحفظه." },
+  { id: 37, s: "U3", tag: "الوحدة 3 • نشيد وطني (ص 66)", q: "مضاد كلمة (أنساه) .........", o: ["أتذكره", "أحبه", "أبنيه", "أغليه"], a: 0, e: "مضاد أنساه: أتذكره." },
+
+  // الأساليب والتراكيب والإملاء (الاستفهام + الإشارة + المفرد والمثنى والجمع + التنوين + النفي + حروف الجر والعطف + التاء)
+  { id: 38, s: "GRAM", tag: "أساليب • أدوات الاستفهام (ص 7)", q: "......... تذاكر دروسك؟ — لأحصل على درجات عالية.", o: ["لماذا", "مَنْ", "هل", "ما"], a: 0, e: "نستخدم (لماذا) للسؤال عن السبب." },
+  { id: 39, s: "GRAM", tag: "أساليب • أدوات الاستفهام (ص 7)", q: "......... لاعبك المفضل؟ — محمد صلاح لاعبي المفضل.", o: ["مَنْ", "ما", "هل", "أين"], a: 0, e: "نستخدم (مَنْ) للسؤال عن العاقل." },
+  { id: 40, s: "GRAM", tag: "أساليب • أسماء الإشارة (ص 18)", q: "......... تلاميذ مجتهدون. (اسم إشارة للبعيد)", o: ["أولئك", "هؤلاء", "تلك", "ذلك"], a: 0, e: "(أولئك) اسم إشارة للجمع العاقل البعيد." },
+  { id: 41, s: "GRAM", tag: "أساليب • أسماء الإشارة (ص 18)", q: "......... نجوم عالية. (اسم إشارة للبعيد)", o: ["تلك", "أولئك", "هؤلاء", "ذلك"], a: 0, e: "(تلك) تُستخدم للمفردة المؤنثة البعيدة ولجمع غير العاقل البعيد." },
+  { id: 42, s: "GRAM", tag: "أساليب • المفرد والمثنى والجمع (ص 32)", q: "الزجاجتان .........", o: ["فارغتان", "فارغ", "فارغان", "فارغات"], a: 0, e: "الزجاجتان مثنى مؤنث، فنختار المثنى المؤنث (فارغتان)." },
+  { id: 43, s: "GRAM", tag: "إملاء • التنوين والممنوع من الصرف (ص 32)", q: "أي كلمة من الكلمات الآتية ممنوعة من الصرف ولا تُنوَّن؟", o: ["تلاميذ", "مدرسة", "قلم", "علم"], a: 0, e: "كلمة (تلاميذ) ممنوعة من الصرف فلا يدخلها التنوين." },
+  { id: 44, s: "GRAM", tag: "أساليب • أسلوب النفي (ص 37)", q: "......... نسافر إلى الأقصر غدًا.", o: ["لن", "لم", "لا", "ليس"], a: 0, e: "(لن) تُستخدم لنفي الفعل في المستقبل (غدًا)." },
+  { id: 45, s: "GRAM", tag: "أساليب • أسلوب النفي (ص 37)", q: "......... نذهب إلى النادي أمس.", o: ["لم", "لن", "لا", "ما"], a: 0, e: "(لم) تُستخدم لنفي الفعل في الماضي (أمس)." },
+  { id: 46, s: "GRAM", tag: "إملاء • التنوين (ص 37)", q: "قرأت ......... من القصة. (اختر الرسم الإملائي الصحيح)", o: ["جزءًا", "جزءن", "جزء", "جزءاٌ"], a: 0, e: "الهمزة المتطرفة بعد ساكن تُرسم بعدها ألف تنوين الفتح: جزءًا." },
+  { id: 47, s: "GRAM", tag: "أساليب • حروف الجر (ص 57)", q: "الكرة ......... الطاولة.", o: ["على", "عن", "إلى", "من"], a: 0, e: "حرف الجر المناسب: على الطاولة." },
+  { id: 48, s: "GRAM", tag: "إملاء • التاء المفتوحة والمربوطة (ص 57)", q: "اختر التصويب الصحيح للكلمة المخطوطة: قرأت (معلوماة) عن الطاقة الكهربية.", o: ["معلومات", "معلومة", "معلوماه", "معلومه"], a: 0, e: "جمع المؤنث السالم ينتهي بتاء مفتوحة: معلومات." },
+  { id: 49, s: "GRAM", tag: "أساليب • حروف العطف (ص 62)", q: "ركلتُ الكرة بقوة ......... دخلت المرمى.", o: ["فـ", "ثم", "أو", "و"], a: 0, e: "حرف العطف (فـ) يفيد السرعة والتعقيب المباشر." },
+  { id: 50, s: "GRAM", tag: "أساليب • حروف العطف (ص 62)", q: "يزرع الفلاح البذور ......... يحصد الثمار.", o: ["ثم", "فـ", "أو", "لكن"], a: 0, e: "حرف العطف (ثم) يفيد الترتيب والتراخي (مرور فترة زمنية)." },
+
+  // المراجعة العامة على الوحدة الثالثة والفصل الدراسي (صفحات 72 - 80)
+  { id: 51, s: "REV", tag: "المراجعة العامة • ص 72", q: "ابتعد الطفل ......... أمه.", o: ["عن", "على", "في", "إلى"], a: 0, e: "ابتعد الطفل عن أمه." },
+  { id: 52, s: "REV", tag: "المراجعة العامة • ص 72", q: "دق جرس المدرسة ......... أسرعتُ إلى الفصل.", o: ["فـ", "ثم", "أو", "و"], a: 0, e: "دق جرس المدرسة فأسرعت إلى الفصل (ترتيب وتعقيب سريع)." },
+  { id: 53, s: "REV", tag: "المراجعة العامة • ص 78", q: "......... طلاب مجتهدون.", o: ["هؤلاء", "هذا", "هذان", "تلك"], a: 0, e: "(هؤلاء) للجمع العاقل القريب." },
+  { id: 54, s: "REV", tag: "المراجعة العامة • ص 78", q: "عُدْتُ من المدرسة ......... تناولتُ الغذاء.", o: ["ثم", "فـ", "أو", "بل"], a: 0, e: "عُدتُ من المدرسة ثم تناولت الغذاء." },
+  { id: 55, s: "REV", tag: "المراجعة العامة • ص 79", q: "[صواب أم خطأ] عناصر كتابة القصة هي المكان والزمان والشخصيات فقط.", o: ["خطأ (✗)", "صواب (✓)"], a: 0, e: "خطأ! عناصر القصة هي: العنوان، البداية، الشخصيات (والمكان والزمان)، الأحداث، النهاية." }
+];
+for (var qp = 0; qp < QUIZ_PART2.length; qp++) { QUIZ_DATA.push(QUIZ_PART2[qp]); }
+/* ==================== QUIZ ENGINE WITH OPTION SHUFFLING ==================== */
+var curQuiz = QUIZ_DATA.slice();
+
+function shuffleQuiz() {
+  playFx("clk");
+  curQuiz = QUIZ_DATA.slice().sort(function() { return Math.random() - 0.5; });
+  renderQuiz(true);
+}
+
+function resetQuiz() {
+  APP.ans = {};
+  saveApp();
+  renderQuiz(false);
+}
+
+function renderQuiz(shufOpts) {
+  var f = document.getElementById("q-src").value;
+  var list = [];
+  for (var i = 0; i < curQuiz.length; i++) {
+    if (f === "all" || curQuiz[i].s === f) list.push(curQuiz[i]);
+  }
+  document.getElementById("q-stat").textContent = Object.keys(APP.ans).length + " / " + QUIZ_DATA.length;
+  var html = "";
+  for (var j = 0; j < list.length; j++) {
+    var q = list[j];
+    var done = APP.ans[q.id];
+    var opts = [];
+    for (var k = 0; k < q.o.length; k++) opts.push({ t: q.o[k], ok: k === q.a });
+    if (shufOpts) opts.sort(function() { return Math.random() - 0.5; });
+
+    var cls = "q-card" + (done !== undefined ? (done ? " ok" : " no") : "");
+    html += '<div class="' + cls + '" id="qc-' + q.id + '">';
+    html += '<div style="font-size:0.82rem; color:#64748b; font-weight:700;">سؤال #' + (j + 1) + ' • ' + q.tag + '</div>';
+    html += '<div class="q-txt">' + q.q + '</div><div class="opts">';
+    var letters = ["أ", "ب", "ج", "د"];
+    for (var m = 0; m < opts.length; m++) {
+      var bCls = "opt-btn" + (done !== undefined && opts[m].ok ? " correct" : "");
+      var dis = done !== undefined ? " disabled" : "";
+      html += '<button class="' + bCls + '"' + dis + ' onclick="ansQ(' + q.id + ',' + opts[m].ok + ',this)">' + letters[m] + '. ' + opts[m].t + '</button>';
+    }
+    html += '</div><div id="qfb-' + q.id + '" style="margin-top:8px; font-weight:800;">';
+    if (done !== undefined) html += done ? "✅ إجابة صحيحة! " + q.e : "❌ إجابة خاطئة. " + q.e;
+    html += '</div></div>';
+  }
+  document.getElementById("q-box").innerHTML = html;
+}
+
+function ansQ(id, isOk, btn) {
+  if (APP.ans[id] !== undefined) return;
+  APP.ans[id] = isOk;
+  var card = document.getElementById("qc-" + id);
+  var btns = card.querySelectorAll(".opt-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+  var fb = document.getElementById("qfb-" + id);
+  var qObj = null;
+  for (var j = 0; j < QUIZ_DATA.length; j++) { if (QUIZ_DATA[j].id === id) qObj = QUIZ_DATA[j]; }
+
+  if (isOk) {
+    playFx("ok");
+    btn.classList.add("correct");
+    card.classList.add("ok");
+    APP.pts += 5;
+    fb.style.color = "#16a34a";
+    fb.textContent = "✅ أحسنت يا بطل! (+5 نقاط) — " + qObj.e;
+  } else {
+    playFx("no");
+    btn.classList.add("wrong");
+    card.classList.add("no");
+    fb.style.color = "#dc2626";
+    fb.textContent = "❌ حاول التركيز! — " + qObj.e;
+  }
+  saveApp();
+  document.getElementById("q-stat").textContent = Object.keys(APP.ans).length + " / " + QUIZ_DATA.length;
+}
+
+/* ==================== ATHAR MULTI-SUBJECT PORTAL SWITCHER ==================== */
+function initAtharPortalBar() {
+  var headerInner = document.querySelector("header .h-in");
+  if (!headerInner || document.getElementById("athar-portal-switcher")) return;
+
+  var ATHAR_CURRICULUM = {
+    "prim3": {
+      label: "الصف الثالث الابتدائي (ترم 1)",
+      subjects: [
+        { name: "📖 اللغة العربية (الأداءات والتقييمات)", file: "Athar_Edu_Prim3_Arabic_2027.html" },
+        { name: "📐 الرياضيات (الأداءات والتقييمات)", file: "Athar_Edu_Prim3_Math_2027.html" },
+        { name: "🇬🇧 اللغة الإنجليزية (Connect 3)", file: "Athar_Edu_Prim3_English_2027.html" }
+      ]
+    },
+    "prep1": {
+      label: "الصف الأول الإعدادي (ترم 1)",
+      subjects: [
+        { name: "🇬🇧 اللغة الإنجليزية (المراجعة النهائية)", file: "Athar_Edu_Prep1_English_100Percent_Complete_2027.html" },
+        { name: "📖 اللغة العربية", file: "Athar_Edu_Prep1_Arabic_2027.html" },
+        { name: "🔬 العلوم (Science)", file: "Athar_Edu_Prep1_Science_2027.html" },
+        { name: "📐 الرياضيات (Math)", file: "Athar_Edu_Prep1_Math_2027.html" },
+        { name: "🌍 الدراسات الاجتماعية", file: "Athar_Edu_Prep1_Social_2027.html" }
+      ]
+    }
+  };
+
+  var bar = document.createElement("div");
+  bar.id = "athar-portal-switcher";
+  bar.style.cssText = "width:100%; background:rgba(0,0,0,0.22); padding:8px 14px; border-radius:12px; margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border:1px solid rgba(255,255,255,0.25);";
+  bar.innerHTML =
+    '<div style="font-weight:800; font-size:0.88rem; color:#fef3c7;">🏫 بوابة أَثَر للمناهج الدراسية:</div>' +
+    '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+      '<select id="athar-grade-sel" style="padding:6px 12px; border-radius:8px; border:none; font-weight:800; color:#0f172a; cursor:pointer;"></select>' +
+      '<select id="athar-subj-sel" style="padding:6px 12px; border-radius:8px; border:2px solid #f59e0b; font-weight:800; color:#0f766e; cursor:pointer;"></select>' +
+      '<button id="athar-go-subj" style="background:#f59e0b; color:#fff; border:none; padding:6px 14px; border-radius:8px; font-weight:900; cursor:pointer;">انتقل للمادة ⬅️</button>' +
+    '</div>';
+  headerInner.appendChild(bar);
+
+  var gradeSel = document.getElementById("athar-grade-sel");
+  var subjSel = document.getElementById("athar-subj-sel");
+  var goBtn = document.getElementById("athar-go-subj");
+  var currentFile = decodeURIComponent(window.location.pathname.split("/").pop());
+
+  for (var gKey in ATHAR_CURRICULUM) {
+    var opt = document.createElement("option");
+    opt.value = gKey;
+    opt.textContent = ATHAR_CURRICULUM[gKey].label;
+    gradeSel.appendChild(opt);
+  }
+
+  function populateSubjects(gKey) {
+    subjSel.innerHTML = "";
+    var list = ATHAR_CURRICULUM[gKey].subjects;
+    for (var i = 0; i < list.length; i++) {
+      var o = document.createElement("option");
+      o.value = list[i].file;
+      o.textContent = list[i].name;
+      if (list[i].file === currentFile) o.selected = true;
+      subjSel.appendChild(o);
+    }
+  }
+
+  for (var gk in ATHAR_CURRICULUM) {
+    var subs = ATHAR_CURRICULUM[gk].subjects;
+    for (var s = 0; s < subs.length; s++) {
+      if (subs[s].file === currentFile) gradeSel.value = gk;
+    }
+  }
+  populateSubjects(gradeSel.value);
+
+  gradeSel.onchange = function() { populateSubjects(this.value); };
+  function navigateToSubject() {
+    var targetFile = subjSel.value;
+    if (targetFile && targetFile !== currentFile) window.location.href = targetFile;
+  }
+  subjSel.onchange = navigateToSubject;
+  goBtn.onclick = navigateToSubject;
+}
+
+/* ==================== BOOTSTRAP ==================== */
+window.onload = function() {
+  loadApp();
+  renderUnit(1);
+  renderDict();
+  loadBasket(0);
+  loadOrder(0);
+  renderPoemsTab();
+  curQuiz = QUIZ_DATA.slice();
+  renderQuiz(true);
+  initAtharPortalBar();
+};
+</script>
+</body>
+</html>

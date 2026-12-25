@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة أَثَر للتعليم التفاعلي (Athar Edu) | البوابة الرئيسية - الصف الثالث الابتدائي</title>
+<style>
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-light: #ccfbf1;
+  --secondary: #f59e0b;
+  --secondary-dark: #d97706;
+  --accent-blue: #2563eb;
+  --accent-purple: #7c3aed;
+  --accent-pink: #db2777;
+  --success: #16a34a;
+  --bg-sky: #e0f2fe;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #bae6fd 0%, #f0fdf4 45%, #fefce8 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding-bottom: 50px;
+  overflow-x: hidden;
+}
+
+/* حركات كرتونية لطيفة ومناسبة للأطفال */
+@keyframes floatCloud {
+  0% { transform: translateX(0px); }
+  50% { transform: translateX(18px); }
+  100% { transform: translateX(0px); }
+}
+
+@keyframes bounceHero {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* شريط الهيدر الكرتوني العلوي */
+.portal-header {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #0284c7 100%);
+  color: #ffffff;
+  padding: 18px 20px 26px;
+  border-bottom: 5px solid #fbbf24;
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.25);
+  position: relative;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-badge-svg {
+  animation: bounceHero 3s ease-in-out infinite;
+}
+
+.logo-text h1 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #fef08a;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.logo-text p {
+  font-size: 0.88rem;
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-stat {
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(254, 240, 138, 0.6);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-sound {
+  background: #fbbf24;
+  color: #1e293b;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #b45309;
+}
+
+.btn-sound:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* الحاوية الرئيسية */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* بطاقة ملف الطالب الموحد والتقدم الكلي */
+.student-hub {
+  background: #ffffff;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: -18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 3px solid #fde047;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  align-items: center;
+}
+
+.student-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.name-box {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.global-progress-box {
+  background: #f0fdf4;
+  border: 2px solid #86efac;
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.prog-track {
+  width: 100%;
+  height: 12px;
+  background: #dcfce7;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+  border: 1px solid #4ade80;
+}
+
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #16a34a, #f59e0b);
+  transition: width 0.5s ease;
+}
+
+/* شريط اختيار الفصل الدراسي */
+.term-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 18px;
+  flex-wrap: wrap;
+}
+
+.term-btn {
+  background: #ffffff;
+  border: 3px solid #99f6e4;
+  color: var(--primary-dark);
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.term-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: #fbbf24;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+}
+
+/* شبكة بطاقات المواد الدراسية الكرتونية */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  animation: popIn 0.35s ease;
+}
+
+.sub-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 20px;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.22s, box-shadow 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+
+.sub-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(15, 118, 110, 0.18);
+  border-color: var(--secondary);
+}
+
+.sub-status-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.status-ready {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #4ade80;
+}
+
+.status-soon {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.sub-icon-wrap {
+  width: 74px;
+  height: 74px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.sub-card h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.sub-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.sub-stats-mini {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.86rem;
+}
+
+.btn-launch {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  transition: transform 0.15s;
+}
+
+.btn-launch:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* قسم التحدي اليومي السريع */
+.daily-quest-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 3px solid #f59e0b;
+  border-radius: 22px;
+  padding: 22px;
+  margin-top: 28px;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.15);
+}
+
+.quest-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.quest-btn {
+  background: #ffffff;
+  border: 2px solid #d97706;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.quest-btn:hover:not(:disabled) {
+  background: #fde68a;
+}
+
+/* قسم الشهادة المجمعة والنسخ الاحتياطي */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.tool-panel {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.btn-action {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.btn-warn {
+  background: var(--secondary-dark);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+/* شهادة الفصل الدراسي المجمعة للطباعة */
+.master-cert {
+  display: none;
+  border: 8px double #d97706;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.master-cert.visible {
+  display: block;
+}
+
+.cert-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.cert-table th, .cert-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.cert-table th {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #masterCertArea, #masterCertArea * { visibility: visible; }
+  #masterCertArea {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ترويسة مؤسسة أثر الكرتونية -->
+<header class="portal-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <svg class="hero-badge-svg" width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M32 10 L38 24 L53 24 L41 34 L45 49 L32 40 L19 49 L23 34 L11 24 L26 24 Z" fill="#0f766e"/>
+        <circle cx="32" cy="31" r="7" fill="#fbbf24"/>
+      </svg>
+      <div class="logo-text">
+        <h1>مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</h1>
+        <p>زكاةُ العِلمِ نَشرُهُ • البوابة المدرسية المجانية 100% بدون إنترنت</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="pill-stat">⭐ إجمالي النقاط: <span id="globalScore">0</span></div>
+      <div class="pill-stat">🏅 اللقب: <span id="globalRank">مُستكشف أَثَر</span></div>
+      <button id="soundBtn" class="btn-sound" onclick="togglePortalSound()">🔊 الصوت: مفعّل</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- بطاقة ملف الطالب الموحد والتقدم الكلي -->
+  <section class="student-hub">
+    <div>
+      <h2 style="font-size:1.15rem; color:#0f766e; margin-bottom:8px;">🎒 بطاقة البطل / البطلة (تُحفظ لكل المواد):</h2>
+      <div class="student-input-group">
+        <input type="text" id="globalNameInput" class="name-box" placeholder="اكتب اسمك هنا ليظهر في جميع الشهادات..." oninput="saveStudentName()">
+        <button class="btn-action" onclick="greetStudent()">🔊 ترحيب صوتي</button>
+      </div>
+    </div>
+
+    <div class="global-progress-box">
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.95rem; color:#14532d;">
+        <span>🚀 الإنجاز الكلي في المنصة</span>
+        <span id="globalPercentText">0%</span>
+      </div>
+      <div class="prog-track">
+        <div id="globalProgFill" class="prog-fill"></div>
+      </div>
+      <p style="font-size:0.82rem; color:#166534; margin-top:6px;" id="globalSummaryNote">ابدأ باختيار مادة من الأسفل لجمع النقاط والأوسمة!</p>
+    </div>
+  </section>
+
+  <!-- أزرار اختيار الفصل الدراسي -->
+  <div class="term-tabs">
+    <button class="term-btn active" id="btnTerm1" onclick="switchTerm(1)">📘 مواد الصف الثالث الابتدائي - الترم الأول</button>
+    <button class="term-btn" id="btnTerm2" onclick="switchTerm(2)">📗 مواد الصف الثالث الابتدائي - الترم الثاني</button>
+  </div>
+
+  <!-- شبكة بطاقات المواد الدراسية -->
+  <section id="subjectsContainer" class="subjects-grid"></section>
+
+  <!-- قسم التحدي اليومي السريع -->
+  <section class="daily-quest-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h2 style="color:#92400e; font-size:1.25rem;">🌟 التحدي اليومي السريع (+15 نقطة إضافية)</h2>
+      <button class="btn-warn" onclick="nextDailyQuest()">تحدٍ آخر ⏭️</button>
+    </div>
+    <p id="questQuestion" style="font-size:1.12rem; font-weight:800; margin-top:10px; color:#1e293b;"></p>
+    <div id="questOptions" class="quest-opts"></div>
+    <div id="questFeedback" style="margin-top:10px; font-weight:800;"></div>
+  </section>
+
+  <!-- أدوات الشهادة المجمعة والنسخ الاحتياطي -->
+  <section class="tools-grid">
+    <div class="tool-panel">
+      <h3 style="color:#0f766e; margin-bottom:8px;">🎓 الشهادة الشاملة لجميع المواد</h3>
+      <p style="font-size:0.9rem; color:#475569; margin-bottom:14px;">اعرض واطبع شهادة تفوق مجمعة تضم درجاتك ونقاطك في جميع مواد الصف الثالث الابتدائي:</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-action" onclick="toggleMasterCert()">👁️ عرض / إخفاء الشهادة المجمعة</button>
+        <button class="btn-warn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      </div>
+    </div>
+
+    <div class="tool-panel">
+      <h3 style="color:#0284c7; margin-bottom:8px;">💾 حفظ ونقل التقدم بين الأجهزة (Offline)</h3>
+      <p style="font-size:0.9rem; color:#475569; margin-bottom:14px;">احفظ ملفاً صغيراً بنقاطك وإجاباتك لنقله بسهولة إلى هاتفك أو جهاز آخر:</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-action" style="background:#0284c7;" onclick="exportBackup()">⬇️ تصدير نسخة احتياطية</button>
+        <label class="btn-warn" style="cursor:pointer; display:inline-block;">
+          ⬆️ استيراد نسخة
+          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)">
+        </label>
+      </div>
+      <div id="backupStatus" style="font-size:0.85rem; font-weight:700; margin-top:8px; color:#16a34a;"></div>
+    </div>
+  </section>
+
+  <!-- الشهادة المجمعة القابلة للطباعة -->
+  <section id="masterCertArea" class="master-cert">
+    <div style="font-size:2.4rem;">🏆 🌟 🎓</div>
+    <h2 style="color:#064e3b; font-size:1.7rem; margin:6px 0;">مؤسسة أَثَر للتعليم التفاعلي (Athar Edu)</h2>
+    <p style="color:#b45309; font-weight:800;">شَهَادَةُ تَفَوُّقٍ عَامَّةٌ — الصَّفُّ الثَّالِثُ الابْتِدَائِيُّ</p>
+    <p style="margin-top:12px; font-size:1.1rem;">تُمنح هذه الشهادة للطالب/ة المتميز:</p>
+    <div id="mCertName" style="font-size:1.6rem; font-weight:900; color:#0f766e; border-bottom:3px solid #f59e0b; display:inline-block; padding:4px 24px; margin:8px 0;">بطل مؤسسة أَثَر</div>
+    <table class="cert-table">
+      <thead>
+        <tr>
+          <th>المادة الدراسية</th>
+          <th>الفصل</th>
+          <th>النقاط المحققة</th>
+          <th>الأسئلة المنجزة</th>
+          <th>التقدير</th>
+        </tr>
+      </thead>
+      <tbody id="mCertTableBody"></tbody>
+    </table>
+    <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:10px; background:#fef3c7; padding:12px; border-radius:12px; font-weight:800;">
+      <span>⭐ إجمالي النقاط: <span id="mCertTotalPts">0</span></span>
+      <span>📊 الإنجاز العام: <span id="mCertTotalPct">0%</span></span>
+      <span>📅 التاريخ: <span id="mCertDate"></span></span>
+    </div>
+  </section>
+
+</main>
+<script>
+/* ==========================================================================
+   مؤسسة أثر للتعليم التفاعلي (Athar Edu) - محرك البوابة الرئيسية (index.html)
+   كود JavaScript ES5 نقي يعمل 100% بدون إنترنت وعلى جميع الأجهزة (32-بت والهواتف)
+   ========================================================================== */
+window.onerror = function(msg) {
+  if (msg && msg.indexOf("Unexpected token '<'") !== -1) { return true; }
+};
+
+var portalSoundEnabled = true;
+var currentTerm = 1;
+var currentQuestIdx = 0;
+var questAnswered = false;
+var portalBonusPoints = 0;
+var pAudioCtx = null;
+
+var SUBJECTS_REGISTRY = [
+  {
+    id: "p3_t1_rel",
+    term: 1,
+    title: "التربية الدينية الإسلامية",
+    desc: "التقييمات الأسبوعية (1-15)، السور القرآنية (الغاشية، الجمعة، الأعلى، الطارق)، السيرة والعبادات.",
+    file: "p3-t1-religion.html",
+    scoreKey: "athar_p3_t1_rel_score",
+    ansKey: "athar_p3_t1_rel_ans",
+    totalQuestions: 45,
+    ready: false,
+    color: "#0f766e",
+    bgLight: "#ccfbf1",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="14" y="26" width="36" height="28" rx="4" fill="#0f766e"/><path d="M18 26 Q32 8 46 26" fill="#f59e0b"/><rect x="28" y="38" width="8" height="16" rx="4" fill="#fef3c7"/></svg>'
+  },
+  {
+    id: "p3_t1_arb",
+    term: 1,
+    title: "اللغة العربية",
+    desc: "قصص الاستماع، القراءة، الأناشيد، الأساليب والتراكيب، والقاموس الناطق الشامل.",
+    file: "Athar_Edu_Prim3_Arabic_2027.html",
+    scoreKey: "Athar_Edu_Prim3_Arabic_2027_score",
+    ansKey: "Athar_Edu_Prim3_Arabic_2027_ans",
+    totalQuestions: 50,
+    ready: false,
+    color: "#d97706",
+    bgLight: "#fef3c7",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="#d97706"/><text x="32" y="41" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">ض</text></svg>'
+  },
+  {
+    id: "p3_t1_mth",
+    term: 1,
+    title: "الرياضيات (Math)",
+    desc: "الأنماط، الضرب والقسمة، الكسور، القياس، والمسائل الكلامية التفاعلية.",
+    file: "Athar_Edu_Prim3_Math_2027.html",
+    scoreKey: "athar_p3_t1_mth_score",
+    ansKey: "athar_p3_t1_mth_ans",
+    totalQuestions: 50,
+    ready: false,
+    color: "#2563eb",
+    bgLight: "#dbeafe",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="#2563eb"/><text x="32" y="40" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">123</text></svg>'
+  },
+  {
+    id: "p3_t1_eng",
+    term: 1,
+    title: "اللغة الإنجليزية (Connect)",
+    desc: "المفردات بالصوت، المحادثات، القواعد، ترتيب الجمل، وعلامات الترقيم.",
+    file: "Athar_Edu_Prim3_English_2027.html",
+    scoreKey: "Athar_Edu_Prim3_English_2027_score",
+    ansKey: "Athar_Edu_Prim3_English_2027_ans",
+    totalQuestions: 50,
+    ready: false,
+    color: "#7c3aed",
+    bgLight: "#ede9fe",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="#7c3aed"/><text x="32" y="40" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">ABC</text></svg>'
+  },
+  {
+    id: "p3_t1_dis",
+    term: 1,
+    title: "متعدد التخصصات (اكتشف)",
+    desc: "المهارات الحياتية، الصحة، البيئة، والأنشطة العلمية التفاعلية.",
+    file: "p3-t1-discover.html",
+    scoreKey: "athar_p3_t1_dis_score",
+    ansKey: "athar_p3_t1_dis_ans",
+    totalQuestions: 40,
+    ready: false,
+    color: "#16a34a",
+    bgLight: "#dcfce7",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="#16a34a"/><circle cx="32" cy="32" r="9" fill="#fde047"/></svg>'
+  },
+  {
+    id: "p3_t2_rel",
+    term: 2,
+    title: "التربية الدينية الإسلامية (ترم 2)",
+    desc: "تقييمات وموضوعات الفصل الدراسي الثاني للصف الثالث الابتدائي.",
+    file: "p3-t2-religion.html",
+    scoreKey: "athar_p3_t2_rel_score",
+    ansKey: "athar_p3_t2_rel_ans",
+    totalQuestions: 45,
+    ready: false,
+    color: "#0f766e",
+    bgLight: "#ccfbf1",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="14" y="26" width="36" height="28" rx="4" fill="#0f766e"/><path d="M18 26 Q32 8 46 26" fill="#f59e0b"/></svg>'
+  },
+  {
+    id: "p3_t2_arb",
+    term: 2,
+    title: "اللغة العربية (ترم 2)",
+    desc: "موضوعات ونصوص وقواعد الفصل الدراسي الثاني.",
+    file: "p3-t2-arabic.html",
+    scoreKey: "athar_p3_t2_arb_score",
+    ansKey: "athar_p3_t2_arb_ans",
+    totalQuestions: 50,
+    ready: false,
+    color: "#d97706",
+    bgLight: "#fef3c7",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="#d97706"/><text x="32" y="41" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">أ</text></svg>'
+  },
+  {
+    id: "p3_t2_mth",
+    term: 2,
+    title: "الرياضيات (ترم 2)",
+    desc: "تطبيقات ومسائل الفصل الدراسي الثاني.",
+    file: "p3-t2-math.html",
+    scoreKey: "athar_p3_t2_mth_score",
+    ansKey: "athar_p3_t2_mth_ans",
+    totalQuestions: 50,
+    ready: false,
+    color: "#2563eb",
+    bgLight: "#dbeafe",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="#2563eb"/><text x="32" y="40" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">+÷</text></svg>'
+  },
+  {
+    id: "p3_t2_eng",
+    term: 2,
+    title: "اللغة الإنجليزية (ترم 2)",
+    desc: "وحدات الفصل الدراسي الثاني Connect 3.",
+    file: "p3-t2-english.html",
+    scoreKey: "athar_p3_t2_eng_score",
+    ansKey: "athar_p3_t2_eng_ans",
+    totalQuestions: 50,
+    ready: false,
+    color: "#7c3aed",
+    bgLight: "#ede9fe",
+    svg: '<svg width="46" height="46" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="8" fill="#7c3aed"/><text x="32" y="40" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">EN</text></svg>'
+  }
+];
+
+var DAILY_QUESTS = [
+  { q: "🕌 (تحدي الدين): ما المقصود بـ «الغاشية» في القرآن الكريم؟", options: ["يوم العيد", "يوم القيامة", "يوم الحصاد"], answer: 1, exp: "أحسنت! الغاشية اسم من أسماء يوم القيامة." },
+  { q: "🕌 (تحدي الدين): من هو أول من أسلم من الرجال وأول خليفة للمسلمين؟", options: ["عمر بن الخطاب", "أبو بكر الصديق", "علي بن أبي طالب"], answer: 1, exp: "ممتاز! سيدنا أبو بكر الصديق رضي الله عنه." },
+  { q: "🕌 (تحدي الدين): أين تُلقى الخطبة في صلاة العيدين؟", options: ["قبل الصلاة", "بعد الصلاة", "أثناء السجود"], answer: 1, exp: "رائع! في صلاة العيدين تُؤدى الصلاة أولاً ثم الخطبة بعدها." },
+  { q: "🔢 (تحدي الرياضيات): ما ناتج ضرب 6 × 7 ؟", options: ["36", "42", "48"], answer: 1, exp: "أحسنت! 6 × 7 = 42." },
+  { q: "📖 (تحدي اللغة العربية): ما جمع كلمة «صَدِيق»؟", options: ["صَادِقُون", "أَصْدِقَاء", "صَدَاقَات"], answer: 1, exp: "ممتاز! جمع صديق: أصدقاء." }
+];
+/* دالة الفحص الحقيقية لوجود الملفات محلياً (file:///) بدون خداع المتصفح */
+function autoDetectSubjectFiles() {
+  var i;
+  for (i = 0; i < SUBJECTS_REGISTRY.length; i++) {
+    (function(sub) {
+      /* 1. إذا سبق للطالب فتح هذا الملف على جهازه، نفعّله فوراً */
+      try {
+        if (localStorage.getItem(sub.scoreKey) !== null || localStorage.getItem("installed_" + sub.id) === "1") {
+          sub.ready = true;
+          renderSubjects();
+          updateGlobalDashboard();
+          return;
+        }
+      } catch (e) {}
+
+      /* 2. فحص وجود الملف فعلياً في نفس المجلد عبر محاولة تحميله كـ Script */
+      var tester = document.createElement("script");
+      tester.src = sub.file;
+
+      /* إذا كان الملف موجوداً، سيحاول المتصفح قراءته (وسيحدث onload أو خطأ صياغة SyntaxError لأنه HTML) */
+      tester.onload = function() {
+        sub.ready = true;
+        renderSubjects();
+        updateGlobalDashboard();
+        if (tester.parentNode) { tester.parentNode.removeChild(tester); }
+      };
+
+      /* إذا كان الملف غير موجود إطلاقاً في المجلد، يطلق المتصفح حدث onerror */
+      tester.onerror = function() {
+        sub.ready = false;
+        renderSubjects();
+        updateGlobalDashboard();
+        if (tester.parentNode) { tester.parentNode.removeChild(tester); }
+      };
+
+      document.body.appendChild(tester);
+    })(SUBJECTS_REGISTRY[i]);
+  }
+}
+
+function playPortalTone(type) {
+  if (!portalSoundEnabled) { return; }
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { return; }
+    if (!pAudioCtx) { pAudioCtx = new Ctx(); }
+    if (pAudioCtx.state === "suspended") { pAudioCtx.resume(); }
+
+    var now = pAudioCtx.currentTime;
+    var osc = pAudioCtx.createOscillator();
+    var gain = pAudioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(pAudioCtx.destination);
+
+    if (type === "win") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    } else {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(580, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+  } catch (e) {}
+}
+
+function togglePortalSound() {
+  portalSoundEnabled = !portalSoundEnabled;
+  document.getElementById("soundBtn").innerHTML = portalSoundEnabled ? "🔊 الصوت: مفعّل" : "🔇 الصوت: مكتوم";
+}
+
+function speakPortal(text) {
+  if (!portalSoundEnabled) { return; }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ar-SA";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function initPortal() {
+  try {
+    var uName = localStorage.getItem("athar_student_name") || localStorage.getItem("athar_p3_t1_rel_name") || "";
+    document.getElementById("globalNameInput").value = uName;
+    var bPts = localStorage.getItem("athar_portal_bonus");
+    if (bPts) { portalBonusPoints = parseInt(bPts, 10) || 0; }
+  } catch (e) {}
+
+  renderSubjects();
+  updateGlobalDashboard();
+  loadDailyQuest(0);
+  autoDetectSubjectFiles();
+}
+
+function saveStudentName() {
+  var val = document.getElementById("globalNameInput").value.trim();
+  try {
+    localStorage.setItem("athar_student_name", val);
+    localStorage.setItem("athar_p3_t1_rel_name", val);
+  } catch (e) {}
+  updateMasterCertificate();
+}
+
+function greetStudent() {
+  var val = document.getElementById("globalNameInput").value.trim();
+  var name = val !== "" ? val : "يا بطل";
+  playPortalTone("win");
+  speakPortal("أهلاً بك " + name + " في بوابة مؤسسة أثر للتعليم التفاعلي");
+}
+
+function switchTerm(t) {
+  currentTerm = t;
+  document.getElementById("btnTerm1").className = (t === 1) ? "term-btn active" : "term-btn";
+  document.getElementById("btnTerm2").className = (t === 2) ? "term-btn active" : "term-btn";
+  playPortalTone("click");
+  renderSubjects();
+}
+
+function getSubjectStats(sub) {
+  var pts = 0;
+  var done = 0;
+  try {
+    var sRaw = localStorage.getItem(sub.scoreKey);
+    if (sRaw) {
+      var parsedScore = JSON.parse(sRaw);
+      pts = (typeof parsedScore === "object" && parsedScore !== null) ? (parsedScore.pts || parsedScore.score || 0) : (parseInt(sRaw, 10) || 0);
+    }
+    var aRaw = localStorage.getItem(sub.ansKey);
+    if (aRaw) {
+      var obj = JSON.parse(aRaw) || {};
+      var k;
+      for (k in obj) {
+        if (obj.hasOwnProperty(k)) { done++; }
+      }
+    }
+  } catch (e) {}
+  var pct = sub.totalQuestions > 0 ? Math.round((done / sub.totalQuestions) * 100) : 0;
+  return { pts: pts, done: done, pct: pct };
+}
+
+function renderSubjects() {
+  var container = document.getElementById("subjectsContainer");
+  var html = "";
+  var i, sub, st;
+
+  for (i = 0; i < SUBJECTS_REGISTRY.length; i++) {
+    sub = SUBJECTS_REGISTRY[i];
+    if (sub.term !== currentTerm) { continue; }
+    st = getSubjectStats(sub);
+
+    var badgeCls = sub.ready ? "sub-status-badge status-ready" : "sub-status-badge status-soon";
+    var badgeTxt = sub.ready ? "✅ جاهزة للتعلم" : "⏳ قيد الإضافة";
+
+    html += '<div class="sub-card">';
+    html += '<span class="' + badgeCls + '">' + badgeTxt + '</span>';
+    html += '<div>';
+    html += '<div class="sub-icon-wrap" style="background:' + sub.bgLight + ';">' + sub.svg + '</div>';
+    html += '<h3>' + sub.title + '</h3>';
+    html += '<p>' + sub.desc + '</p>';
+    html += '</div>';
+
+    html += '<div>';
+    html += '<div class="sub-stats-mini">';
+    html += '<div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:5px;">';
+    html += '<span>⭐ النقاط: ' + st.pts + '</span><span>📊 الإنجاز: ' + st.pct + '%</span>';
+    html += '</div>';
+    html += '<div style="width:100%; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden;">';
+    html += '<div style="width:' + st.pct + '%; height:100%; background:' + sub.color + ';"></div>';
+    html += '</div></div>';
+
+    if (sub.ready) {
+      html += '<a href="' + sub.file + '" class="btn-launch" style="background:' + sub.color + ';">🚀 ابدأ التعلم والتقييمات الآن</a>';
+    } else {
+      html += '<button class="btn-launch" style="background:#94a3b8; cursor:pointer;" onclick="alert(\'ملف هذه المادة (' + sub.file + ') غير موجود في المجلد حالياً. ضعه في نفس مجلد البوابة وسيتفعّل تلقائياً!\')">📂 في انتظار تحميل ملف (' + sub.file + ')</button>';
+    }
+    html += '</div></div>';
+  }
+  container.innerHTML = html;
+}
+
+function updateGlobalDashboard() {
+  var totalPts = portalBonusPoints;
+  var totalDone = 0;
+  var totalReadyQ = 0;
+  var i, sub, st;
+
+  for (i = 0; i < SUBJECTS_REGISTRY.length; i++) {
+    sub = SUBJECTS_REGISTRY[i];
+    st = getSubjectStats(sub);
+    totalPts += st.pts;
+    if (sub.ready) {
+      totalDone += st.done;
+      totalReadyQ += sub.totalQuestions;
+    }
+  }
+
+  var globalPct = totalReadyQ > 0 ? Math.round((totalDone / totalReadyQ) * 100) : 0;
+  document.getElementById("globalScore").innerHTML = totalPts;
+  document.getElementById("globalPercentText").innerHTML = globalPct + "% (" + totalDone + " / " + totalReadyQ + " سؤال)";
+  document.getElementById("globalProgFill").style.width = globalPct + "%";
+
+  var rank = "🌱 مُستكشف أَثَر";
+  if (totalPts >= 300) { rank = "👑 أسطورة أَثَر الذهبي"; }
+  else if (totalPts >= 150) { rank = "🏅 بطل التفوق"; }
+  else if (totalPts >= 50) { rank = "⭐ نجم مجتهد"; }
+  document.getElementById("globalRank").innerHTML = rank;
+
+  updateMasterCertificate();
+}
+
+function loadDailyQuest(idx) {
+  currentQuestIdx = idx % DAILY_QUESTS.length;
+  questAnswered = false;
+  var item = DAILY_QUESTS[currentQuestIdx];
+  document.getElementById("questQuestion").innerHTML = item.q;
+  document.getElementById("questFeedback").innerHTML = "";
+  var html = "";
+  var i;
+  for (i = 0; i < item.options.length; i++) {
+    html += '<button class="quest-btn" onclick="answerDailyQuest(' + i + ')">' + item.options[i] + '</button>';
+  }
+  document.getElementById("questOptions").innerHTML = html;
+}
+
+function answerDailyQuest(optIdx) {
+  if (questAnswered) { return; }
+  questAnswered = true;
+  var item = DAILY_QUESTS[currentQuestIdx];
+  var fb = document.getElementById("questFeedback");
+  if (optIdx === item.answer) {
+    fb.style.color = "#16a34a";
+    fb.innerHTML = "✅ " + item.exp + " (+15 نقطة أُضيفت لرصيدك!)";
+    portalBonusPoints += 15;
+    try { localStorage.setItem("athar_portal_bonus", String(portalBonusPoints)); } catch (e) {}
+    playPortalTone("win");
+    speakPortal(item.exp);
+    updateGlobalDashboard();
+  } else {
+    fb.style.color = "#dc2626";
+    fb.innerHTML = "❌ إجابة غير صحيحة. الصواب: " + item.options[item.answer];
+    speakPortal("حاول في التحدي التالي");
+  }
+}
+
+function nextDailyQuest() {
+  loadDailyQuest(currentQuestIdx + 1);
+}
+
+function toggleMasterCert() {
+  var el = document.getElementById("masterCertArea");
+  if (el.className.indexOf("visible") === -1) {
+    el.className = "master-cert visible";
+  } else {
+    el.className = "master-cert";
+  }
+  updateMasterCertificate();
+}
+
+function updateMasterCertificate() {
+  var nameVal = document.getElementById("globalNameInput").value.trim();
+  document.getElementById("mCertName").innerHTML = nameVal !== "" ? nameVal : "بطل مؤسسة أَثَر";
+
+  var tbody = document.getElementById("mCertTableBody");
+  var rows = "";
+  var totalPts = portalBonusPoints;
+  var totalDone = 0;
+  var totalQ = 0;
+  var i, sub, st;
+
+  for (i = 0; i < SUBJECTS_REGISTRY.length; i++) {
+    sub = SUBJECTS_REGISTRY[i];
+    if (!sub.ready) { continue; }
+    st = getSubjectStats(sub);
+    totalPts += st.pts;
+    totalDone += st.done;
+    totalQ += sub.totalQuestions;
+
+    var grade = st.pct >= 85 ? "ممتاز 🌟" : (st.pct >= 65 ? "جيد جداً 👍" : "قيد الإنجاز ⏳");
+    rows += '<tr>';
+    rows += '<td><strong>' + sub.title + '</strong></td>';
+    rows += '<td>الترم ' + sub.term + '</td>';
+    rows += '<td>' + st.pts + '</td>';
+    rows += '<td>' + st.done + ' / ' + sub.totalQuestions + ' (' + st.pct + '%)</td>';
+    rows += '<td>' + grade + '</td>';
+    rows += '</tr>';
+  }
+  tbody.innerHTML = rows;
+
+  var overallPct = totalQ > 0 ? Math.round((totalDone / totalQ) * 100) : 0;
+  document.getElementById("mCertTotalPts").innerHTML = totalPts;
+  document.getElementById("mCertTotalPct").innerHTML = overallPct + "%";
+
+  var d = new Date();
+  document.getElementById("mCertDate").innerHTML = d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate();
+}
+
+function exportBackup() {
+  var data = {};
+  var i, k;
+  try {
+    for (i = 0; i < localStorage.length; i++) {
+      k = localStorage.key(i);
+      if (k && (k.indexOf("athar_") === 0 || k.indexOf("Athar_") === 0)) {
+        data[k] = localStorage.getItem(k);
+      }
+    }
+    var jsonStr = JSON.stringify(data, null, 2);
+    var blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "athar-edu-progress-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    document.getElementById("backupStatus").innerHTML = "✅ تم تحميل ملف النسخة الاحتياطية بنجاح!";
+  } catch (e) {
+    document.getElementById("backupStatus").innerHTML = "⚠️ تعذر التصدير في هذا المتصفح.";
+  }
+}
+
+function importBackup(evt) {
+  var file = evt.target.files[0];
+  if (!file) { return; }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var obj = JSON.parse(e.target.result);
+      var k;
+      for (k in obj) {
+        if (obj.hasOwnProperty(k) && (k.indexOf("athar_") === 0 || k.indexOf("Athar_") === 0)) {
+          localStorage.setItem(k, obj[k]);
+        }
+      }
+      document.getElementById("backupStatus").innerHTML = "✅ تم استرجاع جميع النقاط والتقدم بنجاح!";
+      initPortal();
+    } catch (err) {
+      document.getElementById("backupStatus").innerHTML = "❌ ملف النسخة الاحتياطية غير صالح.";
+    }
+  };
+  reader.readAsText(file);
+}
+
+window.onload = initPortal;
+</script>
+</body>
+</html>
+
